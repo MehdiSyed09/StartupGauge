@@ -1,0 +1,3 @@
+﻿Pipeline,Gave a document-based answer anyway,Searched the documents,Median time
+Before: no query routing,13 of 74,74 of 74,4033 ms
+After: multi-route query routing,none directly; 5 reach the search and its evidence gate,5 of 74,10 ms

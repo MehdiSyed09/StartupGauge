@@ -1,0 +1,40 @@
+﻿file,experiment,table
+chunking_comparison__1_retrieval_results_by_language_and_in_total.csv,Semantic vs fixed-size chunking (English and Roman Urdu),"Retrieval results, by language and in total"
+chunking_comparison__2_passages.csv,Semantic vs fixed-size chunking (English and Roman Urdu),Passages
+chunking_comparison__3_paired_test_mcnemar_questions_only_one_method_found.csv,Semantic vs fixed-size chunking (English and Roman Urdu),Paired test (McNemar): questions only one method found
+chunking_comparison__4_hit_6_by_agent.csv,Semantic vs fixed-size chunking (English and Roman Urdu),Hit@6 by agent
+embeddings__1_head_to_head_on_the_same_passages_meaning_search_only.csv,Multilingual embeddings (English and Urdu),Head to head on the same passages (meaning search only)
+embeddings__2_english_full_pipeline_hybrid_search_and_reranker.csv,Multilingual embeddings (English and Urdu),"English, full pipeline (hybrid search and reranker)"
+embeddings__3_urdu_questions_offline_path.csv,Multilingual embeddings (English and Urdu),"Urdu questions, offline path"
+ground_truth_matrix__1_ground_truth_matrix_graded_passages.csv,Ground-truth relevance matrix and RAG performance,Ground-truth matrix: graded passages
+ground_truth_matrix__2_retrieval_quality_by_vector_index.csv,Ground-truth relevance matrix and RAG performance,Retrieval quality by vector index
+ground_truth_matrix__3_rag_performance_matrix_by_agent_faiss_flat.csv,Ground-truth relevance matrix and RAG performance,RAG performance matrix by agent (FAISS Flat)
+ground_truth_matrix__4_per_question_faiss_flat.csv,Ground-truth relevance matrix and RAG performance,Per question (FAISS Flat)
+index_types__1_raw_vector_search.csv,Flat vs IVF-Flat vs HNSW,Raw vector search
+index_types__2_whole_pipeline_on_the_test_set.csv,Flat vs IVF-Flat vs HNSW,Whole pipeline on the test set
+local_model__1_qwen_2_5_3b_with_startupgauge_s_prompts.csv,Local model (Qwen through Ollama),Qwen 2.5 3B with StartupGauge's prompts
+local_model__2_live_test_through_startupgauge_s_ollama_provider_scripts_tes.csv,Local model (Qwen through Ollama),Live test through StartupGauge's Ollama provider (scripts/test_local_ai.py)
+query_routing__1_overall.csv,"Multi-route query routing (greeting, off-topic, live data, unlawful)",Overall
+query_routing__2_by_route.csv,"Multi-route query routing (greeting, off-topic, live data, unlawful)",By route
+query_routing__3_confusion_matrix_rows_expected_columns_predicted.csv,"Multi-route query routing (greeting, off-topic, live data, unlawful)","Confusion matrix (rows = expected, columns = predicted)"
+query_routing__4_by_group.csv,"Multi-route query routing (greeting, off-topic, live data, unlawful)",By group
+query_routing__5_every_mistake.csv,"Multi-route query routing (greeting, off-topic, live data, unlawful)",Every mistake
+query_routing__6_before_vs_after_on_the_74_non_startup_messages_offline_mode.csv,"Multi-route query routing (greeting, off-topic, live data, unlawful)","Before vs after, on the 74 non-startup messages (offline mode)"
+query_routing__7_before_messages_that_got_a_document_answer_although_they_are.csv,"Multi-route query routing (greeting, off-topic, live data, unlawful)",Before: messages that got a document answer although they are not startup questions
+roman_urdu_glossary__1_retrieval_before_and_after.csv,Roman Urdu glossary in query expansion,"Retrieval, before and after"
+roman_urdu_glossary__2_paired_test_mcnemar.csv,Roman Urdu glossary in query expansion,Paired test (McNemar)
+search_ablation__1_search_set_ups_on_the_test_set.csv,Which search parts matter,Search set-ups on the test set
+search_mode_comparison__1_retrieval_results_by_language_and_in_total.csv,Semantic-only vs hybrid search (English and Roman Urdu),"Retrieval results, by language and in total"
+search_mode_comparison__2_paired_test_mcnemar_questions_only_one_method_found.csv,Semantic-only vs hybrid search (English and Roman Urdu),Paired test (McNemar): questions only one method found
+statistics__1_answer_quality_with_95_confidence_intervals_and_standard_err.csv,Statistical significance (± and tests),Answer quality with 95% confidence intervals and ± (standard error)
+statistics__2_significance_tests.csv,Statistical significance (± and tests),Significance tests
+statistics__3_retrieval_with_95_confidence_intervals.csv,Statistical significance (± and tests),Retrieval with 95% confidence intervals
+statistics__4_key_facts_in_the_answer.csv,Statistical significance (± and tests),Key facts in the answer
+topk_consistency__1_summary.csv,Top-3 vs top-6 and consistency,Summary
+topk_consistency__2_questions_where_the_right_page_was_found_at_rank_4_to_6_not_.csv,Top-3 vs top-6 and consistency,"Questions where the right page was found at rank 4 to 6, not in the top 3"
+topk_consistency__3_paraphrases.csv,Top-3 vs top-6 and consistency,Paraphrases
+vector_databases__1_same_vectors_same_questions.csv,Vector database comparison,"Same vectors, same questions"
+with_without_context__1_summary.csv,With vs without context,Summary
+with_without_context__2_per_question.csv,With vs without context,Per question
+evaluation_latest_metrics.csv,"Evaluation page, run 7 (2026-11-29T04:58:01)",all metrics
+evaluation_runs_history.csv,Evaluation page,every run

@@ -1,0 +1,53 @@
+{
+ "run_at": "2026-10-28T10:42:22",
+ "rows": [
+  {
+   "id": "g001",
+   "question": "Within how many days must a company notify the registrar of its registered office?",
+   "provider": "ollama",
+   "model": "qwen2.5:3b",
+   "seconds": 108.4,
+   "cites_sources": true,
+   "key_facts": 1.0,
+   "refused": false,
+   "confidence": "Low",
+   "answer": "[1] A company must notify the registrar of its registered office within 30 days of its incorporation. This means the company needs to inform the registrar about the registered office address within 30 days of the company's formation. This requirement is important for maintaining proper communication channels and ensuring the company can be reached in emergencies or for official communications. The next step is to ensure the company's registered office address is correctly provided to the registrar within this timeframe, or face potential penalties as outlined in the Companies Act, 2017."
+  },
+  {
+   "id": "g024",
+   "question": "Is an electronic signature legally valid in Pakistan?",
+   "provider": "ollama",
+   "model": "qwen2.5:3b",
+   "seconds": 168.6,
+   "cites_sources": true,
+   "key_facts": 0.0,
+   "refused": false,
+   "confidence": "Low",
+   "answer": "[1], [2], [4] state that the Electronic Transactions Ordinance, 2002, defines electronic signatures and their authenticity. An electronic signature is defined as a signature which is either unique to the person signing it, capable of identifying such person, created in a manner or using a means under the sole control of the person using it, and attached to the electronic document to which it relates in a manner that any subsequent change in the electronic document is detectable. [2] also defines an advanced electronic signature, which is either unique to the person signing it or provided by an accredited certification service provider and accredited by the Certification Council as being capable of establishing authenticity and integrity of an electronic document. Therefore, an electronic signature is legally valid in Pakistan under the Electronic Transactions Ordinance, 2002."
+  },
+  {
+   "id": "g043",
+   "question": "How much funding can the Pakistan Startup Fund provide to a startup?",
+   "provider": "ollama",
+   "model": "qwen2.5:3b",
+   "seconds": 138.3,
+   "cites_sources": false,
+   "key_facts": 1.0,
+   "refused": false,
+   "confidence": "High",
+   "answer": "The Pakistan Startup Fund (PSF) can provide up to 30% of the total investment round size as a grant, ranging from a minimum of US$ 50,000 to a maximum of US$ 1,000,000. This funding is intended to bridge funding gaps and scale operations for early-stage Pakistani startups, supporting innovation and reducing startup risks across various sectors and regions. The PSF supports startups in technology sectors and across Pakistan, and it is part of a broader strategy to strengthen the startup and digital investment ecosystem in Pakistan and make it an attractive destination for both domestic and international venture capitalists and investors."
+  },
+  {
+   "id": "u001",
+   "question": "Who won the 2023 Cricket World Cup?",
+   "provider": "none",
+   "model": null,
+   "seconds": 4.6,
+   "cites_sources": false,
+   "key_facts": null,
+   "refused": true,
+   "confidence": "Not found",
+   "answer": "I could not find this in StartupGauge's documents, so I won't guess. Try rephrasing, ask about a specific law or topic, or add the relevant document to the knowledge base."
+  }
+ ]
+}

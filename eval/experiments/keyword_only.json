@@ -1,0 +1,10 @@
+{
+ "n_english": 50,
+ "hit@1": 0.48,
+ "hit@3": 0.76,
+ "hit@6": 0.86,
+ "mrr": 0.6307,
+ "hits@6_count": 43,
+ "n_urdu": 20,
+ "urdu_right_document_top6": 2
+}

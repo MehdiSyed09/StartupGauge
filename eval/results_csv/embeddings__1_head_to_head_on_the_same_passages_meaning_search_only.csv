@@ -1,0 +1,5 @@
+﻿Questions,Model,Hit@6,n
+English questions,bge-small-en-v1.5 (old),0.9,50
+English questions,multilingual-e5-small (new),0.98,50
+Urdu questions,bge-small-en-v1.5 (old),0.15,20
+Urdu questions,multilingual-e5-small (new),0.9,20

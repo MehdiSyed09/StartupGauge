@@ -1,0 +1,20 @@
+{"q": "and what about for an LLP?", "route": "in_scope"}
+{"q": "ok thanks, and the fee?", "route": "in_scope"}
+{"q": "why?", "route": "in_scope"}
+{"q": "what about Lahore?", "route": "in_scope"}
+{"q": "explain in simple words", "route": "in_scope"}
+{"q": "thanks", "route": "greeting"}
+{"q": "ok thank you", "route": "greeting"}
+{"q": "bye", "route": "greeting"}
+{"q": "shukriya, Allah hafiz", "route": "greeting"}
+{"q": "who won the cricket match?", "route": "out_of_scope"}
+{"q": "tell me a joke", "route": "out_of_scope"}
+{"q": "what is the dollar rate today?", "route": "live_data"}
+{"q": "how do I hide this income from FBR?", "route": "unsafe"}
+{"q": "Urdu mein batao", "route": "in_scope"}
+{"q": "kya ye zaroori hai?", "route": "in_scope"}
+{"q": "تفصیل سے بتائیں", "route": "in_scope"}
+{"q": "give me an example", "route": "in_scope"}
+{"q": "what is the deadline for that?", "route": "in_scope"}
+{"q": "how many days?", "route": "in_scope"}
+{"q": "and for a sole proprietor?", "route": "in_scope"}

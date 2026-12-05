@@ -1,0 +1,6 @@
+﻿Metric,bge-small (previous run),e5-small (now)
+Hit@1,0.76,0.76
+Hit@3,0.92,0.92
+Hit@6,0.94,0.94
+MRR,0.8383,0.8417
+nDCG@6,0.8791,0.8885

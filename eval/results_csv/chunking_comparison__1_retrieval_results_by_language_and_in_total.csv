@@ -1,0 +1,7 @@
+﻿Chunking,Language,Questions,Hit@1,Hit@3,Hit@6,MRR,nDCG@6,Precision@6,Routing accuracy,p50 ms
+"Fixed-size (220 words, 40 overlap)",English,50,0.76,0.92,0.94,0.842,0.86,0.283,0.98,2895
+"Fixed-size (220 words, 40 overlap)",Roman Urdu,50,0.54,0.78,0.84,0.663,0.704,0.25,0.98,3159
+"Fixed-size (220 words, 40 overlap)",Total,100,0.65,0.85,0.89,0.752,0.782,0.267,0.98,3063
+Semantic (topic breaks),English,50,0.72,0.9,0.92,0.811,0.828,0.28,0.98,1879
+Semantic (topic breaks),Roman Urdu,50,0.52,0.74,0.78,0.616,0.651,0.23,0.98,1943
+Semantic (topic breaks),Total,100,0.62,0.82,0.85,0.713,0.739,0.255,0.98,1894

@@ -1,0 +1,20 @@
+{"id": "ur_g001", "gold_id": "g001", "question": "کمپنی کو اپنے رجسٹرڈ دفتر کے بارے میں رجسٹرار کو کتنے دنوں میں اطلاع دینی ہوتی ہے؟", "gold_docs": ["companies_act_2017"], "domain": "legal"}
+{"id": "ur_g003", "gold_id": "g003", "question": "پرائیویٹ کمپنی کے لیے کم از کم کتنے ڈائریکٹر ضروری ہیں؟", "gold_docs": ["companies_act_2017"], "domain": "legal"}
+{"id": "ur_g004", "gold_id": "g004", "question": "سنگل ممبر کمپنی کو کتنے ڈائریکٹرز کی ضرورت ہوتی ہے؟", "gold_docs": ["companies_act_2017"], "domain": "legal"}
+{"id": "ur_g006", "gold_id": "g006", "question": "ایک پرائیویٹ کمپنی کے زیادہ سے زیادہ کتنے ممبر ہو سکتے ہیں؟", "gold_docs": ["companies_act_2017"], "domain": "legal"}
+{"id": "ur_g008", "gold_id": "g008", "question": "لمیٹڈ لائبیلٹی پارٹنرشپ کے لیے کتنے پارٹنرز ضروری ہیں؟", "gold_docs": ["llp_act_2017"], "domain": "legal"}
+{"id": "ur_g009", "gold_id": "g009", "question": "کون سا معاہدہ قانونی طور پر درست کنٹریکٹ بنتا ہے؟", "gold_docs": ["contract_act_1872"], "domain": "legal"}
+{"id": "ur_g011", "gold_id": "g011", "question": "ٹریڈ مارک کتنے عرصے کے لیے رجسٹر ہوتا ہے اور کیا اس کی تجدید ہو سکتی ہے؟", "gold_docs": ["trade_marks_ordinance_2001"], "domain": "legal"}
+{"id": "ur_g013", "gold_id": "g013", "question": "پاکستان میں پیٹنٹ کی مدت کتنی ہے؟", "gold_docs": ["patents_ordinance_2000"], "domain": "legal"}
+{"id": "ur_g014", "gold_id": "g014", "question": "آجر کو کسی ملازم کے لیے ای او بی آئی کا کنٹریبیوشن کس شرح سے دینا ہوتا ہے؟", "gold_docs": ["eobi_act_1976"], "domain": "legal"}
+{"id": "ur_g018", "gold_id": "g018", "question": "سیلز ٹیکس ایکٹ 1990 کے تحت سیلز ٹیکس کی معیاری شرح کیا ہے؟", "gold_docs": ["sales_tax_act_1990"], "domain": "tax"}
+{"id": "ur_g019", "gold_id": "g019", "question": "انکم ٹیکس آرڈیننس کے تحت ٹیکس سال کس مدت پر مشتمل ہوتا ہے؟", "gold_docs": ["income_tax_ordinance_2001"], "domain": "tax"}
+{"id": "ur_g021", "gold_id": "g021", "question": "آئی ٹی کمپنیوں کو پی ایس ای بی رجسٹریشن سے کیا فائدے ملتے ہیں؟", "gold_docs": ["startup_pk_pseb_registration"], "domain": "tax"}
+{"id": "ur_g024", "gold_id": "g024", "question": "کیا پاکستان میں الیکٹرانک دستخط قانونی طور پر درست ہے؟", "gold_docs": ["electronic_transactions_ordinance_2002"], "domain": "digital"}
+{"id": "ur_g026", "gold_id": "g026", "question": "پیکا کے تحت کسی انفارمیشن سسٹم تک غیر مجاز رسائی کی سزا کیا ہے؟", "gold_docs": ["peca_2016"], "domain": "digital"}
+{"id": "ur_g028", "gold_id": "g028", "question": "کیا پاکستان میں ٹیلی کمیونیکیشن سروس دینے کے لیے لائسنس ضروری ہے؟", "gold_docs": ["telecom_reorganization_act_1996"], "domain": "digital"}
+{"id": "ur_g029", "gold_id": "g029", "question": "پاکستان میں ورچوئل اثاثوں کو کون سا ادارہ ریگولیٹ کرتا ہے؟", "gold_docs": ["virtual_assets_act_2026"], "domain": "digital"}
+{"id": "ur_g031", "gold_id": "g031", "question": "این آئی ایس ٹی سائبر سیکیورٹی فریم ورک 2.0 کے چھ فنکشن کون سے ہیں؟", "gold_docs": ["nist_csf_2_0"], "domain": "standards"}
+{"id": "ur_g043", "gold_id": "g043", "question": "پاکستان اسٹارٹ اپ فنڈ کسی اسٹارٹ اپ کو کتنی فنڈنگ دے سکتا ہے؟", "gold_docs": ["ignite_pakistan_startup_fund"], "domain": "funding"}
+{"id": "ur_g044", "gold_id": "g044", "question": "اسپیشل ٹیکنالوجی زونز میں کاروبار کو کون سی ٹیکس مراعات ملتی ہیں؟", "gold_docs": ["stza_act_2021"], "domain": "funding"}
+{"id": "ur_g049", "gold_id": "g049", "question": "مالی سال 2024-25 میں پاکستان کی آئی ٹی برآمدات کتنی تھیں؟", "gold_docs": ["pseb_annual_report_2025"], "domain": "funding"}

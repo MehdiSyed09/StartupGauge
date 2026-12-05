@@ -1,0 +1,5 @@
+﻿Measure,Language,Only without glossary,Only with glossary,p-value
+Hit@1,English,0,0,1.0
+Hit@6,English,0,0,1.0
+Hit@1,Roman Urdu,2,4,0.69
+Hit@6,Roman Urdu,1,4,0.38

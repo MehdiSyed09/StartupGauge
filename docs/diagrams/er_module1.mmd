@@ -1,0 +1,123 @@
+erDiagram
+    users ||--o{ memberships : "belongs to"
+    workspaces ||--o{ memberships : has
+    plans ||--o{ workspaces : "limits"
+    workspaces ||--o{ invitations : sends
+    users ||--o{ invitations : "invited_by"
+    workspaces ||--|| startup_profile : "one profile"
+    workspaces ||--o| investor_preferences : "optional step 5"
+    workspaces ||--o{ uploaded_file : stores
+    users ||--o{ uploaded_file : uploads
+    users ||--o{ blocked_term : "added_by"
+    users ||--o{ audit_log : actor
+    workspaces ||--o{ audit_log : about
+    workspaces ||--o{ usage_event : counts
+
+    users {
+        string id PK
+        string email UK "login, unique"
+        string name "full name"
+        string language "en or ur"
+        string role "founder or admin (admin = super admin)"
+        bool email_verified
+        bool is_active
+        string created_at "date joined"
+        string last_login
+    }
+    plans {
+        string key PK "free founder team incubator"
+        int price_pkr "display only"
+        int max_members
+        int max_questions_per_month
+        int max_uploads
+        int max_upload_mb
+    }
+    workspaces {
+        string id PK
+        string name
+        string slug
+        string plan FK
+        string created_by FK
+        string created_at
+        bool is_active
+    }
+    memberships {
+        int id PK
+        string workspace_id FK
+        string user_id FK
+        string role "admin or member"
+        string invited_by FK
+        string joined_at
+    }
+    invitations {
+        int id PK
+        string workspace_id FK
+        string email
+        string role
+        string token "SHA-256 of the link token"
+        string invited_by FK
+        string expires_at "7 days"
+        string accepted_at
+        bool revoked
+    }
+    startup_profile {
+        string workspace_id PK
+        string startup_name
+        string one_line_idea
+        string sector
+        string stage
+        string city
+        string province
+        string legal_form
+        json customer_locations
+        json data_collected
+        json top_needs
+        float amount_needed
+        json completed_steps
+        string updated_at
+    }
+    investor_preferences {
+        string workspace_id PK
+        float amount_needed
+        string stage
+        json investor_type
+        json wants_from_investor
+        string equity_range
+        string local_or_foreign
+    }
+    uploaded_file {
+        string id PK
+        string workspace_id FK
+        string uploaded_by FK
+        string original_name
+        string stored_path "private_media"
+        string file_type "pdf docx txt"
+        int size_bytes
+        string status "stored processing ready failed"
+    }
+    blocked_term {
+        int id PK
+        string term UK
+        string language "en or ur"
+        bool is_active
+        string added_by FK
+    }
+    audit_log {
+        int id PK
+        string at
+        string user_id FK "actor"
+        string action
+        string target_type
+        string target_id
+        string workspace_id FK
+        json details
+    }
+    usage_event {
+        int id PK
+        string workspace_id FK
+        string event_type "login signup question upload invite"
+        int tokens
+        float cost_pkr
+        float seconds
+        string created_at
+    }

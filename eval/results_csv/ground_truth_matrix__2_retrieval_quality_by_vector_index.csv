@@ -1,0 +1,4 @@
+﻿Index,nDCG@6,Precision@6,Recall@6,Hit@6,MRR,p50 ms
+FAISS Flat (exact),0.644,0.553,0.406,0.94,0.842,1257
+FAISS HNSW,0.644,0.553,0.406,0.94,0.842,1210
+NumPy exact,0.644,0.553,0.406,0.94,0.842,1326

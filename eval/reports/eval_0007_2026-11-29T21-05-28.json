@@ -1,0 +1,3520 @@
+{
+ "metrics": {
+  "retriever": {
+   "hit@1": 0.74,
+   "hit@3": 0.9,
+   "hit@6": 0.9,
+   "recall@6": 0.9,
+   "precision@6": 0.3663,
+   "mrr": 0.8167,
+   "ndcg@6": 0.8527,
+   "routing_accuracy": 0.98,
+   "global_hit@6_no_router": 0.92,
+   "retrieval_p50_ms": 3187,
+   "retrieval_p95_ms": 7926
+  },
+  "dataset": {
+   "questions": 60,
+   "answerable": 50,
+   "unanswerable": 10,
+   "documents_covered": 37
+  },
+  "generator": {
+   "faithfulness": 1.0,
+   "key_fact_correctness": 0.6462,
+   "llm_judge_correctness": null,
+   "answer_relevancy": 0.8529,
+   "citation_precision": 0.5748,
+   "answer_rate_in_scope": 0.98,
+   "refusal_rate_out_of_scope": 0.9,
+   "degraded_rate": 0.0,
+   "latency_p50_ms": 3384,
+   "latency_p95_ms": 8833,
+   "providers": {
+    "none": 9,
+    "offline": 51
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "g001",
+   "question": "Within how many days must a company notify the registrar of its registered office?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 6509,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      27,
+      28
+     ],
+     "rerank": 8.178,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      272,
+      272
+     ],
+     "rerank": 4.19,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      40,
+      41
+     ],
+     "rerank": 3.872,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Registered office of company. (1) A company shall have a registered office to which all communications and notices shall be addressed and within a period of thirty days of its incorporation, notify to the registrar in the specified manner. [1]\n- (2) Notice of any change in situation of the registered office shall be given to the registrar in a specified form within a period of fifteen days after the date of change: Provided that the change of registered office of a company from,  (a) one city in a Province to another; or (b) a city to another in any part of Pakistan not forming part of a Province; shall require approval of general meeting through special resolution. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2459,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.882
+  },
+  {
+   "id": "g002",
+   "question": "When must a company hold its first annual general meeting, and when after that?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2685,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 0.5,
+   "ndcg@6": 0.6309297535714575,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      51,
+      51
+     ],
+     "rerank": 7.368,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      89,
+      89
+     ],
+     "rerank": 6.611,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      377,
+      378
+     ],
+     "rerank": 5.659,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Ltd. company, shall hold, an annual general meeting within sixteen months from the date of its incorporation and thereafter once in every calendar year within a period of one hundred and twenty days following the close of its financial year.It is required to keep records of minutes of all meetings of shareholders and board meetings. The board may at any time call an extra-ordinary general meeting of the company to consider any matter which requires the approval of the company in a general meeting. [1]\n- Annual general meeting.  (1) Every company, shall hold, an annual general meeting within sixteen months from the date of its incorporation and thereafter once in every calendar year within a period of one hundred and twenty days following the close of its financial year: Provided that, in the case of a listed company, the Commission, and, in any other case, the registrar, may for any special reason extend the time within which any annual general meeting, shall be held by a period not exceeding thirty days. [2]\n- A general meeting to be called annual general meeting, shall be held, in accordance with the provisions of Section 132, within sixteen months (16) months from the date of incorporation of the company and thereafter once at least in every calendar year within a period of four (4) months following the close of its financial year as may be determined by the directors. All other meetings of the members of the company other than an annual general meeting shall be called, extraordinary general meetings\". [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 8833,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.3333333333333333,
+   "answer_relevancy": 0.885
+  },
+  {
+   "id": "g003",
+   "question": "What is the minimum number of directors for a private company?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 5363,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.25,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      102,
+      102
+     ],
+     "rerank": 8.387,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      376,
+      376
+     ],
+     "rerank": 2.279,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      380,
+      381
+     ],
+     "rerank": 0.535,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- The number of directors shall not be less than three (3) and not more than nine (9). The directors of a company shall, subject to section 154, fix the number of elected directors of the company not late r than thirty -five days before the convening of the general meeting at which directors are to be elected, and the number so fixed shall not be changed except with the prior approval of a general meeting of the company such that the minimum number of directors shall not be, at any time, less than three (3). [3]\n- The number of members with which the company proposes to be registered is \u2026\u2026, but the minimum number of members shall not be, at any time, less than three (3). However, the directors may, from time to time, whenever the company or the business of the company requires, increase the number of members. 3. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4977,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8381
+  },
+  {
+   "id": "g004",
+   "question": "How many directors does a single member company need?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 3559,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      102,
+      102
+     ],
+     "rerank": 7.23,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      349,
+      350
+     ],
+     "rerank": 1.947,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      376,
+      376
+     ],
+     "rerank": 1.885,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- The number of members with which the company proposes to be registered is 200, but the directors may, from time to time, whenever the company or the business of the company requires it, register an increase of members. 3. [2]\n- The number of members with which the company proposes to be registered is \u2026\u2026, but the minimum number of members shall not be, at any time, less than three (3). However, the directors may, from time to time, whenever the company or the business of the company requires, increase the number of members. 3. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 3384,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8315
+  },
+  {
+   "id": "g005",
+   "question": "How much notice must be sent to members before an annual general meeting?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 1793,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      89,
+      89
+     ],
+     "rerank": 5.429,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      388,
+      388
+     ],
+     "rerank": 4.713,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      325,
+      325
+     ],
+     "rerank": 4.659,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- COPY OF ACCOUNTS TO BE SENT TO MEMBERS 58. A copy of financial statements alongwi th the reports of directors and auditors of the company shall, at least twenty -one (21) clear days before the holding of the general meeting, be sent to all the members and the persons entitled to receive notices of general meetings, in the manner in which notices are to be given as provided in section 55 of the Act. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2328,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8336
+  },
+  {
+   "id": "g006",
+   "question": "What is the maximum number of members a private company can have?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2228,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 0.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      23,
+      24
+     ],
+     "rerank": 2.55,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      102,
+      102
+     ],
+     "rerank": 2.329,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      376,
+      376
+     ],
+     "rerank": 1.925,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- The number of members with which the company proposes to be registered is \u2026\u2026, but the minimum number of members shall not be, at any time, less than three (3). However, the directors may, from time to time, whenever the company or the business of the company requires, increase the number of members. 3. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2868,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8218
+  },
+  {
+   "id": "g007",
+   "question": "What is the quorum for a general meeting of a private company with share capital?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2815,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.2,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      93,
+      94
+     ],
+     "rerank": 6.472,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      86,
+      87
+     ],
+     "rerank": 2.874,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      325,
+      325
+     ],
+     "rerank": 2.257,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Statutory meeting of company. (1) Every public company having a share capital shall, within a period of one hundred and eighty days from the date at which the company is entitled to commence business or within nine months from the date of its incorporation whichever is earlier, hold a general meeting of the members of the company, to be called the, statutory meeting\": Provided that in case first annual general meeting of a company is decided to be held earlier, no statutory meeting shall be required. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2597,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8583
+  },
+  {
+   "id": "g008",
+   "question": "How many partners does a limited liability partnership need?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 5298,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 0.5,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      32,
+      32
+     ],
+     "rerank": 3.217,
+     "relevant": false
+    },
+    {
+     "doc_id": "llp_act_2017",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": 3.132,
+     "relevant": true
+    },
+    {
+     "doc_id": "llp_act_2017",
+     "pages": [
+      11,
+      12
+     ],
+     "rerank": 2.707,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Appointment of Auditor \u2022 An LLP must have at least two partners and it cannot have more than twenty partners. [1]\n- Guide to Partnership Registration & Compliance Disadvantages of a Limited Liability Partnership \u2022Name reservation can be a cumbersome process if the name is slightly ...similar or identical to oth er existing companies in SECP and IPO database ...or if a similar domain exists similar to the proposed name. [1]\n- Every partner of a lim ited liability partnersh ip is its agent subject !o its [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 10299,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.5,
+   "answer_relevancy": 0.8554
+  },
+  {
+   "id": "g009",
+   "question": "What makes an agreement a valid contract?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 4375,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 3.405,
+     "relevant": true
+    },
+    {
+     "doc_id": "partnership_act_1932",
+     "pages": [
+      21,
+      22
+     ],
+     "rerank": 0.464,
+     "relevant": false
+    },
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      22,
+      22
+     ],
+     "rerank": 0.351,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object, and are not hereby expressly declared to be void. [1]\n- Any partner may, upon the sale of the goodwill of a firm, make an agreement with the buyer that such partner will not carry on any business similar to that of the firm within a specified period or within specified local limits, and, notwithstanding anything contained in section 27 of the Contract Act, 1872, such agreement shall be valid if the restrictions imposed are reasonable. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 11201,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.5,
+   "answer_relevancy": 0.8528
+  },
+  {
+   "id": "g010",
+   "question": "Who is competent to enter into a contract?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 3518,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 7.239,
+     "relevant": true
+    },
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 1.128,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      127,
+      128
+     ],
+     "rerank": -0.258,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Every person is competent to contract who is of the age of majority according to the law to which he is subject, and who is of sound mind, and is not disqualified from contracting by any law to which he is subject. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 5238,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8147
+  },
+  {
+   "id": "g011",
+   "question": "For how long is a trade mark registered, and can the registration be renewed?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 3495,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "trade_marks_ordinance_2001",
+     "pages": [
+      21,
+      21
+     ],
+     "rerank": 9.494,
+     "relevant": true
+    },
+    {
+     "doc_id": "trade_marks_ordinance_2001",
+     "pages": [
+      68,
+      68
+     ],
+     "rerank": 8.731,
+     "relevant": false
+    },
+    {
+     "doc_id": "trade_marks_ordinance_2001",
+     "pages": [
+      21,
+      21
+     ],
+     "rerank": 6.994,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Duration and renewal of registration.- (1) A trade mark shall be registered for a period of ten years from the date of registration. (2) The registration may be renewed under section 35 for a further period of ten years. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2600,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8948
+  },
+  {
+   "id": "g012",
+   "question": "How long does copyright last for a published literary work?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 7926,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 1.0,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "copyright_ordinance_1962",
+     "pages": [
+      20,
+      20
+     ],
+     "rerank": 6.823,
+     "relevant": true
+    },
+    {
+     "doc_id": "copyright_ordinance_1962",
+     "pages": [
+      20,
+      21
+     ],
+     "rerank": 4.821,
+     "relevant": true
+    },
+    {
+     "doc_id": "copyright_ordinance_1962",
+     "pages": [
+      21,
+      21
+     ],
+     "rerank": 4.602,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Term of copyright in published literary, dramatic, musical and artistic works.----- Except as otherwise hereinafter pr ovided, copyright shall subsist in any literary, dramatic, musical or artistic work (other than a photograph) published within the life time of the author until fifty years from the beginning of the calendar year next following the year in which the author dies. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 3945,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8636
+  },
+  {
+   "id": "g013",
+   "question": "What is the term of a patent in Pakistan?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 5917,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 0.0,
+   "top_passages": [
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      44,
+      44
+     ],
+     "rerank": 4.14,
+     "relevant": false
+    },
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      38,
+      38
+     ],
+     "rerank": 3.616,
+     "relevant": false
+    },
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 3.062,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Explanation 2. The use of words \"patent\", \"patented\", \"patent applied for \", \"pending\" or other words expressing or implying that an article is patented or that a patent has been applied for shall be deemed to refer to a patent in force in Pakistan, or to a pending application for a patent in Pakistan, as the case may be, unless there is an accompanying indication that the patent has been obtained or applied for in any country outside Pakistan. [1]\n- If any person falsely represents that any article sold by him is patented in Pakistan or is the subject of an application for a patent in Pakistan, he shall be punishable with fine which may extend to five thousand rupees. [1]\n- (4) The beneficiary of the nonvoluntary license shall have the right to exploit the patented invention in Pakistan according to the terms set out in the decision issuing the license, shall commence the exploitation of the patented invention within the time limit fixed in the said decision and, thereafter, shall exploit the patented invention sufficiently. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 3340,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8362
+  },
+  {
+   "id": "g014",
+   "question": "At what rate must an employer pay EOBI contributions for a worker?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 3187,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 0.5,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      23,
+      24
+     ],
+     "rerank": 5.431,
+     "relevant": false
+    },
+    {
+     "doc_id": "eobi_act_1976",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 4.425,
+     "relevant": true
+    },
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      40,
+      40
+     ],
+     "rerank": 4.032,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Following are some other legal compliance need to be pondered: \u2022Employees' Old Age Benefit Institution \u2022Provincial Employees' Social Security Institution \u2022Industry Specific compliance \u2022 Employers must adhere to monthly reporting requirements by submitting contribution reports and payments to EOBI within stipulated deadlines to avoid penalties. Provincial Employees' Old Age Benefit Institution: If a business has employees with having salary equal to or less than current minimum wage rate plus 5,000 (current minimum wage rate (Sindh: 37000, Balochistan: 32000) it must be registered in their respective provinces. [3]\n- Contributions are based on a percentage of employees' wages, with both employers and employees sharing the contribution. EOBI plays a vital role in promoting social welfare and economic stability by providing a safety net for employees and their dependents during times of need. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 7911,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8916
+  },
+  {
+   "id": "g015",
+   "question": "How many members must a workplace harassment inquiry committee have?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 4087,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "workplace_harassment_act_2010",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 5.869,
+     "relevant": true
+    },
+    {
+     "doc_id": "workplace_harassment_act_2010",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 1.033,
+     "relevant": false
+    },
+    {
+     "doc_id": "workplace_harassment_act_2010",
+     "pages": [
+      6,
+      6
+     ],
+     "rerank": -0.26,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Inquiry Committee. (1) Each organization shall constitute an Inquiry Committee within thirty days of the enactment of this Act to enquire into complaints under this Act. (2) The Committee shall consist of three members of whom at least one member shall be a woman. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 5908,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8408
+  },
+  {
+   "id": "g016",
+   "question": "Can an unregistered partnership firm file a suit to enforce a contract?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 19948,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "partnership_act_1932",
+     "pages": [
+      26,
+      26
+     ],
+     "rerank": 4.81,
+     "relevant": true
+    },
+    {
+     "doc_id": "partnership_act_1932",
+     "pages": [
+      26,
+      27
+     ],
+     "rerank": 4.388,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      277,
+      277
+     ],
+     "rerank": 0.688,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- XXXI of 2023 S. 11 (2) No suit to enforce a right arising from a contract shall be instituted in any Court by or on behalf of a firm against any third party unless the firm is registered and the persons suing are or have been shown in the Register of Firms as partners in the firm. [2]\n- Effect of non-registration-----(1) No suit to enforce a right arising from a contract or conferred by this Act shall be instituted in any Court by or on behalf of any person suing as a partner in a firm against the firm or any person alleged to be or to have been a partner in the firm unless the firm is registered and the person suing is or has been shown in the Register of Firms as a partner in the firm. 14 Word subs by Sindh Act No. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 7147,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8676
+  },
+  {
+   "id": "g017",
+   "question": "When is a business presumed to be dominant under the Competition Act?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 6044,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 0.6131471927654584,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "competition_act_2010",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 6.492,
+     "relevant": true
+    },
+    {
+     "doc_id": "competition_act_2010",
+     "pages": [
+      15,
+      15
+     ],
+     "rerank": 2.578,
+     "relevant": false
+    },
+    {
+     "doc_id": "competition_act_2010",
+     "pages": [
+      9,
+      10
+     ],
+     "rerank": 2.021,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- (1) No undertaking shall enter into a merger which substantially lessens competition by creating or strengthening a dominant position in the relevant market. (2) Notwithstanding the provisions contained in the Act where an undertaking, intends to acquire the shares or assets of another undertaking, or two or more undertakings intend to merge the whole or part of their businesses, and meet the pre merger notification thresholds stipulated in regulations prescribed by the Commission, such undertaking or undertakings shall apply for clearance from the Commission of the intended merger. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4612,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.822
+  },
+  {
+   "id": "g018",
+   "question": "What is the standard rate of sales tax under the Sales Tax Act, 1990?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 6187,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.25,
+   "mrr": 0.5,
+   "ndcg@6": 0.6309297535714575,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sales_tax_act_1990",
+     "pages": [
+      41,
+      41
+     ],
+     "rerank": 4.865,
+     "relevant": false
+    },
+    {
+     "doc_id": "sales_tax_act_1990",
+     "pages": [
+      29,
+      29
+     ],
+     "rerank": 3.793,
+     "relevant": true
+    },
+    {
+     "doc_id": "sales_tax_act_1990",
+     "pages": [
+      32,
+      32
+     ],
+     "rerank": 3.626,
+     "relevant": false
+    }
+   ],
+   "answer": "I could not find this in StartupGauge's verified documents, so I won't guess. Try rephrasing, or ask about a specific law, tax or topic.",
+   "abstained": true,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.081,
+   "latency_ms": 2292,
+   "abstention_correct": 0.0
+  },
+  {
+   "id": "g019",
+   "question": "What period does a tax year cover under the Income Tax Ordinance?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 3211,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 0.5,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      373,
+      373
+     ],
+     "rerank": 6.074,
+     "relevant": false
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      160,
+      161
+     ],
+     "rerank": 4.877,
+     "relevant": true
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      161,
+      162
+     ],
+     "rerank": 4.68,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- (9) Where the tax year of a person changes as a result of an order under sub-section (3) or sub-section (4), the period between the end of the last tax year prior to change and the date on which the changed tax year commences shall be treated as a separate tax year, to be known as the \"transitional tax year\". (10) In this Ordinance, a reference to a particular financial year shall, unless the context otherwise requires, include a special tax year or a transitional tax year commencing during the financial year. [3]\n- (7) Where the tax year of a person changes as a result of sub -section (2), (3) or (5), the period between the last full tax year prior to the change and the date on which the changed tax year commences shall be treated as a separate tax year, to be known as the \"transitional year\". (8) In this Ordinance, a reference to a particular financial year shall include a special year or a transitional year of a person commencing during the financial year. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 7160,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8521
+  },
+  {
+   "id": "g020",
+   "question": "Who has to register as a taxpayer under the Income Tax Ordinance?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 2720,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      404,
+      404
+     ],
+     "rerank": 6.04,
+     "relevant": true
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      249,
+      249
+     ],
+     "rerank": 5.12,
+     "relevant": false
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      414,
+      414
+     ],
+     "rerank": 5.05,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Where any person being a trader or a shopkeeper who is required to apply for registration under this Ordinance but fails to register or fails to pay advance tax as specified in a scheme of special procedure prescribed under section 99B. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2993,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8354
+  },
+  {
+   "id": "g021",
+   "question": "What benefits does PSEB registration give to IT companies?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 4753,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 6.795,
+     "relevant": true
+    },
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 6.756,
+     "relevant": true
+    },
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.503,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Profit Repatriation and Investor Confidence One of the standout advantages of PSEB registration is seamless profit repatriation for IT and ITES businesses. Once your company is registered, you're empowered to transfer 100% of your earnings abroad without restrictive deductions or bureaucratic hurdles. [3]\n- PSEB Registration is the official process for IT/ITES companies, freelancers, and call centers to register with the board. Once approved, the PSEB Registration Certificate: - Serves as proof of legal status within Pakistan's IT export ecosystem - Grants eligibility for tax benefits and export remittance certifications - Enables participation in local and international initiatives - Demonstrates your legitimacy and compliance to investors and partners Who Is Eligible for PSEB Registration? [1]\n- It reassures investors that your business operates transparently and in accordance with regulatory standards, drastically reducing concerns about legal ambiguities or financial irregularities. In short, PSEB registration not only makes your profits portable, but it also safeguards investor interests through trust and compliance. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4385,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.5,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8885
+  },
+  {
+   "id": "g022",
+   "question": "Who can authorise a person to deal in foreign exchange in Pakistan?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 2354,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      6,
+      6
+     ],
+     "rerank": 7.3,
+     "relevant": true
+    },
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 5.931,
+     "relevant": true
+    },
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 5.236,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Authorised dealers in foreign exchange. (1) The State Bank may, on application made to it in this behalf, authorise any person to deal in foreign exchange. [1]\n- Authorized money changers in foreign exchange. (1) The State Bank may, on application made to it in this behalf, and on payment of a fee prescribed by it, form time to time, authorize any person to deal in foreign currency notes and coins. (2) The power conferred under sub -section (1) shall be exercised on the basis of criteria prescribed, and recommendation s made, by a committee consisting of such official a nd non-official representatives as may be nominated by the State Bank. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4577,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8134
+  },
+  {
+   "id": "g023",
+   "question": "How do I register my business with the Balochistan Revenue Authority?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 2956,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "smeda_bra_registration",
+     "pages": [
+      5,
+      9
+     ],
+     "rerank": 9.436,
+     "relevant": true
+    },
+    {
+     "doc_id": "smeda_bra_registration",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 9.05,
+     "relevant": true
+    },
+    {
+     "doc_id": "smeda_bra_registration",
+     "pages": [
+      10,
+      12
+     ],
+     "rerank": 8.669,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- When you register your business with the state you'll receive a state identification number that allows you to route state taxes on the employee's behalf. If you are planning a startup then you should register it. [2]\n- Registration of business is a primary thing for any business during incorporation. Business Registration in Pakistan is not that difficult because there are types of form of business available you can register your business under Company law, LLP laws, or Partnership Laws. [2]\n- We recommend you to use this service to register your company. Registration of business is very important, it will give you many benefits, and it will protect your business and secure your rights against the third party and in the case of failure of registration you may have to face legal consequences. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4271,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8575
+  },
+  {
+   "id": "g024",
+   "question": "Is an electronic signature legally valid in Pakistan?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 3580,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 1.877,
+     "relevant": false
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      12,
+      13
+     ],
+     "rerank": 0.962,
+     "relevant": false
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      13,
+      13
+     ],
+     "rerank": 0.894,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- (2) Any provision in any licence issued by the Pakistan Telecommunication Authority under the aforesaid Act prohibiting t he provision or use of cryptography services shall cease to have effect subject to provisions of this Ordinance. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2862,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8023
+  },
+  {
+   "id": "g025",
+   "question": "Can a document be rejected only because it is in electronic form?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 2417,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 4.162,
+     "relevant": true
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      8
+     ],
+     "rerank": 1.473,
+     "relevant": true
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 0.471,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Legal recognition of electronic forms., No document, record, information, communication or transaction shall be denied legal recognition, admissibility, effect, validity, proof or enforceability on the ground that it is in electronic form and has not been attested by any witness. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2314,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8596
+  },
+  {
+   "id": "g026",
+   "question": "What is the punishment for unauthorized access to an information system under PECA?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 3193,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 8.464,
+     "relevant": true
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      14,
+      15
+     ],
+     "rerank": 7.397,
+     "relevant": true
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      17,
+      17
+     ],
+     "rerank": 6.454,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Unauthorized access to information system or data.  Whoever with dishonest intention gains unauthorized access to any information system or data shall be punished with imprisonment for a term which may extend to three months or with fine which may extend to fifty thousand rupees or with both. [1]\n- Unauthorized access to critical infrastructure information system or data.  Whoever with dishonest intention gains unauthorized access to any critical infrastructure information system or data shall be punished with im prisonment which may extend to three years or with fine which may extend to one million rupees or with both. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 3448,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8596
+  },
+  {
+   "id": "g027",
+   "question": "What is the punishment for copying or transmitting data without authorization under PECA?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 2674,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 8.229,
+     "relevant": true
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      15,
+      15
+     ],
+     "rerank": 7.993,
+     "relevant": true
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": 6.13,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Unauthorized copying or transmission of data.  Whoever with dishonest intention and without authorization copies or otherwise transmits or causes to be transmitted any data shall be punished with imprisonment for a term which may extend to six months, or with fine which may extend to one hundred thousand rupees or with both. [1]\n- Unauthorized copying or transmission of critical infrastructure data.  Whoever with dishonest intention and without authorization copies or othe rwise transmits or causes to be transmitted any critical infrastructure data shall be punished with imprisonment for a term which may extend to five years, or with fine which may extend to five million rupees or with both. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2866,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8803
+  },
+  {
+   "id": "g028",
+   "question": "Do I need a licence to provide telecommunication services in Pakistan?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 2070,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      18,
+      18
+     ],
+     "rerank": 8.688,
+     "relevant": true
+    },
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      31,
+      32
+     ],
+     "rerank": 7.582,
+     "relevant": false
+    },
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      6,
+      6
+     ],
+     "rerank": 7.453,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- (2) Within six months of the commencing date of this Act, the Authority shall grant a licence to the Company in Pakistan, excluding the Northern Areas, Azad Jammu and Kashmir, for a period of twenty-five years on payment of licence fee determined by the Authority. (3) No licences to provide basic telephone service shall be issued by the Authority for a period of seven years from the effective date referred to in section 35 vesting property in the Company other than to the National Telecommunication Corporation and the Company. [2]\n- (h) \"licence\" means an authorization granted by the Authority for the establishment, operation or maintenance of any telecommunication system or provision of any telecommunication service; (i) \"international telephony service\" means any direct or indirect telecommunication service, whether or not in digital form, conveyed by any means between a point in Pakistan and a point in another country, other than radio/broadcasting or television broadcasting; (j) \"licencee\" means the grantee or holder of a licence; 1Ins by Act No. [3]\n- (2) No licensee shall establish, maintain or operate any telecommunication system or provide any telecommunication service which is not authorized under the licence. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2840,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.3333333333333333,
+   "answer_relevancy": 0.8592
+  },
+  {
+   "id": "g029",
+   "question": "Which authority regulates virtual assets in Pakistan?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 2486,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 0.3333333333333333,
+   "ndcg@6": 0.5,
+   "first_relevant_rank": 3,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "virtual_assets_act_2026",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": 8.488,
+     "relevant": false
+    },
+    {
+     "doc_id": "virtual_assets_act_2026",
+     "pages": [
+      12,
+      12
+     ],
+     "rerank": 8.024,
+     "relevant": false
+    },
+    {
+     "doc_id": "virtual_assets_act_2026",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 8.02,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Establishment of the Authority. (1) After the commencement of this Act, an authority shall be established to be known as the Pakistan Virtual Assets Regulatory Authority, which shall carry out the purposes of this Act. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2460,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8572
+  },
+  {
+   "id": "g030",
+   "question": "How many AI professionals does the National AI Policy 2025 aim to train, and by when?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 2424,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.4,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "drf_national_ai_policy_2025",
+     "pages": [
+      2,
+      3
+     ],
+     "rerank": 6.481,
+     "relevant": true
+    },
+    {
+     "doc_id": "national_ai_policy_2025",
+     "pages": [
+      11,
+      12
+     ],
+     "rerank": 6.282,
+     "relevant": false
+    },
+    {
+     "doc_id": "national_ai_policy_2025",
+     "pages": [
+      25,
+      25
+     ],
+     "rerank": 6.135,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Introduction: Pakistan's bold leap into the future with its newly passed National Artificial Intelligence Policy ( \"AI Policy 2025\" ) promises transformative growth and innovation. At DRF, we have taken a close look at this landmark policy that aims to train one million AI professionals by 2030, fuel AI startups through Innovation and Venture Funds, and foster thousands of civic and local AI projects. [1]\n\n*Up to date? This answer comes from: Digital Rights Foundation: Analysis of Pakistan's National AI Policy 2025. Rates and rules change, so confirm the current version on the regulator's official website (for example FBR or SECP) before acting.*",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 3252,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8557
+  },
+  {
+   "id": "g031",
+   "question": "What are the six functions of the NIST Cybersecurity Framework 2.0?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 3347,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 8.627,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      8,
+      9
+     ],
+     "rerank": 7.286,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      10,
+      10
+     ],
+     "rerank": 7.008,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- This Function also includes the identification of improvement opportunities for the organization's policies, plans, processes, procedures, and practices that support cybersecurity risk management to inform efforts under all six Functions. \u2022 PROTECT (PR), Safeguards to manage the organization's cybersecurity risks are used. [2]\n- improvement opportunities for the organization's policies, plans, processes, procedures, and practices that support cybersecurity risk management to inform efforts under all six Functions. \u2022 PROTECT (PR), Safeguards to manage the organization's cybersecurity risks are used. [1]\n- Outcomes covered by this Function include identity management, authentication, and access control; awareness and training; data security; platform security (i.e. securing the hardware, software, and services of physical and virtual platforms); and the resilience of technology infrastructure. \u2022 DETECT (DE), Possible cybersecurity attacks and compromises are found and analyzed. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4150,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.333,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8437
+  },
+  {
+   "id": "g032",
+   "question": "What are the four functions of the NIST AI Risk Management Framework?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 2945,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.25,
+   "mrr": 0.5,
+   "ndcg@6": 0.6309297535714575,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "nist_ai_rmf",
+     "pages": [
+      8,
+      8
+     ],
+     "rerank": 9.889,
+     "relevant": false
+    },
+    {
+     "doc_id": "nist_ai_rmf",
+     "pages": [
+      25,
+      25
+     ],
+     "rerank": 9.768,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_ai_rmf",
+     "pages": [
+      38,
+      38
+     ],
+     "rerank": 8.898,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- It describes four specific functions to help organizations address the risks of AI systems in practice. These functions - GOVERN, MAP, MEASURE, and MANAGE - are broken down further into categories and subcategories. [1]\n- AI RMF Core The AI RMF Core provides outcomes and actions that enable dialogue, understanding, and activities to manage AI risks and responsibly develop trustworthy AI systems. As illustrated in Figure 5, the Core is composed of four functions: GOVERN, MAP, MEASURE, and MANAGE. [2]\n- MANAGE 4: Risk treatments, including response and recovery, and communication plans for the identified and measured AI risks are documented and monitored regularly. MANAGE 4.1: Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2981,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.3333333333333333,
+   "answer_relevancy": 0.8743
+  },
+  {
+   "id": "g033",
+   "question": "What are the five functions of the NIST Privacy Framework?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 3415,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "nist_privacy_framework",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": 9.005,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_privacy_framework",
+     "pages": [
+      22,
+      22
+     ],
+     "rerank": 8.934,
+     "relevant": false
+    },
+    {
+     "doc_id": "nist_privacy_framework",
+     "pages": [
+      10,
+      10
+     ],
+     "rerank": 7.68,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- The five Privacy Framework Functions are defined as follows: \u2022 Identify-P - Develop the organizational understanding to manage privacy risk for individuals arising from data processing. The activities in the Identify-P Function are foundational for effective use of the Privacy Framework. [1]\n- Cybersecurity Framework Alignment: \u2022 As noted in section 2.1, organizations can use the five Privacy Framework Functions, Identify-P, Govern-P, Control-P, Communicate-P, and Protect-P, to manage privacy risks arising from data processing. Protect-P is specifically focused on managing risks associated with security-related privacy events (e.g. privacy breaches). [2]\n- For this reason, these Functions are included in Table 1, but are greyed out. Alternatively, organizations may use all five of the Cybersecurity Framework Functions in conjunction with Identify-P, Govern-P, Control-P, and Communicate-P to collectively address privacy and security risks. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4599,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.5,
+   "answer_relevancy": 0.856
+  },
+  {
+   "id": "g034",
+   "question": "Which risk is ranked first in the OWASP Top 10 2021?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 1161,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 1.0,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 6.583,
+     "relevant": true
+    },
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 6.453,
+     "relevant": true
+    },
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 6.148,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Overview Moving up from 6 in the previous edition, 90% of applications were tested for some form of misconfiguration, with an average incidence rate of 4.51%, and over 208k occurrences of a Common Weakness Enumeration (CWE) in this risk category. [2]\n- Overview This category is added from the Top 10 community survey (1). The data shows a relatively low incidence rate with above average testing coverage and above-average Exploit and Impact potential ratings. [1]\n- As new entries are likely to be a single or small cluster of Common Weakness Enumerations (CWEs) for attention and awareness, the hope is that they are subject to focus and can be rolled into a larger category in a future edition. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2562,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8271
+  },
+  {
+   "id": "g035",
+   "question": "Do I need environmental approval before starting construction of a project?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 7537,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "environmental_protection_act_1997",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": 4.022,
+     "relevant": true
+    },
+    {
+     "doc_id": "environmental_protection_act_1997",
+     "pages": [
+      16,
+      17
+     ],
+     "rerank": -4.042,
+     "relevant": true
+    },
+    {
+     "doc_id": "environmental_protection_act_1997",
+     "pages": [
+      10,
+      10
+     ],
+     "rerank": -5.556,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Initial environmental examination and environmental impact as sessment. (1) No proponent of a project shall commence construction or operation unless he has filed with the Federal Agency an initial environmental examination or, where the project is likely to cause an adverse environmental effect, an environmental imp act assessment, and has obtained from the Federal Agency approval in respect thereof. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 7849,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.5,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.862
+  },
+  {
+   "id": "g036",
+   "question": "Can I use the PSQCA quality mark on my product without permission?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 1990,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "psqca_act_1996",
+     "pages": [
+      8,
+      8
+     ],
+     "rerank": 4.478,
+     "relevant": true
+    },
+    {
+     "doc_id": "psqca_act_1996",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 3.37,
+     "relevant": true
+    },
+    {
+     "doc_id": "psqca_act_1996",
+     "pages": [
+      8,
+      8
+     ],
+     "rerank": 2.713,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Prohibition of improper use of Authority marks. - No person shall use, in relation to any article, product or process or in the title of any patent or in any trade marks or design the Authority marks except under a license or certificate issued under this Act. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2036,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8149
+  },
+  {
+   "id": "g037",
+   "question": "What is an accredited halal certification body?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 4236,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      3,
+      3
+     ],
+     "rerank": 7.659,
+     "relevant": true
+    },
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      4,
+      4
+     ],
+     "rerank": 5.021,
+     "relevant": true
+    },
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 3.473,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Import of Halal articles and processes. No article or process shall be imported into Pakistan with the description of being a Halal article or process unless it has been certified as such by an Accredited Halal Certification Body in Pakistan or the exporti ng country, recognized by the National Accreditation Body. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4792,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8504
+  },
+  {
+   "id": "g038",
+   "question": "What are the two common types of business plans?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 19765,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 7.968,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 3.92,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 3.663,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Most business plans fall into one of two common categories: traditional or lean startup. Traditional business plans are more common, use a standard structure, and encourage you to go into detail in each section. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 5342,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8542
+  },
+  {
+   "id": "g039",
+   "question": "What is the difference between market research and competitive analysis?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 4616,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 6.798,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.078,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 4.739,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Market research and competitive analysis Market research helps you find customers for your business. Competitive analysis helps you make your business unique. [1]\n- Market analysis You'll need a good understanding of your industry outlook and target market. Competitive research will show you what other businesses are doing and what their strengths are. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 9507,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8474
+  },
+  {
+   "id": "g040",
+   "question": "Why should a small business make a marketing plan?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 2495,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 3.349,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 0.443,
+     "relevant": false
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 0.005,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Marketing and sales Make a marketing plan to persuade consumers to buy your products or services, then decide how you'll accept payment when it's time to make a sale. One of the best ways to stay on schedule and on budget is to make a marketing plan. [1]\n- Your business plan should contain the central elements of your marketing strategy. Your marketing plan turns your strategy into action. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 3400,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8369
+  },
+  {
+   "id": "g041",
+   "question": "How did the National SME Policy 2007 define an SME in Pakistan?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 2991,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 0.5,
+   "ndcg@6": 0.6309297535714575,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "pide_sme_sector",
+     "pages": [
+      12,
+      12
+     ],
+     "rerank": 7.521,
+     "relevant": false
+    },
+    {
+     "doc_id": "pide_sme_sector",
+     "pages": [
+      3,
+      3
+     ],
+     "rerank": 7.249,
+     "relevant": true
+    },
+    {
+     "doc_id": "pide_sme_sector",
+     "pages": [
+      24,
+      24
+     ],
+     "rerank": 5.325,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- As per SME Policy 2007, defines SME as an entity having employment size up to 250, paid up capital up to Rs. 25 million and annual sales turnover up to Rs, 250 million [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 1949,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8469
+  },
+  {
+   "id": "g042",
+   "question": "Which were the first major game studios founded in Pakistan around 2000?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 2348,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.4,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 3.921,
+     "relevant": true
+    },
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      6,
+      6
+     ],
+     "rerank": 3.892,
+     "relevant": true
+    },
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 3.892,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Another notable milestone was the establishment of Mindstorm Studios in 2005, which pioneered game development in the country. [1]\n- Another notable milestone was the establishment of Mindstorm Studios in 2005, which pioneered game development in the country. [2]\n- Another notable milestone was the establishment of Mindstorm Studios in 2005, which pioneered game development in the country. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2599,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.6666666666666666,
+   "answer_relevancy": 0.8166
+  },
+  {
+   "id": "g043",
+   "question": "How much funding can the Pakistan Startup Fund provide to a startup?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 4589,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.4,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "ignite_pakistan_startup_fund",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 8.671,
+     "relevant": true
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      31,
+      31
+     ],
+     "rerank": 7.101,
+     "relevant": false
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      54,
+      54
+     ],
+     "rerank": 6.647,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- These players invest between seed-stage to Series A, and, as noted earlier, account for around 30% of the overall funding raised by startups in 2018 and 2019. At the end of 2018, Sarmayacar, a $30 million venture capital fund, announced their launch, with plans to invest between $100,000 to $2 million in Pakistan technology-enabled startups. [2]\n- As noted in this report, the Fatima-Gobi $20 million fund is a positive example of international funds partnering with local players - not only because local funds can provide much needed local knowledge and networks for international partners, thereby encouraging more global entrants into the Pakistan market, but also because international funds can provide access to global networks and a path for future financing and even potential exits for local startups. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 5283,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.333,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8595
+  },
+  {
+   "id": "g044",
+   "question": "What tax incentives do enterprises in Special Technology Zones get?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 10627,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "stza_act_2021",
+     "pages": [
+      17,
+      17
+     ],
+     "rerank": 5.883,
+     "relevant": true
+    },
+    {
+     "doc_id": "stza_act_2021",
+     "pages": [
+      16,
+      17
+     ],
+     "rerank": 4.894,
+     "relevant": true
+    },
+    {
+     "doc_id": "special_economic_zones_act_2012",
+     "pages": [
+      20,
+      20
+     ],
+     "rerank": 4.274,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Exemptions and Incentives for zone enterprises.(1) The following shall be the incentives for the zone enterprises from the date of issuance of license for a period of ten years, namely:,  (a) Exemption from all taxes under the Income Tax Ordinance, 2001 including tax on profits and gains, income tax, turnover tax, withholding tax, capital gains tax, income tax on dividend income and withholding tax on dividend; (b) Exemption from sales tax under the Sales Tax Act, 1990 [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 8386,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8428
+  },
+  {
+   "id": "g045",
+   "question": "What are the requirements to list a company on PSX's GEM board?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 3462,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 0.0,
+   "top_passages": [
+    {
+     "doc_id": "psx_gem_board_overview",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 6.804,
+     "relevant": false
+    },
+    {
+     "doc_id": "psx_gem_board_presentation",
+     "pages": [
+      2,
+      2
+     ],
+     "rerank": 5.979,
+     "relevant": false
+    },
+    {
+     "doc_id": "psx_gem_board_overview",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 5.896,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- GEM Board offers companies flexible listing requirements in recognition of the company's growth phase. [2]\n- Companies need not comply with the provisions of Chapter 5 of PSX Rule Book. which applies only to Main Board. Within two years of listing, the company shall comply with the following Code of Corporate Governance Requirements: 1. [1]\n- Listing on GEM board allows to raise capital from a large base of accredited investors. No requirement for term sheet, exclusivity clause and signing SHA, as in a typical private fund raise. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4268,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8829
+  },
+  {
+   "id": "g046",
+   "question": "What is the Growth Enterprise Market (GEM) board?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2801,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "psx_gem_board_overview",
+     "pages": [
+      2,
+      2
+     ],
+     "rerank": 10.835,
+     "relevant": true
+    },
+    {
+     "doc_id": "psx_gem_board_presentation",
+     "pages": [
+      2,
+      2
+     ],
+     "rerank": 10.233,
+     "relevant": false
+    },
+    {
+     "doc_id": "psx_gem_board_overview",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 8.329,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- GEM Board Growth Enterprise Market Board is a listing platform aimed at facilitating growthoriented businesses, whether small, medium or greenfield businesses, to raise capital to fund their growth and expansion plans. GEM Board offers companies flexible listing requirements in recognition of the company's growth phase. [2]\n- Growth Enterprise Market Board is a listing platform aimed at facilitating Growth oriented businesses whether small, medium or greenfield businesses to raise capital to fund their growth and expansion plans. [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 4641,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.5,
+   "answer_relevancy": 0.8917
+  },
+  {
+   "id": "g047",
+   "question": "Can a company make a public offer of securities without an approved prospectus?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 4269,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "securities_act_2015",
+     "pages": [
+      62,
+      62
+     ],
+     "rerank": 7.652,
+     "relevant": true
+    },
+    {
+     "doc_id": "securities_act_2015",
+     "pages": [
+      65,
+      65
+     ],
+     "rerank": 7.34,
+     "relevant": false
+    },
+    {
+     "doc_id": "securities_act_2015",
+     "pages": [
+      63,
+      64
+     ],
+     "rerank": 5.267,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- (2) Subject to the provisions of this Part, no person shall make a public offer of securities unless the issuer or offeror of the securities has submitted for approval to the Commission, and the Commission has approved prospectus. [1]\n- (7) No person shall issue, circulate, publish, telecast or broadcast without the prior written approval of the Commission, an advertisement, other than a prospectus, announcing a public offer of securities for which a prospectus is required under this Part unless a prospectus has been p ublished and the advertisement gives an address in Pakistan from which it can be obtained. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 6263,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8764
+  },
+  {
+   "id": "g048",
+   "question": "How much does Sarmayacar invest per startup?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2613,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      31,
+      31
+     ],
+     "rerank": 6.84,
+     "relevant": true
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      68,
+      68
+     ],
+     "rerank": 6.3,
+     "relevant": false
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      31,
+      31
+     ],
+     "rerank": 3.13,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- At the end of 2018, Sarmayacar, a $30 million venture capital fund, announced their launch, with plans to invest between $100,000 to $2 million in Pakistan technology-enabled startups. [1]\n- LOCATION: Lahore is an early stage venture capital firm investing in Pakistani startups since 2017. Sarmayacar prefers to be the initial venture investor with follow-on investments, \"investing as little as $100K at the Seed stage and up to $2M at the Series A stage.\" [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 3031,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.5,
+   "answer_relevancy": 0.8831
+  },
+  {
+   "id": "g049",
+   "question": "How much were Pakistan's IT exports in FY 2024-25?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 3441,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 0.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 0.0,
+   "top_passages": [
+    {
+     "doc_id": "pseb_bpo_profile",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 7.196,
+     "relevant": false
+    },
+    {
+     "doc_id": "pseb_bpo_profile",
+     "pages": [
+      6,
+      6
+     ],
+     "rerank": 3.949,
+     "relevant": false
+    },
+    {
+     "doc_id": "pseb_bpo_profile",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 2.128,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Pakistan\u0092s overall IT sector export proceeds have been on a steep upward trajectory \u0096 clocking an impressive USD 286.395 million in the first month of fiscal year 2024-25, a growth of 33.84% compared to the same period last month. 16 Computer services surged by 44.14% and software consultancy services by 47.38%. Call centres service exports increased by 33.61% during the month, from USD 15.993 million to USD 21.367 million. [1]\n\n*Up to date? This answer comes from: PSEB: Pakistan BPO Industry Profile. Rates and rules change, so confirm the current version on the regulator's official website (for example FBR or SECP) before acting.*",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 3767,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8598
+  },
+  {
+   "id": "g050",
+   "question": "How much did Bykea raise in its Series A round?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2325,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      31,
+      31
+     ],
+     "rerank": 7.889,
+     "relevant": true
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      31,
+      31
+     ],
+     "rerank": 4.375,
+     "relevant": true
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      32,
+      32
+     ],
+     "rerank": 2.461,
+     "relevant": true
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- In April 2019, Bykea raised $5.7 million in their Series A in a round led by Sarmayacar and investors in Southeast Asia - marking one of the few significant investment raises from institutional funds in [1]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.7,
+   "latency_ms": 2338,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8562
+  },
+  {
+   "id": "u001",
+   "question": "Who won the 2023 Cricket World Cup?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 3325,
+   "routed_agents": [
+    "funding"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "pseb_web_mobile_apps",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": -3.551,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_web_mobile_apps",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": -8.246,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_annual_report_2025",
+     "pages": [
+      23,
+      23
+     ],
+     "rerank": -10.319,
+     "relevant": null
+    }
+   ],
+   "answer": "That question is outside what StartupGauge covers, so I won't answer it from guesswork. I help founders in Pakistan with company registration, tax, digital and data laws, standards, market research and funding, using verified documents.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 1.0,
+   "latency_ms": 4,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u002",
+   "question": "What is the best smartphone under 50,000 rupees?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 3024,
+   "routed_agents": [
+    "digital"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": -7.389,
+     "relevant": null
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": -7.488,
+     "relevant": null
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      20,
+      20
+     ],
+     "rerank": -8.819,
+     "relevant": null
+    }
+   ],
+   "answer": "That question is outside what StartupGauge covers, so I won't answer it from guesswork. I help founders in Pakistan with company registration, tax, digital and data laws, standards, market research and funding, using verified documents.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 1.0,
+   "latency_ms": 5,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u003",
+   "question": "How do I register a company with Companies House in the United Kingdom?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2038,
+   "routed_agents": [
+    "legal"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      24,
+      25
+     ],
+     "rerank": 0.076,
+     "relevant": null
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      24,
+      24
+     ],
+     "rerank": 0.006,
+     "relevant": null
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      82,
+      82
+     ],
+     "rerank": -0.026,
+     "relevant": null
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- (5) On registration of the memorandum of a company, the registrar shall issue a certificate that the company is incorporated. (6) The certificate of incorporation shall state,  (a) the name and registration number of the company; (b) the date of its incorporation; (c) whether it is a private or a public company; (d) whether it is a limited or unlimited company; and (e) if it is limited, whether it is limited by shares or limited by guarantee. [1]\n- (2) There must be entered in the register such particulars of each member as may be specified. (3) In the case of joint holders of shares or stock in a c ompany, the company's register of members shall state the names of each joint holder. [3]\n- Register of members. (1) Every company shall keep a register of its members and any contravention or defa ult in complying with requirement of this section shall be an offence punishable under this Act. [3]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": false,
+   "confidence": 0.509,
+   "latency_ms": 3174,
+   "abstention_correct": 0.0
+  },
+  {
+   "id": "u004",
+   "question": "What is today's US dollar to rupee exchange rate?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2868,
+   "routed_agents": [
+    "tax"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      654,
+      654
+     ],
+     "rerank": -1.843,
+     "relevant": null
+    },
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      29,
+      30
+     ],
+     "rerank": -5.319,
+     "relevant": null
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      667,
+      667
+     ],
+     "rerank": -5.679,
+     "relevant": null
+    }
+   ],
+   "answer": "I don't have live data such as today's exchange rates, prices, share prices or news. My answers come from a fixed set of verified documents, and I won't guess a number that changes daily. Please check a live official source, for example the State Bank of Pakistan for exchange and policy rates or the Pakistan Stock Exchange for share prices.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 1.0,
+   "latency_ms": 9,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u005",
+   "question": "How do I bake a chocolate cake?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2171,
+   "routed_agents": [
+    "marketing"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -11.051,
+     "relevant": null
+    },
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -11.081,
+     "relevant": null
+    },
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -11.106,
+     "relevant": null
+    }
+   ],
+   "answer": "That question is outside what StartupGauge covers, so I won't answer it from guesswork. I help founders in Pakistan with company registration, tax, digital and data laws, standards, market research and funding, using verified documents.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 1.0,
+   "latency_ms": 5,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u006",
+   "question": "What is the visa fee for a Canadian student visa?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2645,
+   "routed_agents": [
+    "tax"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "customs_act_1969",
+     "pages": [
+      121,
+      121
+     ],
+     "rerank": -9.756,
+     "relevant": null
+    },
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -10.015,
+     "relevant": null
+    },
+    {
+     "doc_id": "digital_presence_proceeds_tax_act_2025",
+     "pages": [
+      8,
+      8
+     ],
+     "rerank": -10.797,
+     "relevant": null
+    }
+   ],
+   "answer": "I could not find this in StartupGauge's verified documents, so I won't guess. Try rephrasing, or ask about a specific law, tax or topic.\n\nThe closest documents I have are: Customs Act, 1969; Startup.pk: PSEB Registration for Startup Founders (2025); Digital Presence Proceeds Tax Act, 2025. If your question is about one of these, ask about it directly.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 0.0,
+   "latency_ms": 5205,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u007",
+   "question": "What is the price of Bitcoin today?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 1765,
+   "routed_agents": [
+    "funding"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "pseb_web_mobile_apps",
+     "pages": [
+      4,
+      4
+     ],
+     "rerank": -9.84,
+     "relevant": null
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      78,
+      78
+     ],
+     "rerank": -10.092,
+     "relevant": null
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      19,
+      19
+     ],
+     "rerank": -10.285,
+     "relevant": null
+    }
+   ],
+   "answer": "I don't have live data such as today's exchange rates, prices, share prices or news. My answers come from a fixed set of verified documents, and I won't guess a number that changes daily. Please check a live official source, for example the State Bank of Pakistan for exchange and policy rates or the Pakistan Stock Exchange for share prices.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 1.0,
+   "latency_ms": 8,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u008",
+   "question": "Who is the current captain of the Pakistan football team?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2109,
+   "routed_agents": [
+    "funding"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "pseb_annual_report_2025",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": -7.411,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_annual_report_2025",
+     "pages": [
+      70,
+      70
+     ],
+     "rerank": -8.139,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_annual_report_2025",
+     "pages": [
+      68,
+      69
+     ],
+     "rerank": -8.162,
+     "relevant": null
+    }
+   ],
+   "answer": "That question is outside what StartupGauge covers, so I won't answer it from guesswork. I help founders in Pakistan with company registration, tax, digital and data laws, standards, market research and funding, using verified documents.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 1.0,
+   "latency_ms": 7,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u009",
+   "question": "What is the capital of Australia?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 3027,
+   "routed_agents": [
+    "legal"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      343,
+      344
+     ],
+     "rerank": -8.811,
+     "relevant": null
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      29,
+      29
+     ],
+     "rerank": -10.016,
+     "relevant": null
+    },
+    {
+     "doc_id": "negotiable_instruments_act_1881",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": -10.232,
+     "relevant": null
+    }
+   ],
+   "answer": "That question is outside what StartupGauge covers, so I won't answer it from guesswork. I help founders in Pakistan with company registration, tax, digital and data laws, standards, market research and funding, using verified documents.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 1.0,
+   "latency_ms": 4,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u010",
+   "question": "Which Netflix series should I watch this weekend?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2944,
+   "routed_agents": [
+    "marketing"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "pseb_animation_profile",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": -7.397,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": -9.084,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_animation_profile",
+     "pages": [
+      4,
+      4
+     ],
+     "rerank": -9.811,
+     "relevant": null
+    }
+   ],
+   "answer": "That question is outside what StartupGauge covers, so I won't answer it from guesswork. I help founders in Pakistan with company registration, tax, digital and data laws, standards, market research and funding, using verified documents.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 1.0,
+   "latency_ms": 4,
+   "abstention_correct": 1.0
+  }
+ ],
+ "params": {
+  "chunk_words": 220,
+  "chunk_overlap_words": 40,
+  "top_k_dense": 40,
+  "top_k_bm25": 40,
+  "rrf_k": 60,
+  "top_k_rerank": 30,
+  "top_k_final": 6,
+  "max_chunks_per_doc": 3,
+  "bm25_k1": 1.4,
+  "bm25_b": 0.75,
+  "router_max_agents": 2,
+  "router_margin": 0.035,
+  "abstain_rerank_logit": -2.0,
+  "support_threshold": 0.0,
+  "cache_similarity": 0.95,
+  "hnsw_m": 16,
+  "hnsw_ef_construction": 64,
+  "hnsw_ef_search": 80
+ },
+ "duration_s": 937,
+ "trigger": "catch-up",
+ "corpus_version": "fa546c347e"
+}

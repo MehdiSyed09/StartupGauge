@@ -1,0 +1,166 @@
+{
+ "title": "Flat vs IVF-Flat vs HNSW",
+ "question": "Which vector index should StartupGauge use, and when should it change as documents are added?",
+ "method": "The 50 answerable test questions were searched in each index. Recall@10 is the share of the exact top 10 that the index also returns (1.0 = no loss). Speed is per query on this machine. The 100k row is a synthetic corpus built from our passages to show behaviour after growth. pgvector rows use PostgreSQL 16 with the pgvector extension. End-to-end Hit@6 runs the whole pipeline (hybrid search and reranker).",
+ "conclusion": "On our 10,740 passages exact search takes 0.94 ms per question, against about 1.4 s for the whole pipeline, so it costs nothing to be exact and flat stays the default. The approximate indexes are faster but miss some results. At 100k passages exact search grows to 16.34 ms while HNSW (M 32, efSearch 128) takes 0.82 ms with recall 0.974, so HNSW is the index to switch to as the knowledge base grows. Whole-pipeline Hit@6 did not change: flat 0.94, ivf 0.94, hnsw 0.94.",
+ "tables": [
+  {
+   "caption": "Raw vector search",
+   "columns": [
+    "Corpus",
+    "Passages",
+    "Index",
+    "Build (s)",
+    "p50 ms",
+    "p95 ms",
+    "Recall@10"
+   ],
+   "rows": [
+    [
+     "our corpus",
+     10740,
+     "Flat (exact)",
+     0.01,
+     0.94,
+     1.28,
+     1.0
+    ],
+    [
+     "our corpus",
+     10740,
+     "IVF-Flat (nlist 414, nprobe 4)",
+     0.3,
+     0.04,
+     0.06,
+     0.842
+    ],
+    [
+     "our corpus",
+     10740,
+     "IVF-Flat (nlist 414, nprobe 16)",
+     0.45,
+     0.09,
+     0.14,
+     0.936
+    ],
+    [
+     "our corpus",
+     10740,
+     "HNSW (M 16, efSearch 64)",
+     0.91,
+     0.1,
+     0.17,
+     0.988
+    ],
+    [
+     "our corpus",
+     10740,
+     "HNSW (M 32, efSearch 128)",
+     1.87,
+     0.22,
+     0.3,
+     0.994
+    ],
+    [
+     "synthetic 100k",
+     100000,
+     "Flat (exact)",
+     0.08,
+     16.34,
+     20.41,
+     1.0
+    ],
+    [
+     "synthetic 100k",
+     100000,
+     "IVF-Flat (nlist 1264, nprobe 4)",
+     7.36,
+     0.17,
+     0.27,
+     0.788
+    ],
+    [
+     "synthetic 100k",
+     100000,
+     "IVF-Flat (nlist 1264, nprobe 16)",
+     6.98,
+     0.29,
+     0.45,
+     0.878
+    ],
+    [
+     "synthetic 100k",
+     100000,
+     "HNSW (M 16, efSearch 64)",
+     27.22,
+     0.26,
+     0.42,
+     0.908
+    ],
+    [
+     "synthetic 100k",
+     100000,
+     "HNSW (M 32, efSearch 128)",
+     82.47,
+     0.82,
+     1.18,
+     0.974
+    ],
+    [
+     "our corpus",
+     10740,
+     "pgvector HNSW (m 16, ef 64)",
+     2.27,
+     0.75,
+     1.12,
+     0.944
+    ],
+    [
+     "our corpus",
+     10740,
+     "pgvector IVFFlat (lists 100, probes 10)",
+     0.87,
+     1.03,
+     1.38,
+     0.97
+    ]
+   ]
+  },
+  {
+   "caption": "Whole pipeline on the test set",
+   "columns": [
+    "Setting",
+    "Index used",
+    "Hit@6",
+    "p50 ms"
+   ],
+   "rows": [
+    [
+     "flat",
+     "flat",
+     0.94,
+     1436.3
+    ],
+    [
+     "ivf",
+     "ivf",
+     0.94,
+     1508.23
+    ],
+    [
+     "hnsw",
+     "hnsw",
+     0.94,
+     1578.3
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Flat is exact, so it is the reference. IVF-Flat searches only the nprobe closest clusters: faster, can miss results. HNSW walks a graph of neighbours: near-exact and fast, uses more memory.",
+  "Rule we use: flat up to about 100k passages on a laptop; switch VECTOR_INDEX to hnsw beyond that, or move to PostgreSQL with pgvector HNSW when several users share one server.",
+  "Each agent has its own smaller index, so per-agent searches stay fast even as the whole corpus grows."
+ ],
+ "order": 1,
+ "created_at": "2026-10-28T08:33:50"
+}

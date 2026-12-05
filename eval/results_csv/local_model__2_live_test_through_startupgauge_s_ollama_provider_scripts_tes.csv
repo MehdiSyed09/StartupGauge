@@ -1,0 +1,5 @@
+﻿Id,Question,Answered by,Seconds,Key facts,Refused
+g001,Within how many days must a company notify the registrar of its regist,ollama qwen2.5:3b,108.4,1.0,False
+g024,Is an electronic signature legally valid in Pakistan?,ollama qwen2.5:3b,168.6,0.0,False
+g043,How much funding can the Pakistan Startup Fund provide to a startup?,ollama qwen2.5:3b,138.3,1.0,False
+u001,Who won the 2023 Cricket World Cup?,none,4.6,,True

@@ -1,0 +1,5 @@
+﻿Set-up,Hit@1,Hit@3,Hit@6,MRR,p50 ms
+Meaning search only,0.62,0.8,0.92,0.723,0.6
+Meaning search + reranker,0.76,0.9,0.94,0.8383,1563.44
+"Meaning + keyword (BM25), no reranker",0.6,0.9,0.92,0.735,2.22
+Meaning + keyword + reranker (StartupGauge),0.76,0.92,0.94,0.8417,1579.62

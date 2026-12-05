@@ -1,0 +1,677 @@
+{
+ "title": "Ground-truth relevance matrix and RAG performance",
+ "question": "How relevant are the retrieved passages, how accurate are the answers, and do FAISS Flat and FAISS HNSW indexing change retrieval quality?",
+ "method": "For each of the 50 answerable test questions, the top passages from meaning search, keyword search and the full pipeline were pooled and graded 0 to 2: 2 if from a hand-marked gold document and page, 1 if from a gold document on another page and judged on-topic by the cross-encoder, or from another document but a strong semantic match, 0 otherwise. Retrieval is scored with graded nDCG@6, precision@6, recall@6, Hit@6 and MRR for each vector index. Answer accuracy (every key fact of the reference answer present) comes from the saved local-model answers.",
+ "conclusion": "With FAISS Flat, graded nDCG@6 is 0.644, precision@6 0.553 and Hit@6 0.94. FAISS HNSW gives nDCG@6 0.644 and Hit@6 0.94 at our size, so the approximate graph index keeps retrieval quality while being built for very large collections. Answer accuracy is 0.82 with our documents against 0.12 from memory with the same model.",
+ "tables": [
+  {
+   "caption": "Ground-truth matrix: graded passages",
+   "columns": [
+    "Item",
+    "Count"
+   ],
+   "rows": [
+    [
+     "Pooled passages judged",
+     855
+    ],
+    [
+     "Grade 2 (highly relevant)",
+     212
+    ],
+    [
+     "Grade 1 (partly relevant)",
+     306
+    ],
+    [
+     "Grade 0 (not relevant)",
+     337
+    ],
+    [
+     "Questions",
+     50
+    ]
+   ]
+  },
+  {
+   "caption": "Retrieval quality by vector index",
+   "columns": [
+    "Index",
+    "nDCG@6",
+    "Precision@6",
+    "Recall@6",
+    "Hit@6",
+    "MRR",
+    "p50 ms"
+   ],
+   "rows": [
+    [
+     "FAISS Flat (exact)",
+     0.644,
+     0.553,
+     0.406,
+     0.94,
+     0.842,
+     1257
+    ],
+    [
+     "FAISS HNSW",
+     0.644,
+     0.553,
+     0.406,
+     0.94,
+     0.842,
+     1210
+    ],
+    [
+     "NumPy exact",
+     0.644,
+     0.553,
+     0.406,
+     0.94,
+     0.842,
+     1326
+    ]
+   ]
+  },
+  {
+   "caption": "RAG performance matrix by agent (FAISS Flat)",
+   "columns": [
+    "Agent",
+    "Questions",
+    "nDCG@6",
+    "Precision@6",
+    "Hit@6",
+    "Answer accuracy (with documents)",
+    "Answer accuracy (from memory)"
+   ],
+   "rows": [
+    [
+     "digital",
+     7,
+     0.558,
+     0.571,
+     0.857,
+     0.714,
+     0.143
+    ],
+    [
+     "funding",
+     8,
+     0.749,
+     0.708,
+     0.875,
+     0.625,
+     0.0
+    ],
+    [
+     "legal",
+     17,
+     0.639,
+     0.471,
+     0.941,
+     0.941,
+     0.294
+    ],
+    [
+     "marketing",
+     5,
+     0.596,
+     0.6,
+     1.0,
+     0.8,
+     0.0
+    ],
+    [
+     "standards",
+     7,
+     0.645,
+     0.571,
+     1.0,
+     0.857,
+     0.0
+    ],
+    [
+     "tax",
+     6,
+     0.656,
+     0.5,
+     1.0,
+     0.833,
+     0.0
+    ],
+    [
+     "All agents",
+     50,
+     0.644,
+     0.553,
+     0.94,
+     0.82,
+     0.12
+    ]
+   ]
+  },
+  {
+   "caption": "Per question (FAISS Flat)",
+   "columns": [
+    "Id",
+    "Agent",
+    "Question",
+    "nDCG@6",
+    "Precision@6",
+    "Hit@6",
+    "Correct with documents",
+    "Correct from memory"
+   ],
+   "rows": [
+    [
+     "g001",
+     "legal",
+     "Within how many days must a company notify the registrar of its registered offic",
+     0.779,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g002",
+     "legal",
+     "When must a company hold its first annual general meeting, and when after that?",
+     0.603,
+     0.667,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g003",
+     "legal",
+     "What is the minimum number of directors for a private company?",
+     0.673,
+     0.333,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g004",
+     "legal",
+     "How many directors does a single member company need?",
+     0.629,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g005",
+     "legal",
+     "How much notice must be sent to members before an annual general meeting?",
+     0.546,
+     0.5,
+     1,
+     1.0,
+     1.0
+    ],
+    [
+     "g006",
+     "legal",
+     "What is the maximum number of members a private company can have?",
+     0.797,
+     0.333,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g007",
+     "legal",
+     "What is the quorum for a general meeting of a private company with share capital",
+     0.713,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g008",
+     "legal",
+     "How many partners does a limited liability partnership need?",
+     0.633,
+     0.5,
+     1,
+     1.0,
+     1.0
+    ],
+    [
+     "g009",
+     "legal",
+     "What makes an agreement a valid contract?",
+     1.0,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g010",
+     "legal",
+     "Who is competent to enter into a contract?",
+     0.765,
+     0.333,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g011",
+     "legal",
+     "For how long is a trade mark registered, and can the registration be renewed?",
+     0.49,
+     0.5,
+     1,
+     1.0,
+     1.0
+    ],
+    [
+     "g012",
+     "legal",
+     "How long does copyright last for a published literary work?",
+     0.645,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g013",
+     "legal",
+     "What is the term of a patent in Pakistan?",
+     0.402,
+     0.5,
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "g014",
+     "legal",
+     "At what rate must an employer pay EOBI contributions for a worker?",
+     0.65,
+     0.667,
+     1,
+     1.0,
+     1.0
+    ],
+    [
+     "g015",
+     "legal",
+     "How many members must a workplace harassment inquiry committee have?",
+     0.752,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g016",
+     "legal",
+     "Can an unregistered partnership firm file a suit to enforce a contract?",
+     0.303,
+     0.167,
+     1,
+     1.0,
+     1.0
+    ],
+    [
+     "g017",
+     "legal",
+     "When is a business presumed to be dominant under the Competition Act?",
+     0.49,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g018",
+     "tax",
+     "What is the standard rate of sales tax under the Sales Tax Act, 1990?",
+     0.779,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g019",
+     "tax",
+     "What period does a tax year cover under the Income Tax Ordinance?",
+     0.821,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g020",
+     "tax",
+     "Who has to register as a taxpayer under the Income Tax Ordinance?",
+     0.779,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g021",
+     "tax",
+     "What benefits does PSEB registration give to IT companies?",
+     0.645,
+     0.5,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "g022",
+     "tax",
+     "Who can authorise a person to deal in foreign exchange in Pakistan?",
+     0.544,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g023",
+     "tax",
+     "How do I register my business with the Balochistan Revenue Authority?",
+     0.369,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g024",
+     "digital",
+     "Is an electronic signature legally valid in Pakistan?",
+     0.282,
+     0.5,
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     "g025",
+     "digital",
+     "Can a document be rejected only because it is in electronic form?",
+     0.645,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g026",
+     "digital",
+     "What is the punishment for unauthorized access to an information system under PE",
+     0.544,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g027",
+     "digital",
+     "What is the punishment for copying or transmitting data without authorization un",
+     0.544,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g028",
+     "digital",
+     "Do I need a licence to provide telecommunication services in Pakistan?",
+     0.609,
+     0.5,
+     1,
+     1.0,
+     1.0
+    ],
+    [
+     "g029",
+     "digital",
+     "Which authority regulates virtual assets in Pakistan?",
+     0.64,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g030",
+     "digital",
+     "How many AI professionals does the National AI Policy 2025 aim to train, and by ",
+     0.645,
+     1.0,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "g031",
+     "standards",
+     "What are the six functions of the NIST Cybersecurity Framework 2.0?",
+     0.66,
+     1.0,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g032",
+     "standards",
+     "What are the four functions of the NIST AI Risk Management Framework?",
+     0.695,
+     0.667,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g033",
+     "standards",
+     "What are the five functions of the NIST Privacy Framework?",
+     0.64,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g034",
+     "standards",
+     "Which risk is ranked first in the OWASP Top 10 2021?",
+     0.645,
+     0.5,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "g035",
+     "standards",
+     "Do I need environmental approval before starting construction of a project?",
+     0.553,
+     0.333,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g036",
+     "standards",
+     "Can I use the PSQCA quality mark on my product without permission?",
+     0.645,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g037",
+     "standards",
+     "What is an accredited halal certification body?",
+     0.678,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g038",
+     "marketing",
+     "What are the two common types of business plans?",
+     0.645,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g039",
+     "marketing",
+     "What is the difference between market research and competitive analysis?",
+     0.645,
+     0.5,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "g040",
+     "marketing",
+     "Why should a small business make a marketing plan?",
+     0.645,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g041",
+     "marketing",
+     "How did the National SME Policy 2007 define an SME in Pakistan?",
+     0.604,
+     1.0,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g042",
+     "marketing",
+     "Which were the first major game studios founded in Pakistan around 2000?",
+     0.443,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g043",
+     "funding",
+     "How much funding can the Pakistan Startup Fund provide to a startup?",
+     0.897,
+     1.0,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g044",
+     "funding",
+     "What tax incentives do enterprises in Special Technology Zones get?",
+     0.763,
+     1.0,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g045",
+     "funding",
+     "What are the requirements to list a company on PSX's GEM board?",
+     0.701,
+     1.0,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "g046",
+     "funding",
+     "What is the Growth Enterprise Market (GEM) board?",
+     0.808,
+     1.0,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g047",
+     "funding",
+     "Can a company make a public offer of securities without an approved prospectus?",
+     0.449,
+     0.5,
+     1,
+     1.0,
+     0.0
+    ],
+    [
+     "g048",
+     "funding",
+     "How much does Sarmayacar invest per startup?",
+     0.371,
+     0.5,
+     1,
+     0.0,
+     0.0
+    ],
+    [
+     "g049",
+     "funding",
+     "How much were Pakistan's IT exports in FY 2024-25?",
+     1.0,
+     0.167,
+     0,
+     1.0,
+     0.0
+    ],
+    [
+     "g050",
+     "funding",
+     "How much did Bykea raise in its Series A round?",
+     1.0,
+     0.5,
+     1,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The full matrix (question x passage x grade) is in eval/ground_truth_matrix.csv.",
+  "Recall@6 counts relevant passages found in the top 6 out of all relevant passages in the pool; a question can have more than 6, so recall@6 is below 1 by design.",
+  "Answers were written by the local Qwen 2.5 3B model; Gemini and Groq will be scored in FYP-II."
+ ],
+ "order": 2,
+ "created_at": "2026-11-24T20:06:44"
+}

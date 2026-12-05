@@ -1,0 +1,7 @@
+﻿Measure,Language,Only fixed found it,Only semantic found it,p-value
+Hit@1,English,7,5,0.77
+Hit@1,Roman Urdu,3,2,1.0
+Hit@1,Total,10,7,0.63
+Hit@6,English,2,1,1.0
+Hit@6,Roman Urdu,6,3,0.51
+Hit@6,Total,8,4,0.39

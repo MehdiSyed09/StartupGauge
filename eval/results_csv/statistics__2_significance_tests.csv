@@ -1,0 +1,3 @@
+﻿Test,Numbers,Result
+Two-proportion z-test,right outcomes 50 vs 6 of 60,"z = 8.05, p < 0.001"
+McNemar exact test (paired),"fixed by documents 44, made worse 0",p = 1.1e-13

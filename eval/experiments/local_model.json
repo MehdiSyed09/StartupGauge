@@ -1,0 +1,90 @@
+{
+ "title": "Local model (Qwen through Ollama)",
+ "question": "Can StartupGauge keep answering with a model on the laptop when Gemini and Groq are unavailable?",
+ "method": "qwen2.5-3b-instruct-q4_k_m.gguf answered the test questions with StartupGauge's prompts. The app calls it through Ollama (Setup_StartupGauge.bat installs Ollama and downloads qwen2.5:3b, about 1.9 GB).",
+ "conclusion": "Usable as the third fallback, not as the main writer. With the documents it reached key-fact correctness 0.95, but it added citations in only 0.308 of answers and refused 0.667 of out-of-scope questions when they reached it. In the app, out-of-scope questions are stopped by the evidence gate before any model is called, and the verifier flags uncited sentences. It took about 139 s per answer on this 2-core machine (a normal laptop with Ollama is several times faster). It stays behind Gemini and Groq in the chain.",
+ "tables": [
+  {
+   "caption": "Qwen 2.5 3B with StartupGauge's prompts",
+   "columns": [
+    "Measure",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Key-fact correctness (answerable)",
+     0.95
+    ],
+    [
+     "Numbers not found in the documents, per answer",
+     0.5
+    ],
+    [
+     "Refused out-of-scope questions",
+     0.667
+    ],
+    [
+     "Answers with citations",
+     0.308
+    ],
+    [
+     "Seconds per answer",
+     139.304
+    ]
+   ]
+  },
+  {
+   "caption": "Live test through StartupGauge's Ollama provider (scripts/test_local_ai.py)",
+   "columns": [
+    "Id",
+    "Question",
+    "Answered by",
+    "Seconds",
+    "Key facts",
+    "Refused"
+   ],
+   "rows": [
+    [
+     "g001",
+     "Within how many days must a company notify the registrar of its regist",
+     "ollama qwen2.5:3b",
+     108.4,
+     1.0,
+     false
+    ],
+    [
+     "g024",
+     "Is an electronic signature legally valid in Pakistan?",
+     "ollama qwen2.5:3b",
+     168.6,
+     0.0,
+     false
+    ],
+    [
+     "g043",
+     "How much funding can the Pakistan Startup Fund provide to a startup?",
+     "ollama qwen2.5:3b",
+     138.3,
+     1.0,
+     false
+    ],
+    [
+     "u001",
+     "Who won the 2023 Cricket World Cup?",
+     "none",
+     4.6,
+     null,
+     true
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Order in the app: Gemini, then Groq, then Ollama (Qwen), then offline exact extracts.",
+  "The local model never sends a question outside the laptop.",
+  "A sampled evaluation with Qwen as the only model (18 questions, Evaluation page, trigger local-qwen): key-fact correctness 0.867, faithfulness 0.65, citation precision 0.72, refusal of out-of-scope questions 0.67, about 2 minutes per answer on a 2-core machine.",
+  "The live test used Ollama's API served by llama.cpp with the same Qwen file, because the Ollama program could not be installed on the build machine. Setup_StartupGauge.bat runs the same test with real Ollama on your laptop."
+ ],
+ "order": 6,
+ "created_at": "2026-10-28T10:00:28"
+}

@@ -1,0 +1,2888 @@
+{
+ "metrics": {
+  "retriever": {
+   "hit@1": 0.76,
+   "hit@3": 0.94,
+   "hit@6": 0.94,
+   "recall@6": 0.94,
+   "precision@6": 0.3637,
+   "mrr": 0.84,
+   "ndcg@6": 0.8805,
+   "routing_accuracy": 0.98,
+   "global_hit@6_no_router": 0.96,
+   "retrieval_p50_ms": 2814,
+   "retrieval_p95_ms": 4437
+  },
+  "dataset": {
+   "questions": 60,
+   "answerable": 50,
+   "unanswerable": 10,
+   "documents_covered": 37
+  }
+ },
+ "rows": [
+  {
+   "id": "g001",
+   "question": "Within how many days must a company notify the registrar of its registered office?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 6911,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.25,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      27,
+      28
+     ],
+     "rerank": 8.232,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      272,
+      272
+     ],
+     "rerank": 4.99,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      35,
+      35
+     ],
+     "rerank": 4.932,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g002",
+   "question": "When must a company hold its first annual general meeting, and when after that?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2346,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.2,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      89,
+      89
+     ],
+     "rerank": 7.217,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      86,
+      87
+     ],
+     "rerank": 5.199,
+     "relevant": false
+    },
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      51,
+      51
+     ],
+     "rerank": 4.577,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g003",
+   "question": "What is the minimum number of directors for a private company?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2563,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      102,
+      102
+     ],
+     "rerank": 8.399,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      381,
+      381
+     ],
+     "rerank": 2.221,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      380,
+      381
+     ],
+     "rerank": 0.009,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g004",
+   "question": "How many directors does a single member company need?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2256,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      102,
+      102
+     ],
+     "rerank": 7.32,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      338,
+      338
+     ],
+     "rerank": 2.181,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      339,
+      340
+     ],
+     "rerank": 1.789,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g005",
+   "question": "How much notice must be sent to members before an annual general meeting?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2128,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.2,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      89,
+      89
+     ],
+     "rerank": 8.289,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      325,
+      325
+     ],
+     "rerank": 6.859,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      388,
+      388
+     ],
+     "rerank": 5.896,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g006",
+   "question": "What is the maximum number of members a private company can have?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 5237,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 0.5,
+   "ndcg@6": 0.6309297535714575,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      102,
+      102
+     ],
+     "rerank": 2.066,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 0.276,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      23,
+      24
+     ],
+     "rerank": -0.866,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g007",
+   "question": "What is the quorum for a general meeting of a private company with share capital?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2190,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      93,
+      94
+     ],
+     "rerank": 6.75,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      93,
+      93
+     ],
+     "rerank": 6.662,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      325,
+      325
+     ],
+     "rerank": 2.91,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g008",
+   "question": "How many partners does a limited liability partnership need?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 3082,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "llp_act_2017",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": 3.286,
+     "relevant": true
+    },
+    {
+     "doc_id": "llp_act_2017",
+     "pages": [
+      11,
+      12
+     ],
+     "rerank": 2.457,
+     "relevant": true
+    },
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      28,
+      29
+     ],
+     "rerank": 0.873,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g009",
+   "question": "What makes an agreement a valid contract?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2271,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 3.658,
+     "relevant": true
+    },
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      21,
+      22
+     ],
+     "rerank": 0.794,
+     "relevant": false
+    },
+    {
+     "doc_id": "partnership_act_1932",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": 0.012,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g010",
+   "question": "Who is competent to enter into a contract?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2285,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 7.275,
+     "relevant": true
+    },
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 1.308,
+     "relevant": true
+    },
+    {
+     "doc_id": "sindh_consumer_protection_2014",
+     "pages": [
+      13,
+      13
+     ],
+     "rerank": 0.571,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g011",
+   "question": "For how long is a trade mark registered, and can the registration be renewed?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2419,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "trade_marks_ordinance_2001",
+     "pages": [
+      21,
+      21
+     ],
+     "rerank": 9.506,
+     "relevant": true
+    },
+    {
+     "doc_id": "trade_marks_ordinance_2001",
+     "pages": [
+      68,
+      68
+     ],
+     "rerank": 8.729,
+     "relevant": false
+    },
+    {
+     "doc_id": "trade_marks_ordinance_2001",
+     "pages": [
+      25,
+      25
+     ],
+     "rerank": 8.083,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g012",
+   "question": "How long does copyright last for a published literary work?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2211,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 1.0,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "copyright_ordinance_1962",
+     "pages": [
+      20,
+      20
+     ],
+     "rerank": 7.122,
+     "relevant": true
+    },
+    {
+     "doc_id": "copyright_ordinance_1962",
+     "pages": [
+      20,
+      21
+     ],
+     "rerank": 5.285,
+     "relevant": true
+    },
+    {
+     "doc_id": "copyright_ordinance_1962",
+     "pages": [
+      21,
+      21
+     ],
+     "rerank": 5.239,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g013",
+   "question": "What is the term of a patent in Pakistan?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 3637,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 0.0,
+   "top_passages": [
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      44,
+      44
+     ],
+     "rerank": 5.013,
+     "relevant": false
+    },
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      44,
+      44
+     ],
+     "rerank": 4.501,
+     "relevant": false
+    },
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 3.863,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g014",
+   "question": "At what rate must an employer pay EOBI contributions for a worker?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 3543,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 0.3333333333333333,
+   "ndcg@6": 0.8868528072345416,
+   "first_relevant_rank": 3,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      24,
+      24
+     ],
+     "rerank": 4.3,
+     "relevant": false
+    },
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      40,
+      41
+     ],
+     "rerank": 4.277,
+     "relevant": false
+    },
+    {
+     "doc_id": "eobi_act_1976",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 0.357,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g015",
+   "question": "How many members must a workplace harassment inquiry committee have?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 4738,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "workplace_harassment_act_2010",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 5.532,
+     "relevant": true
+    },
+    {
+     "doc_id": "workplace_harassment_act_2010",
+     "pages": [
+      7,
+      8
+     ],
+     "rerank": 0.771,
+     "relevant": false
+    },
+    {
+     "doc_id": "workplace_harassment_act_2010",
+     "pages": [
+      6,
+      6
+     ],
+     "rerank": -0.473,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g016",
+   "question": "Can an unregistered partnership firm file a suit to enforce a contract?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 3806,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "partnership_act_1932",
+     "pages": [
+      26,
+      27
+     ],
+     "rerank": 3.283,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      277,
+      277
+     ],
+     "rerank": 0.864,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      275,
+      276
+     ],
+     "rerank": -0.033,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g017",
+   "question": "When is a business presumed to be dominant under the Competition Act?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2160,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 0.6131471927654584,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "competition_act_2010",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 5.762,
+     "relevant": true
+    },
+    {
+     "doc_id": "competition_act_2010",
+     "pages": [
+      13,
+      14
+     ],
+     "rerank": 3.605,
+     "relevant": false
+    },
+    {
+     "doc_id": "competition_act_2010",
+     "pages": [
+      10,
+      10
+     ],
+     "rerank": 2.938,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g018",
+   "question": "What is the standard rate of sales tax under the Sales Tax Act, 1990?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 3656,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sales_tax_act_1990",
+     "pages": [
+      28,
+      28
+     ],
+     "rerank": 5.871,
+     "relevant": true
+    },
+    {
+     "doc_id": "sales_tax_act_1990",
+     "pages": [
+      32,
+      32
+     ],
+     "rerank": 4.923,
+     "relevant": false
+    },
+    {
+     "doc_id": "sales_tax_act_1990",
+     "pages": [
+      32,
+      32
+     ],
+     "rerank": 3.853,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g019",
+   "question": "What period does a tax year cover under the Income Tax Ordinance?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 3439,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      160,
+      160
+     ],
+     "rerank": 6.042,
+     "relevant": true
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      161,
+      161
+     ],
+     "rerank": 5.341,
+     "relevant": true
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      162,
+      162
+     ],
+     "rerank": 5.198,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g020",
+   "question": "Who has to register as a taxpayer under the Income Tax Ordinance?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 2835,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      404,
+      404
+     ],
+     "rerank": 5.553,
+     "relevant": true
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      249,
+      249
+     ],
+     "rerank": 5.141,
+     "relevant": false
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      249,
+      249
+     ],
+     "rerank": 3.632,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g021",
+   "question": "What benefits does PSEB registration give to IT companies?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 4230,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 7.91,
+     "relevant": true
+    },
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 6.484,
+     "relevant": true
+    },
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.965,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g022",
+   "question": "Who can authorise a person to deal in foreign exchange in Pakistan?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 2935,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      6,
+      7
+     ],
+     "rerank": 7.217,
+     "relevant": true
+    },
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 5.803,
+     "relevant": true
+    },
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 5.065,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g023",
+   "question": "How do I register my business with the Balochistan Revenue Authority?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 4015,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 0.5,
+   "ndcg@6": 0.6309297535714575,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "smeda_bra_registration",
+     "pages": [
+      9,
+      10
+     ],
+     "rerank": 9.813,
+     "relevant": false
+    },
+    {
+     "doc_id": "smeda_bra_registration",
+     "pages": [
+      5,
+      7
+     ],
+     "rerank": 9.66,
+     "relevant": true
+    },
+    {
+     "doc_id": "smeda_bra_registration",
+     "pages": [
+      13,
+      13
+     ],
+     "rerank": 9.335,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g024",
+   "question": "Is an electronic signature legally valid in Pakistan?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 3895,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 0.0,
+   "top_passages": [
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 2.096,
+     "relevant": false
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      4,
+      5
+     ],
+     "rerank": 1.616,
+     "relevant": false
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      13,
+      13
+     ],
+     "rerank": 0.94,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g025",
+   "question": "Can a document be rejected only because it is in electronic form?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 4169,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 4.059,
+     "relevant": true
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      8
+     ],
+     "rerank": 1.572,
+     "relevant": true
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 0.449,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g026",
+   "question": "What is the punishment for unauthorized access to an information system under PECA?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 4151,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 7.099,
+     "relevant": true
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      14,
+      15
+     ],
+     "rerank": 5.365,
+     "relevant": true
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": 3.563,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g027",
+   "question": "What is the punishment for copying or transmitting data without authorization under PECA?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 4260,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 6.708,
+     "relevant": true
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      15,
+      15
+     ],
+     "rerank": 6.325,
+     "relevant": true
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      19,
+      19
+     ],
+     "rerank": 3.219,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g028",
+   "question": "Do I need a licence to provide telecommunication services in Pakistan?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 2163,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      18,
+      18
+     ],
+     "rerank": 8.595,
+     "relevant": true
+    },
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      32,
+      32
+     ],
+     "rerank": 8.084,
+     "relevant": false
+    },
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      19,
+      20
+     ],
+     "rerank": 6.772,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g029",
+   "question": "Which authority regulates virtual assets in Pakistan?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 2416,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 0.5,
+   "ndcg@6": 0.6309297535714575,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "virtual_assets_act_2026",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": 8.587,
+     "relevant": false
+    },
+    {
+     "doc_id": "virtual_assets_act_2026",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 8.025,
+     "relevant": true
+    },
+    {
+     "doc_id": "virtual_assets_act_2026",
+     "pages": [
+      12,
+      12
+     ],
+     "rerank": 7.824,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g030",
+   "question": "How many AI professionals does the National AI Policy 2025 aim to train, and by when?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 2465,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "drf_national_ai_policy_2025",
+     "pages": [
+      3,
+      4
+     ],
+     "rerank": 2.976,
+     "relevant": true
+    },
+    {
+     "doc_id": "drf_national_ai_policy_2025",
+     "pages": [
+      15,
+      16
+     ],
+     "rerank": 1.293,
+     "relevant": false
+    },
+    {
+     "doc_id": "drf_national_ai_policy_2025",
+     "pages": [
+      20,
+      20
+     ],
+     "rerank": 1.052,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g031",
+   "question": "What are the six functions of the NIST Cybersecurity Framework 2.0?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 4031,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 0.5,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      31,
+      31
+     ],
+     "rerank": 8.395,
+     "relevant": false
+    },
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      8,
+      9
+     ],
+     "rerank": 7.82,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 7.199,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g032",
+   "question": "What are the four functions of the NIST AI Risk Management Framework?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 2157,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "nist_ai_rmf",
+     "pages": [
+      25,
+      26
+     ],
+     "rerank": 9.613,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_ai_rmf",
+     "pages": [
+      36,
+      37
+     ],
+     "rerank": 8.26,
+     "relevant": false
+    },
+    {
+     "doc_id": "nist_ai_rmf",
+     "pages": [
+      37,
+      37
+     ],
+     "rerank": 8.208,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g033",
+   "question": "What are the five functions of the NIST Privacy Framework?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 4067,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.4,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "nist_privacy_framework",
+     "pages": [
+      10,
+      11
+     ],
+     "rerank": 9.554,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_privacy_framework",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": 9.168,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_privacy_framework",
+     "pages": [
+      22,
+      22
+     ],
+     "rerank": 7.406,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g034",
+   "question": "Which risk is ranked first in the OWASP Top 10 2021?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 2661,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 1.0,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.941,
+     "relevant": true
+    },
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.73,
+     "relevant": true
+    },
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.665,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g035",
+   "question": "Do I need environmental approval before starting construction of a project?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 4018,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "environmental_protection_act_1997",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": 4.117,
+     "relevant": true
+    },
+    {
+     "doc_id": "environmental_protection_act_1997",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": -2.063,
+     "relevant": true
+    },
+    {
+     "doc_id": "environmental_protection_act_1997",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": -2.861,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g036",
+   "question": "Can I use the PSQCA quality mark on my product without permission?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 2855,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "psqca_act_1996",
+     "pages": [
+      8,
+      8
+     ],
+     "rerank": -0.948,
+     "relevant": true
+    },
+    {
+     "doc_id": "psqca_act_1996",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": -2.942,
+     "relevant": true
+    },
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      8,
+      8
+     ],
+     "rerank": -3.864,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g037",
+   "question": "What is an accredited halal certification body?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 3582,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      3,
+      3
+     ],
+     "rerank": 7.606,
+     "relevant": true
+    },
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      4,
+      4
+     ],
+     "rerank": 3.344,
+     "relevant": true
+    },
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 3.34,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g038",
+   "question": "What are the two common types of business plans?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 2194,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 6.616,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 3.166,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 2.567,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g039",
+   "question": "What is the difference between market research and competitive analysis?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 4437,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 3.991,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 3.902,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_plan_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 2.684,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g040",
+   "question": "Why should a small business make a marketing plan?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 2021,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 2.72,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 1.23,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 0.073,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g041",
+   "question": "How did the National SME Policy 2007 define an SME in Pakistan?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 3439,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 0.5,
+   "ndcg@6": 0.6309297535714575,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "pide_sme_sector",
+     "pages": [
+      10,
+      12
+     ],
+     "rerank": 7.589,
+     "relevant": false
+    },
+    {
+     "doc_id": "pide_sme_sector",
+     "pages": [
+      1,
+      3
+     ],
+     "rerank": 6.171,
+     "relevant": true
+    },
+    {
+     "doc_id": "pide_sme_sector",
+     "pages": [
+      13,
+      15
+     ],
+     "rerank": 5.967,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g042",
+   "question": "Which were the first major game studios founded in Pakistan around 2000?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 2370,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 0.5,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 8.536,
+     "relevant": false
+    },
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 8.272,
+     "relevant": true
+    },
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      6,
+      6
+     ],
+     "rerank": 6.039,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g043",
+   "question": "How much funding can the Pakistan Startup Fund provide to a startup?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2028,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "ignite_pakistan_startup_fund",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 8.347,
+     "relevant": true
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      54,
+      54
+     ],
+     "rerank": 6.733,
+     "relevant": false
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      18,
+      19
+     ],
+     "rerank": 6.11,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g044",
+   "question": "What tax incentives do enterprises in Special Technology Zones get?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2008,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 1.0,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "stza_act_2021",
+     "pages": [
+      17,
+      18
+     ],
+     "rerank": 6.21,
+     "relevant": true
+    },
+    {
+     "doc_id": "stza_act_2021",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": 5.433,
+     "relevant": true
+    },
+    {
+     "doc_id": "stza_act_2021",
+     "pages": [
+      17,
+      17
+     ],
+     "rerank": 5.051,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g045",
+   "question": "What are the requirements to list a company on PSX's GEM board?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2390,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 0.3333333333333333,
+   "ndcg@6": 0.5,
+   "first_relevant_rank": 3,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "psx_gem_regulations_ch5a",
+     "pages": [
+      3,
+      4
+     ],
+     "rerank": 8.167,
+     "relevant": false
+    },
+    {
+     "doc_id": "psx_gem_regulations_ch5a",
+     "pages": [
+      1,
+      2
+     ],
+     "rerank": 8.062,
+     "relevant": false
+    },
+    {
+     "doc_id": "psx_gem_board_overview",
+     "pages": [
+      3,
+      4
+     ],
+     "rerank": 7.765,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g046",
+   "question": "What is the Growth Enterprise Market (GEM) board?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2289,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "psx_gem_board_overview",
+     "pages": [
+      2,
+      3
+     ],
+     "rerank": 10.453,
+     "relevant": true
+    },
+    {
+     "doc_id": "psx_gem_board_presentation",
+     "pages": [
+      2,
+      3
+     ],
+     "rerank": 9.517,
+     "relevant": false
+    },
+    {
+     "doc_id": "psx_gem_board_overview",
+     "pages": [
+      4,
+      5
+     ],
+     "rerank": 8.068,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g047",
+   "question": "Can a company make a public offer of securities without an approved prospectus?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 3326,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "securities_act_2015",
+     "pages": [
+      62,
+      62
+     ],
+     "rerank": 7.73,
+     "relevant": true
+    },
+    {
+     "doc_id": "securities_act_2015",
+     "pages": [
+      65,
+      65
+     ],
+     "rerank": 7.291,
+     "relevant": false
+    },
+    {
+     "doc_id": "securities_act_2015",
+     "pages": [
+      64,
+      64
+     ],
+     "rerank": 6.903,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g048",
+   "question": "How much does Sarmayacar invest per startup?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2351,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.2,
+   "mrr": 0.3333333333333333,
+   "ndcg@6": 0.5,
+   "first_relevant_rank": 3,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      68,
+      68
+     ],
+     "rerank": 5.01,
+     "relevant": false
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      18,
+      19
+     ],
+     "rerank": 3.966,
+     "relevant": false
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      31,
+      32
+     ],
+     "rerank": -0.331,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "g049",
+   "question": "How much were Pakistan's IT exports in FY 2024-25?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 4336,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 0.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "pseb_bpo_profile",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 6.616,
+     "relevant": false
+    },
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": 2.817,
+     "relevant": false
+    },
+    {
+     "doc_id": "pseb_bpo_profile",
+     "pages": [
+      5,
+      6
+     ],
+     "rerank": 2.399,
+     "relevant": false
+    }
+   ]
+  },
+  {
+   "id": "g050",
+   "question": "How much did Bykea raise in its Series A round?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 2212,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      32,
+      32
+     ],
+     "rerank": 5.857,
+     "relevant": true
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      31,
+      31
+     ],
+     "rerank": 5.82,
+     "relevant": true
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      30,
+      31
+     ],
+     "rerank": 3.426,
+     "relevant": true
+    }
+   ]
+  },
+  {
+   "id": "u001",
+   "question": "Who won the 2023 Cricket World Cup?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2591,
+   "routed_agents": [
+    "marketing"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      4,
+      4
+     ],
+     "rerank": -5.292,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_animation_profile",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": -6.827,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": -8.977,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u002",
+   "question": "What is the best smartphone under 50,000 rupees?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2093,
+   "routed_agents": [
+    "funding"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "psx_gem_regulations_ch5a",
+     "pages": [
+      7,
+      8
+     ],
+     "rerank": -9.803,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_web_mobile_apps",
+     "pages": [
+      4,
+      4
+     ],
+     "rerank": -10.351,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_web_mobile_apps",
+     "pages": [
+      6,
+      6
+     ],
+     "rerank": -10.43,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u003",
+   "question": "How do I register a company with Companies House in the United Kingdom?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2327,
+   "routed_agents": [
+    "legal"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      294,
+      294
+     ],
+     "rerank": 0.75,
+     "relevant": null
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      82,
+      82
+     ],
+     "rerank": 0.348,
+     "relevant": null
+    },
+    {
+     "doc_id": "smeda_ilo_formalization_toolkit",
+     "pages": [
+      55,
+      55
+     ],
+     "rerank": -0.149,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u004",
+   "question": "What is today's US dollar to rupee exchange rate?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 3035,
+   "routed_agents": [
+    "tax"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      654,
+      654
+     ],
+     "rerank": -2.957,
+     "relevant": null
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      159,
+      159
+     ],
+     "rerank": -6.191,
+     "relevant": null
+    },
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      30,
+      30
+     ],
+     "rerank": -6.194,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u005",
+   "question": "How do I bake a chocolate cake?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 3964,
+   "routed_agents": [
+    "tax"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -11.058,
+     "relevant": null
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      781,
+      782
+     ],
+     "rerank": -11.083,
+     "relevant": null
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      817,
+      817
+     ],
+     "rerank": -11.128,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u006",
+   "question": "What is the visa fee for a Canadian student visa?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2814,
+   "routed_agents": [
+    "tax"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      507,
+      507
+     ],
+     "rerank": -9.827,
+     "relevant": null
+    },
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -10.059,
+     "relevant": null
+    },
+    {
+     "doc_id": "startup_pk_pseb_registration",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -10.248,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u007",
+   "question": "What is the price of Bitcoin today?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2150,
+   "routed_agents": [
+    "funding"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "psx_gem_regulations_ch5a",
+     "pages": [
+      5,
+      5
+     ],
+     "rerank": -10.14,
+     "relevant": null
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      86,
+      87
+     ],
+     "rerank": -10.471,
+     "relevant": null
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      25,
+      25
+     ],
+     "rerank": -10.477,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u008",
+   "question": "Who is the current captain of the Pakistan football team?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2212,
+   "routed_agents": [
+    "funding"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      4,
+      5
+     ],
+     "rerank": -8.22,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_annual_report_2025",
+     "pages": [
+      68,
+      69
+     ],
+     "rerank": -9.048,
+     "relevant": null
+    },
+    {
+     "doc_id": "ignite_pakistan_startup_fund",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -9.237,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u009",
+   "question": "What is the capital of Australia?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2516,
+   "routed_agents": [
+    "tax"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      21,
+      21
+     ],
+     "rerank": -10.186,
+     "relevant": null
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      62,
+      62
+     ],
+     "rerank": -10.406,
+     "relevant": null
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      110,
+      110
+     ],
+     "rerank": -10.481,
+     "relevant": null
+    }
+   ]
+  },
+  {
+   "id": "u010",
+   "question": "Which Netflix series should I watch this weekend?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2897,
+   "routed_agents": [
+    "marketing"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": -8.89,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_animation_profile",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": -9.368,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_animation_profile",
+     "pages": [
+      17,
+      17
+     ],
+     "rerank": -9.987,
+     "relevant": null
+    }
+   ]
+  }
+ ],
+ "params": {
+  "chunk_words": 220,
+  "chunk_overlap_words": 40,
+  "top_k_dense": 40,
+  "top_k_bm25": 40,
+  "rrf_k": 60,
+  "top_k_rerank": 30,
+  "top_k_final": 6,
+  "max_chunks_per_doc": 3,
+  "bm25_k1": 1.4,
+  "bm25_b": 0.75,
+  "router_max_agents": 2,
+  "router_margin": 0.035,
+  "abstain_rerank_logit": -4.0,
+  "support_threshold": 0.0,
+  "cache_similarity": 0.95,
+  "hnsw_m": 16,
+  "hnsw_ef_construction": 64,
+  "hnsw_ef_search": 80
+ },
+ "duration_s": 331,
+ "trigger": "cli",
+ "corpus_version": "fa7415e00a"
+}

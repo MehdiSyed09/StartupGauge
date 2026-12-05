@@ -1,0 +1,6 @@
+﻿Measure,With context (RAG),Without context
+Key-fact correctness (answerable),0.95,0.383
+"Numbers not found in the documents, per answer",0.0,0.3
+Refused out-of-scope questions,0.667,0.0
+Answers with citations,0.308,0.0
+Seconds per answer,139.304,15.45

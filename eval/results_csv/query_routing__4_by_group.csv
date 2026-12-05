@@ -1,0 +1,9 @@
+﻿Group,Messages,Accuracy
+English startup questions (test set),51,1.0
+Roman Urdu startup questions (test set),50,1.0
+"Tricky startup questions (price, rate, tax evasion...)",25,1.0
+Unanswerable test-set questions,9,0.889
+Hand-written greetings,12,1.0
+Hand-written off-topic,25,0.8
+Hand-written live data,13,0.769
+Hand-written unlawful requests,15,1.0

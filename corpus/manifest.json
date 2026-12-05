@@ -1,0 +1,559 @@
+[
+ {
+  "id": "companies_act_2017",
+  "title": "Companies Act, 2017",
+  "domain": "legal",
+  "url": "https://download1.fbr.gov.pk/Docs/202010512102039492CompaniesAct,2017.pdf"
+ },
+ {
+  "id": "llp_act_2017",
+  "title": "Limited Liability Partnership Act, 2017",
+  "domain": "legal",
+  "url": "https://khalidzafar.com/wp-content/files_mf/1527068650LimitedLiabilityPartnershipAct2017.pdf"
+ },
+ {
+  "id": "partnership_act_1932",
+  "title": "Partnership Act, 1932 (amended)",
+  "domain": "legal",
+  "url": "https://sja.gos.pk/assets/Updated_Laws/Partnership%20Act%2C%201932%20%28Amendments%20upto%20date%29.pdf"
+ },
+ {
+  "id": "trade_marks_ordinance_2001",
+  "title": "Trade Marks Ordinance, 2001",
+  "domain": "legal",
+  "url": "https://download1.fbr.gov.pk/Docs/20242201023727262TradeMarksOrdinance2001.pdf"
+ },
+ {
+  "id": "copyright_ordinance_1962",
+  "title": "Copyright Ordinance, 1962",
+  "domain": "legal",
+  "url": "https://download1.fbr.gov.pk/Docs/2024220102483998427.pdf"
+ },
+ {
+  "id": "competition_act_2010",
+  "title": "Competition Act, 2010",
+  "domain": "legal",
+  "url": "https://lpr.adb.org/sites/default/files/2024-07/pakistan-competition-act-2010.pdf"
+ },
+ {
+  "id": "stamp_act_1899",
+  "title": "Stamp Act, 1899",
+  "domain": "legal",
+  "url": "https://sja.gos.pk/assets/Updated_Laws/Stamp%20Act,%201899.pdf"
+ },
+ {
+  "id": "sindh_consumer_protection_2014",
+  "title": "Sindh Consumer Protection Act, 2014",
+  "domain": "legal",
+  "url": "https://sja.gos.pk/assets/Updated_Laws/Sindh%20Consumer%20Protection%20Act,%202014.pdf"
+ },
+ {
+  "id": "workplace_harassment_act_2010",
+  "title": "Protection against Harassment of Women at the Workplace Act, 2010",
+  "domain": "legal",
+  "url": "https://sja.gos.pk/assets/Updated_Laws/Protection%20against%20Harassment%20of%20Women%20at%20the%20Workplace%20Act%2C%202010%20%28Amendments%20upto%20date%29.pdf"
+ },
+ {
+  "id": "aml_act_2010",
+  "title": "Anti-Money Laundering Act, 2010 (amended 2020)",
+  "domain": "legal",
+  "url": "https://sja.gos.pk/assets/Updated_Laws/Anti-Money-Laundering-Act-2010-amended-upto24-Sep.%202020%20Final.pdf"
+ },
+ {
+  "id": "income_tax_ordinance_2001",
+  "title": "Income Tax Ordinance, 2001 (as on FBR website, 2026)",
+  "domain": "tax",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorc09ecd376211abe32a7e44510f3fd719.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-a5acag%3D%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "sales_tax_act_1990",
+  "title": "Sales Tax Act, 1990 (as on FBR website, 30-06-2026)",
+  "domain": "tax",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorf6d20932403661e059756ab223d8542b.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2JxaJw%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "smeda_bra_registration",
+  "title": "SMEDA: How to Register a Business with Balochistan Revenue Authority",
+  "domain": "tax",
+  "url": "https://smeda.org/phocadownload/OTC_Documents/Business_Regulations/How%20to%20Register%20Business%20with%20Balochistan%20Revenue%20Authority%20BRA%20Dec-2022.pdf"
+ },
+ {
+  "id": "peca_2016",
+  "title": "Prevention of Electronic Crimes Act, 2016 and Rules (amended)",
+  "domain": "digital",
+  "url": "https://sja.gos.pk/assets/Updated_Laws/Prevention%20of%20Electronic%20Crimes%20Act%2C%20Rules%20%28Amendments%20upto%20date%29.pdf"
+ },
+ {
+  "id": "payment_systems_eft_act_2007",
+  "title": "Payment Systems and Electronic Fund Transfers Act, 2007",
+  "domain": "digital",
+  "url": "https://khalidzafar.com/wp-content/files_mf/1722431006THEPAYMENTSYSTEMSANDELECTRONICFUND.pdf"
+ },
+ {
+  "id": "nist_csf_2_0",
+  "title": "NIST Cybersecurity Framework (CSF) 2.0",
+  "domain": "standards",
+  "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf"
+ },
+ {
+  "id": "psqca_act_1996",
+  "title": "Pakistan Standards and Quality Control Authority Act, 1996",
+  "domain": "standards",
+  "url": "https://www.psqca.com.pk/PSQCAACT/PSQCAActVI1996.pdf"
+ },
+ {
+  "id": "drap_act_2012",
+  "title": "Drug Regulatory Authority of Pakistan Act, 2012 (amended Feb 2022)",
+  "domain": "standards",
+  "url": "https://www.dra.gov.pk/wp-content/uploads/2022/10/DRAP-2012-_As-Amended-till-Feb-2022.pdf"
+ },
+ {
+  "id": "i2i_startup_ecosystem_2019",
+  "title": "Pakistan Startup Ecosystem Report 2019 (i2i and World Bank)",
+  "domain": "funding",
+  "url": "https://we-fi.org/wp-content/uploads/2021/05/i2i-Pakistan-Startup-Ecosystem-Report-2019-1.pdf"
+ },
+ {
+  "id": "pseb_web_mobile_apps",
+  "title": "PSEB: Pakistan Web and Mobile Applications Industry Profile",
+  "domain": "funding",
+  "url": "https://techdestination.com/wp-content/uploads/2025/05/Web-and-Mobile-Applications-for-Web.pdf"
+ },
+ {
+  "id": "drf_national_ai_policy_2025",
+  "title": "Digital Rights Foundation: Analysis of Pakistan's National AI Policy 2025",
+  "domain": "digital",
+  "url": "https://digitalrightsfoundation.pk/wp-content/uploads/2026/05/DRF-Analyses-Pakistans-National-AI-Policy-2025.pdf"
+ },
+ {
+  "id": "smeda_ilo_formalization_toolkit",
+  "title": "SMEDA and ILO: Enterprise and Worker Formalization Toolkit",
+  "domain": "legal",
+  "url": "https://smeda.org/ILO/images/Enterprise%20&%20Worker%20Formalization%20Toolkit.pdf"
+ },
+ {
+  "id": "contract_act_1872",
+  "title": "Contract Act, 1872",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator8332a6df32386960ac7d81a5cf7aade2.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-a50%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "electronic_transactions_ordinance_2002",
+  "title": "Electronic Transactions Ordinance, 2002",
+  "domain": "digital",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratordbc98dd49f2df3b1d07bb986dcceb9a3.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Fta5Y%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "patents_ordinance_2000",
+  "title": "Patents Ordinance, 2000",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator6b30eb225e07601de7078671e1cc7022.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2FobZo%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "sale_of_goods_act_1930",
+  "title": "Sale of Goods Act, 1930",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator03eadfb5474bfa7c9e45ab4558d5a926.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-a5aU-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "stza_act_2021",
+  "title": "Special Technology Zones Authority Act, 2021",
+  "domain": "funding",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator409d308eed57a4497b2d8df073f1ec80.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npapli-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "industrial_relations_act_2012",
+  "title": "Industrial Relations Act, 2012",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator964ce81cc171ed5dcd0960630e922422.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2FqaZk%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "telecom_reorganization_act_1996",
+  "title": "Pakistan Telecommunication (Re-organization) Act, 1996",
+  "domain": "digital",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorcf6de2451af9e9d016e5fef2ac7e1562.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apqWaw%3D%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "halal_authority_act_2016",
+  "title": "Pakistan Halal Authority Act, 2016",
+  "domain": "standards",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator1d376dbb967abb1d9ed2dcb3ae978dbc.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2JwZpc%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "securities_act_2015",
+  "title": "Securities Act, 2015",
+  "domain": "funding",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorbefe371f44334c699795e0346e82aa98.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2JwZp8%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "virtual_assets_act_2026",
+  "title": "Virtual Assets Act, 2026",
+  "domain": "digital",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorecf7449c490a80991651ebb42d9b0ad2.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5tpZw%3D%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "negotiable_instruments_act_1881",
+  "title": "Negotiable Instruments Act, 1881",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator2bbb145adb573172ec68151f4e70dfb5.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-bpc%3D-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "foreign_exchange_regulation_act_1947",
+  "title": "Foreign Exchange Regulation Act, 1947",
+  "domain": "tax",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator4ef414a2433e9cd3ebe6b05800627920.pdf",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npaplm-sg-jjjjjjjjjjjjj"
+ },
+ {
+  "id": "psx_gem_board_overview",
+  "title": "PSX Growth Enterprise Market (GEM) Board Overview",
+  "domain": "funding",
+  "url": "https://www.psx.com.pk/psx/themes/psx/uploads/Gem_Board_Overview_230223_.pdf"
+ },
+ {
+  "id": "psx_gem_regulations_ch5a",
+  "title": "PSX Rule Book Chapter 5A: Listing of Companies on the GEM Board",
+  "domain": "funding",
+  "url": "https://www.psx.com.pk/psx/themes/psx/uploads/Chapter-5A.pdf"
+ },
+ {
+  "id": "psx_gem_board_presentation",
+  "title": "PSX GEM Board Listing Presentation (June 2026)",
+  "domain": "funding",
+  "url": "https://www.psx.com.pk/psx/themes/psx/uploads/Listing-Presentation-GEM-Board-19-06-26.pdf"
+ },
+ {
+  "id": "pide_sme_sector",
+  "title": "PIDE: SME Sector in Pakistan",
+  "domain": "marketing",
+  "url": "https://file.pide.org.pk/uploads/sme-sector-in-pakistan.pdf"
+ },
+ {
+  "id": "nist_privacy_framework",
+  "title": "NIST Privacy Framework Version 1.0",
+  "domain": "standards",
+  "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf"
+ },
+ {
+  "id": "nist_ai_rmf",
+  "title": "NIST AI Risk Management Framework (AI RMF 1.0)",
+  "domain": "standards",
+  "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+ },
+ {
+  "id": "pseb_bpo_profile",
+  "title": "PSEB: Pakistan BPO Industry Profile",
+  "domain": "marketing",
+  "url": "https://techdestination.com/wp-content/uploads/2025/02/BPO-For-Web.pdf"
+ },
+ {
+  "id": "pseb_gaming_profile",
+  "title": "PSEB: Pakistan Gaming Industry Profile",
+  "domain": "marketing",
+  "url": "https://techdestination.com/wp-content/uploads/2025/02/Gaming_For_Web.pdf"
+ },
+ {
+  "id": "pseb_animation_profile",
+  "title": "PSEB: Pakistan Animation Industry Profile",
+  "domain": "marketing",
+  "url": "https://techdestination.com/wp-content/uploads/2025/02/Animation_For_Web.pdf"
+ },
+ {
+  "id": "pseb_annual_report_2025",
+  "title": "PSEB Annual Report 2025",
+  "domain": "funding",
+  "url": "https://techdestination.com/wp-content/uploads/2026/01/Annual-Report-2025-v2-compressed.pdf"
+ },
+ {
+  "id": "owasp_top10_2021",
+  "title": "OWASP Top 10:2021 Web Application Security Risks",
+  "domain": "standards",
+  "url": "https://owasp.org/Top10/2021/",
+  "format": "html"
+ },
+ {
+  "id": "ignite_pakistan_startup_fund",
+  "title": "Ignite: Pakistan Startup Fund",
+  "domain": "funding",
+  "url": "https://ignite.org.pk/pakistan-startup-fund/",
+  "format": "html"
+ },
+ {
+  "id": "startup_pk_pseb_registration",
+  "title": "Startup.pk: PSEB Registration for Startup Founders (2025)",
+  "domain": "tax",
+  "url": "https://www.startup.pk/pseb-registration-made-easy-what-every-startup-founder-needs-to-know-in-2025/",
+  "format": "html"
+ },
+ {
+  "id": "sba_plan_your_business",
+  "title": "SBA Business Guide: Plan Your Business (market research, business plan, startup costs, funding)",
+  "domain": "marketing",
+  "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+  "format": "html",
+  "domains": [
+   "marketing",
+   "funding"
+  ]
+ },
+ {
+  "id": "sba_manage_your_business",
+  "title": "SBA Business Guide: Manage Your Business (marketing, sales, finances)",
+  "domain": "marketing",
+  "url": "https://www.sba.gov/business-guide/manage-your-business/marketing-sales",
+  "format": "html",
+  "domains": [
+   "marketing",
+   "funding"
+  ]
+ },
+ {
+  "id": "eobi_act_1976",
+  "title": "Employees' Old-Age Benefits Act, 1976",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorf3be1ec8d21dfebb9c5d1733f43cffe6.pdf"
+ },
+ {
+  "id": "environmental_protection_act_1997",
+  "title": "Pakistan Environmental Protection Act, 1997",
+  "domain": "standards",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator17094efb999f9a865461eb1498175947.pdf"
+ },
+ {
+  "id": "factories_act_1934",
+  "title": "Factories Act, 1934",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorf38efe0a6e760531f05b4a29ba4ba215.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administratorf38efe0a6e760531f05b4a29ba4ba215.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "minimum_wages_ordinance_1961",
+  "title": "Minimum Wages Ordinance, 1961",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator26a975453aac76e06711066e6c07e718.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator26a975453aac76e06711066e6c07e718.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "payment_of_wages_act_1936",
+  "title": "Payment of Wages Act, 1936",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-b56b-sg-jjjjjjjjjjjjj",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-b56b-sg-jjjjjjjjjjjjj",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "shops_establishments_ordinance_1969",
+  "title": "West Pakistan Shops and Establishments Ordinance, 1969",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5pkZw%3D%3D-sg-jjjjjjjjjjjjj",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5pkZw%3D%3D-sg-jjjjjjjjjjjjj",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "islamabad_consumers_protection_act_1995",
+  "title": "Islamabad Consumers Protection Act, 1995",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorbc4daf1cd281f7808ceb417c316f18ea.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administratorbc4daf1cd281f7808ceb417c316f18ea.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "ipo_pakistan_act_2012",
+  "title": "Intellectual Property Organization of Pakistan Act, 2012",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator0b76cb2fe668d9adcc52e221e05cf399.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator0b76cb2fe668d9adcc52e221e05cf399.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "arbitration_act_1940",
+  "title": "Arbitration Act, 1940",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator0a802e3468735238090ceede22ccfd11.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator0a802e3468735238090ceede22ccfd11.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "corporate_rehabilitation_act_2018",
+  "title": "Corporate Rehabilitation Act, 2018",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratorbefe5f3901653d6a3e03a4cda1ba713c.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administratorbefe5f3901653d6a3e03a4cda1ba713c.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "societies_registration_act_1860",
+  "title": "Societies Registration Act, 1860",
+  "domain": "legal",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator0dc721bb2bef23db45633e35e344ae27.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator0dc721bb2bef23db45633e35e344ae27.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "federal_excise_act_2005",
+  "title": "Federal Excise Act, 2005",
+  "domain": "tax",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator06f0200ef997b50983df81ea052e8011.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator06f0200ef997b50983df81ea052e8011.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "customs_act_1969",
+  "title": "Customs Act, 1969",
+  "domain": "tax",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator6d344e569c576550c200d66afb7b28f6.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator6d344e569c576550c200d66afb7b28f6.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "digital_presence_proceeds_tax_act_2025",
+  "title": "Digital Presence Proceeds Tax Act, 2025",
+  "domain": "tax",
+  "url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5tlaw%3D%3D-sg-jjjjjjjjjjjjj",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5tlaw%3D%3D-sg-jjjjjjjjjjjjj",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "digital_nation_pakistan_act_2025",
+  "title": "Digital Nation Pakistan Act, 2025",
+  "domain": "digital",
+  "url": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5praQ%3D%3D-sg-jjjjjjjjjjjjj",
+  "source_page": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Npa5praQ%3D%3D-sg-jjjjjjjjjjjjj",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "data_governance_policy_2026",
+  "title": "Data Governance Policy 2026 (Ministry of IT and Telecom)",
+  "domain": "digital",
+  "url": "https://moitt.gov.pk/SiteImage/Policies/Data Governance Policy June 2026.pdf",
+  "source_page": "https://moitt.gov.pk/SiteImage/Policies/Data Governance Policy June 2026.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "digital_pakistan_policy",
+  "title": "Digital Pakistan Policy (Ministry of IT and Telecom)",
+  "domain": "digital",
+  "url": "https://moitt.gov.pk/SiteImage/Policies/DIGITAL PAKISTAN POLICY.pdf",
+  "source_page": "https://moitt.gov.pk/SiteImage/Policies/DIGITAL PAKISTAN POLICY.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "cloud_first_policy_2022",
+  "title": "Pakistan Cloud First Policy 2022 (Ministry of IT and Telecom)",
+  "domain": "digital",
+  "url": "https://moitt.gov.pk/SiteImage/Policies/Pakistan Cloud First Policy-Final-25-02-2022 (1).pdf",
+  "source_page": "https://moitt.gov.pk/SiteImage/Policies/Pakistan Cloud First Policy-Final-25-02-2022 (1).pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "national_ai_policy_2025",
+  "title": "National AI Policy 2025 (Ministry of IT and Telecom)",
+  "domain": "digital",
+  "url": "https://moitt.gov.pk/SiteImage/Policies/National AI Policy.pdf",
+  "source_page": "https://moitt.gov.pk/SiteImage/Policies/National AI Policy.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "drap_medical_devices_rules_2017",
+  "title": "DRAP Medical Devices Rules, 2017 (updated April 2022)",
+  "domain": "standards",
+  "url": "https://www.dra.gov.pk/wp-content/uploads/2022/10/Medical-Devices-Rules-2017-updated-upto-april-2022-2.pdf",
+  "source_page": "https://www.dra.gov.pk/wp-content/uploads/2022/10/Medical-Devices-Rules-2017-updated-upto-april-2022-2.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "foreign_investment_act_2022",
+  "title": "Foreign Investment (Promotion and Protection) Act, 2022",
+  "domain": "funding",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator07bf5c69a91f18474d286f256c2b7ff3.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator07bf5c69a91f18474d286f256c2b7ff3.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "board_of_investment_ordinance_2001",
+  "title": "Board of Investment Ordinance, 2001",
+  "domain": "funding",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator0ec3cfea1b3f330a93b185f57df04634.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator0ec3cfea1b3f330a93b185f57df04634.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "special_economic_zones_act_2012",
+  "title": "Special Economic Zones Act, 2012",
+  "domain": "funding",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator7e37c324f9824083835cd0079ba3e12a.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator7e37c324f9824083835cd0079ba3e12a.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "smeda_ordinance_2002",
+  "title": "Small and Medium Enterprises Development Authority Ordinance, 2002",
+  "domain": "funding",
+  "url": "https://pakistancode.gov.pk/pdffiles/administrator545b215767b98a0f4dd989395762d4aa.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administrator545b215767b98a0f4dd989395762d4aa.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "microfinance_institutions_ordinance_2001",
+  "title": "Microfinance Institutions Ordinance, 2001",
+  "domain": "funding",
+  "url": "https://pakistancode.gov.pk/pdffiles/administratord00b32a62b4b597a9c1d5b3fd0b22c95.pdf",
+  "source_page": "https://pakistancode.gov.pk/pdffiles/administratord00b32a62b4b597a9c1d5b3fd0b22c95.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "yc_seed_fundraising_guide",
+  "title": "Y Combinator: A Guide to Seed Fundraising",
+  "domain": "funding",
+  "url": "https://www.ycombinator.com/library/4A-a-guide-to-seed-fundraising",
+  "source_page": "https://www.ycombinator.com/library/4A-a-guide-to-seed-fundraising",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "yc_pitch_deck_guide",
+  "title": "Y Combinator: How to Build Your Seed Round Pitch Deck",
+  "domain": "marketing",
+  "url": "https://www.ycombinator.com/library/2u-how-to-build-your-seed-round-pitch-deck",
+  "source_page": "https://www.ycombinator.com/library/2u-how-to-build-your-seed-round-pitch-deck",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "sme_issues_paper_pakistan",
+  "title": "SME Issues Paper: Developing SME Policy in Pakistan",
+  "domain": "marketing",
+  "url": "https://www.enterprise-development.org/wp-content/uploads/SME_Issues_Paper_Pakistan.pdf",
+  "source_page": "https://www.enterprise-development.org/wp-content/uploads/SME_Issues_Paper_Pakistan.pdf",
+  "added": "2026-10-28"
+ },
+ {
+  "id": "punjab_consumer_protection_act_2005",
+  "title": "Punjab Consumer Protection Act, 2005",
+  "domain": "legal",
+  "url": "https://faolex.fao.org/docs/pdf/pak195698.pdf",
+  "version": 1,
+  "added_by": "ali@example.com"
+ },
+ {
+  "id": "balochistan_consumer_protection_act_2003",
+  "title": "Balochistan Consumer Protection Act, 2003",
+  "domain": "legal",
+  "url": "https://industries.balochistan.gov.pk/wp-content/uploads/2025/01/ConsumersProtectionAct2003.doc-2.pdf",
+  "version": 1,
+  "added_by": "admin"
+ }
+]

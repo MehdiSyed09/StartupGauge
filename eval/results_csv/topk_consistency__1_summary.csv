@@ -1,0 +1,7 @@
+﻿Check,Result
+Top 3 is a prefix of top 6,50/50
+"Same question, same passages",50/50
+Hit@3,0.92
+Hit@6,0.94
+Paraphrase: same top document,17/20
+Paraphrase: both correct,19/20

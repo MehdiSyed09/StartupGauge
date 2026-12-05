@@ -1,0 +1,13 @@
+﻿Corpus,Passages,Index,Build (s),p50 ms,p95 ms,Recall@10
+our corpus,10740,Flat (exact),0.01,0.94,1.28,1.0
+our corpus,10740,"IVF-Flat (nlist 414, nprobe 4)",0.3,0.04,0.06,0.842
+our corpus,10740,"IVF-Flat (nlist 414, nprobe 16)",0.45,0.09,0.14,0.936
+our corpus,10740,"HNSW (M 16, efSearch 64)",0.91,0.1,0.17,0.988
+our corpus,10740,"HNSW (M 32, efSearch 128)",1.87,0.22,0.3,0.994
+synthetic 100k,100000,Flat (exact),0.08,16.34,20.41,1.0
+synthetic 100k,100000,"IVF-Flat (nlist 1264, nprobe 4)",7.36,0.17,0.27,0.788
+synthetic 100k,100000,"IVF-Flat (nlist 1264, nprobe 16)",6.98,0.29,0.45,0.878
+synthetic 100k,100000,"HNSW (M 16, efSearch 64)",27.22,0.26,0.42,0.908
+synthetic 100k,100000,"HNSW (M 32, efSearch 128)",82.47,0.82,1.18,0.974
+our corpus,10740,"pgvector HNSW (m 16, ef 64)",2.27,0.75,1.12,0.944
+our corpus,10740,"pgvector IVFFlat (lists 100, probes 10)",0.87,1.03,1.38,0.97

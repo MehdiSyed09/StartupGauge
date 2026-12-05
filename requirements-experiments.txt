@@ -1,0 +1,6 @@
+# Only needed to re-run the comparison experiments (Run_Experiments.bat). The app does not need these.
+faiss-cpu>=1.8
+chromadb>=0.5
+qdrant-client>=1.9
+psycopg2-binary>=2.9
+llama-cpp-python>=0.3 ; platform_system != "Windows"

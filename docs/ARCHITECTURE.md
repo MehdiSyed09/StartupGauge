@@ -1,0 +1,169 @@
+# StartupGauge: how it works
+
+Short technical version for developers and examiners. Every number below can be checked on the
+Evaluation and Experiments pages or in `eval/`.
+
+## 1. The big picture
+
+```
+Browser (React + TypeScript + JavaScript, frontend/)
+   |  sign in, onboarding, ask, my startup, guides, account, admin pages
+   v
+FastAPI server (backend/app/main.py)
+   |-- auth.py ............ accounts, sessions, Google sign-in, demo, account options
+   |-- profile/ ........... 10 onboarding questions, rules table, "What applies to me" checklist
+   |-- chat.py ............ conversations and memory
+   |-- agents/ ............ router, 6 specialist agents, synthesizer, verifier, offline answerer
+   |-- retrieval/ ......... embeddings, semantic search (BM25 optional), reranker, one index per agent
+   |-- llm/ ............... prompts (context engineering) and providers with fallback
+   |-- evaluation/ ........ metrics, weekly runs, test-set growth
+   |-- security.py ........ passwords, encryption, rate limits, input checks, injection guard
+   v
+SQLite database (data/startupgauge.db) + vectors (data/index/embeddings.npy)
+   optional: PostgreSQL + pgvector
+```
+
+## 2. Multi-agent, not Mixture of Experts (decision)
+
+Sir asked us to compare Mixture of Experts (MoE) with a multi-agent design and remember the choice.
+
+| | Mixture of Experts | Multi-agent with personas (chosen) |
+|---|---|---|
+| What it is | Inside ONE neural network, a gating layer sends each token to a few "expert" sub-networks | Separate agents, each with its own persona, rules and its own document index |
+| Where it lives | Inside the model weights (for example Mixtral). You must train or download such a model | In our code. Works with any model: Gemini, Groq, Qwen, or no model at all |
+| Can we explain the choice? | No, the gate is a learned black box | Yes, the router shows a score per agent and why it picked them |
+| Can we add an expert? | Retrain the model | Add one entry to `agents/registry.py` and tag its documents |
+| Cost | GPU training | None |
+
+So StartupGauge is multi-agent with 6 personas: Corporate and Legal, Tax and Filings, Digital Data and
+Fintech, Standards and Quality, Market and Growth, Funding and Investors. Not 20 to 25 agents: more agents
+means more overlap between their documents and more routing mistakes. We borrowed one MoE idea: like an
+MoE gate, the router consults only the top 1 or 2 experts for each question, so cost stays flat as agents grow.
+
+## 3. What happens when a founder asks a question (agents/orchestrator.py)
+
+1. **Guardrail**: prompt-injection phrases ("ignore all previous instructions", "show your system prompt")
+   are refused before any search. Questions longer than 1,000 characters are refused.
+2. **Cache**: a past answer is reused only if the question is almost identical (similarity 0.95 or more),
+   the documents have not changed, and neither question used a profile or chat history.
+0. **Query routing** (agents/query_router.py, about 10 ms): greetings, off-topic questions ("prices of
+   vegetables"), live-data requests ("today's dollar rate") and unlawful requests ("hide income from FBR")
+   get their own short reply before any search; startup questions continue below. Follow-ups inside a
+   conversation always continue.
+3. **Language**: Urdu questions are translated for search when an AI key is set. Without a key, the
+   multilingual embedding finds English passages from the Urdu question directly.
+4. **Context**: the search query adds the previous question for short follow-ups ("what about LLPs?"),
+   the founder's province and legal form, and the full names of acronyms (PTA, FBR, SECP, NTN...).
+5. **Route** (agents/router.py, no AI call, about 20 ms): 0.5 x intent (similarity to each agent's example
+   questions) + 0.5 x evidence (which agents' documents the best passages come from) + a small bonus for
+   the agents that matter to the founder's profile. A second agent joins only if it scores almost as high.
+6. **Retrieve**, each agent in its own index, in parallel (retrieval/hybrid.py): meaning search (top 40;
+   SEARCH_MODE=semantic, the default since 28 Nov 2026), then the cross-encoder reranker re-reads the best 30
+   against the clean question, at most 3 passages per document, best 6 kept. With SEARCH_MODE=hybrid, keyword
+   search (BM25, top 40) is added and merged with Reciprocal Rank Fusion. Roman Urdu questions get English
+   meanings of common Roman Urdu words added (retrieval/expand.py).
+7. **Evidence gate**: if the best reranker score is below the calibrated threshold (-2.0), search all
+   documents once; still weak means "not in our documents" and no AI call. This is how we stop hallucination.
+8. **Write**: each specialist gets its persona, the rules, the founder profile, the conversation memory, the
+   question and the numbered passages, and must return JSON with the answer, the passages used, a
+   not-found flag and a short reasoning. Two drafts are merged by the synthesizer.
+9. **Providers** (llm/providers.py): Gemini models, then Groq models, then the local Qwen model through
+   Ollama, then the offline answerer that quotes exact sentences. A provider that fails 3 times in a row is
+   skipped for 60 seconds (circuit breaker).
+10. **Verify** (agents/verifier.py): every cited passage must exist, every sentence is scored against its
+   cited passage, every number must appear in the passages, and when two providers are set a different model
+   judges each claim. The answer card shows all of this under "Why this answer".
+11. **Confidence** = 0.35 x search strength + 0.45 x share of supported sentences + 0.20 x share of cited
+   sentences; capped at 0.45 if a number is not in the sources and at 0.70 for offline extracts.
+12. **Log**: answer, agents, sources, timings and feedback go to `query_log` for the evaluation, with the
+   organization (workspace) and the route, which feed the Question quality page.
+
+**Organizations** (docs/ORGANIZATIONS.md): inside an organization that uploaded its own files, a seventh
+*Organization Documents Agent* searches only that organization's passages (`orgkb.py`, filtered by
+workspace_id) in step 6, next to the routed specialists; the router (step 0) also compares the question with
+those files, and such answers are never cached for anyone else (step 2).
+
+### Which search parts matter (measured, Experiments page)
+
+| Set-up | Hit@1 | Hit@6 | MRR |
+|---|---|---|---|
+| Meaning search (embeddings) only | 0.62 | 0.92 | 0.72 |
+| + reranker | 0.76 | 0.94 | 0.84 |
+| + keyword search (BM25), the app | 0.76 | 0.94 | 0.84 |
+
+Embeddings and the reranker are the core. BM25 adds a small gain on exact section numbers and acronyms
+(Hit@3 0.90 to 0.92) for under 2 ms, so it stays as a helper.
+
+## 4. Context engineering and explainability (llm/prompts.py)
+
+The model always sees the same blocks in the same order, inside a fixed budget:
+
+| Block | Content | Budget |
+|---|---|---|
+| System | agent persona, the 10 rules, the JSON format | fixed |
+| Founder profile | startup summary, customers, activities, goals, applicable rules | about 12 lines |
+| Memory | running summary of older turns + the last 6 messages | 900 + 6 x 600 characters |
+| Question | the founder's words | 1,000 characters |
+| Passages | numbered, with document, section and pages, wrapped in `<passage>` tags | 6 per agent x 1,800 characters |
+
+Explainability: every answer comes with its sources (document, section, page, the exact text), the agents
+chosen and their scores, the model used, the verifier's verdict per sentence, the model's own one-line
+reasoning, and timings for each step.
+
+## 5. Personalisation (profile/)
+
+- Onboarding asks 10 questions (questions.py), grouped since Module 1 into the 4-step form with extra fields (profile/steps.py). Answers are stored as fixed keys, so they can be compared
+  with the rules table, not as free text.
+- `rules.py` holds 36 rules (for example "sells wireless devices" -> PTA terminal equipment approval). The
+  answers decide which rules apply, which agents matter and which documents are most related
+  (meaning search of the founder's own description over the whole corpus).
+- "What applies to me" checks every applicable rule against the documents and shows the passage that backs
+  it up, or says that no passage was found. Provincial rules search the founder's own province first.
+- A wearables startup like Whoop or Fitbit gets the hardware agents (standards, telecom approval, DRAP medical
+  devices, customs for imported parts, data protection for health data) instead of generic advice.
+
+## 6. Scaling (config.py, change in .env)
+
+| Setting | Default | Change when |
+|---|---|---|
+| VECTOR_INDEX | flat | above about 100k passages: hnsw (see Experiments: Flat vs IVF-Flat vs HNSW) |
+| VECTOR_STORE | local | several users on one server: postgres (pgvector HNSW) |
+| TOP_K_DENSE / TOP_K_BM25 | 40 / 40 | above 50k passages: 80 to 100 |
+| TOP_K_RERANK | 30 | main cost per question: raise for accuracy, lower for speed |
+| TOP_K_FINAL | 6 | keep 5 to 8 |
+| ABSTAIN_RERANK_LOGIT | -2.0 | after adding many documents: `python -m scripts.calibrate --write` |
+| HISTORY_TURNS / SUMMARY_AFTER_TURNS | 6 / 8 | longer chats need more memory |
+
+Why accuracy holds as documents grow: each agent searches only its own index; the reranker reads only 30
+candidates whatever the corpus size; the evidence gate refuses weak matches; chat memory is summarised, so
+long chats never overflow the model.
+
+## 7. Robustness
+
+- Connection timeouts, one retry with back-off on rate limits and server errors, next model on 404,
+  next provider on a bad key, circuit breaker.
+- `/api/ask/stream` keeps working on the server if Wi-Fi drops; the browser then collects the finished answer
+  with the same request id instead of asking again.
+- Search, routing, verification, the checklist and the offline answerer never need the internet.
+
+## 8. Evaluation (evaluation/, eval/)
+
+Retriever: Hit@1, Hit@3, Hit@6, Recall@6, Precision@6, MRR, nDCG@6, routing accuracy, search time.
+Generator: faithfulness, key-fact correctness, LLM-judge correctness (a different model from the writer),
+answer relevancy, citation precision, in-scope answer rate, out-of-scope refusal rate, offline rate, latency.
+
+How to check them yourself: open a test question on the Evaluation page, read the gold document and page in
+`eval/gold.jsonl`, and compare with the answer's sources. The definitions are at the top of
+`backend/app/evaluation/metrics.py`.
+
+Runs: Run_Evaluation.bat, the Evaluation page button, every Sunday automatically while the app is open, and
+Schedule_Weekly_Evaluation.bat for Windows Task Scheduler. Feedback buttons and new documents create
+candidate test questions that an admin approves.
+
+Extra test sets: `eval/urdu.jsonl` (20 Urdu questions) and `eval/paraphrases.jsonl` (20 re-worded questions).
+
+## 9. Adding an agent
+
+1. Add an `Agent(...)` in `agents/registry.py` (key, persona, coverage, 6 to 8 example questions).
+2. Upload its documents with that domain on the Knowledge base page.
+3. Add test questions, then run `python -m scripts.calibrate` and the evaluation.

@@ -1,0 +1,856 @@
+question_id,agent,question,passage,document,pages,relevance_grade,reranker_score
+g001,legal,Within how many days must a company notify the registrar of its registered office?,48,companies_act_2017,22-22,1,1.617
+g001,legal,Within how many days must a company notify the registrar of its registered office?,53,companies_act_2017,24-24,1,0.285
+g001,legal,Within how many days must a company notify the registrar of its registered office?,62,companies_act_2017,27-28,2,8.058
+g001,legal,Within how many days must a company notify the registrar of its registered office?,79,companies_act_2017,34-35,1,4.146
+g001,legal,Within how many days must a company notify the registrar of its registered office?,80,companies_act_2017,35-35,1,4.638
+g001,legal,Within how many days must a company notify the registrar of its registered office?,231,companies_act_2017,85-85,1,3.682
+g001,legal,Within how many days must a company notify the registrar of its registered office?,241,companies_act_2017,89-89,1,2.798
+g001,legal,Within how many days must a company notify the registrar of its registered office?,369,companies_act_2017,137-137,1,1.407
+g001,legal,Within how many days must a company notify the registrar of its registered office?,379,companies_act_2017,140-141,1,2.724
+g001,legal,Within how many days must a company notify the registrar of its registered office?,446,companies_act_2017,166-166,1,3.997
+g001,legal,Within how many days must a company notify the registrar of its registered office?,511,companies_act_2017,189-189,1,1.485
+g001,legal,Within how many days must a company notify the registrar of its registered office?,514,companies_act_2017,190-191,1,0.792
+g001,legal,Within how many days must a company notify the registrar of its registered office?,570,companies_act_2017,210-210,1,2.667
+g001,legal,Within how many days must a company notify the registrar of its registered office?,669,companies_act_2017,244-244,1,3.675
+g001,legal,Within how many days must a company notify the registrar of its registered office?,758,companies_act_2017,272-272,1,4.609
+g001,legal,Within how many days must a company notify the registrar of its registered office?,759,companies_act_2017,272-272,1,5.079
+g001,legal,Within how many days must a company notify the registrar of its registered office?,821,companies_act_2017,294-294,0,-1.229
+g001,legal,Within how many days must a company notify the registrar of its registered office?,1965,sindh_consumer_protection_2014,27-27,0,-10.989
+g001,legal,Within how many days must a company notify the registrar of its registered office?,7099,negotiable_instruments_act_1881,15-15,0,-10.696
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",235,companies_act_2017,86-87,1,4.709
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",241,companies_act_2017,89-89,2,6.98
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",242,companies_act_2017,89-89,2,3.88
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",243,companies_act_2017,89-90,2,-0.514
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",267,companies_act_2017,98-99,1,0.165
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",278,companies_act_2017,103-103,1,0.833
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",279,companies_act_2017,103-103,1,3.463
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",385,companies_act_2017,143-143,1,4.382
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",426,companies_act_2017,158-158,1,1.428
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",428,companies_act_2017,159-159,1,1.762
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",904,companies_act_2017,324-324,0,-0.212
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",905,companies_act_2017,324-325,1,2.489
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",907,companies_act_2017,325-325,1,3.141
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",916,companies_act_2017,328-328,1,1.135
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",917,companies_act_2017,328-329,1,3.808
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",1001,companies_act_2017,377-378,1,4.098
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",1002,companies_act_2017,378-378,1,2.713
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",5744,smeda_ilo_formalization_toolkit,51-51,1,4.306
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",5755,smeda_ilo_formalization_toolkit,57-57,0,-4.039
+g002,legal,"When must a company hold its first annual general meeting, and when after that?",8807,societies_registration_act_1860,4-4,0,-0.51
+g003,legal,What is the minimum number of directors for a private company?,19,companies_act_2017,10-10,0,-6.704
+g003,legal,What is the minimum number of directors for a private company?,59,companies_act_2017,27-27,0,-2.533
+g003,legal,What is the minimum number of directors for a private company?,275,companies_act_2017,102-102,2,8.331
+g003,legal,What is the minimum number of directors for a private company?,276,companies_act_2017,102-102,2,-0.825
+g003,legal,What is the minimum number of directors for a private company?,287,companies_act_2017,106-106,0,-3.303
+g003,legal,What is the minimum number of directors for a private company?,357,companies_act_2017,131-132,0,-4.74
+g003,legal,What is the minimum number of directors for a private company?,360,companies_act_2017,133-134,0,-6.229
+g003,legal,What is the minimum number of directors for a private company?,362,companies_act_2017,134-134,0,-7.917
+g003,legal,What is the minimum number of directors for a private company?,937,companies_act_2017,336-337,0,-5.054
+g003,legal,What is the minimum number of directors for a private company?,938,companies_act_2017,337-337,0,-3.681
+g003,legal,What is the minimum number of directors for a private company?,940,companies_act_2017,338-338,0,-2.189
+g003,legal,What is the minimum number of directors for a private company?,941,companies_act_2017,338-339,0,-3.48
+g003,legal,What is the minimum number of directors for a private company?,942,companies_act_2017,339-340,0,-1.163
+g003,legal,What is the minimum number of directors for a private company?,965,companies_act_2017,353-353,0,-1.927
+g003,legal,What is the minimum number of directors for a private company?,998,companies_act_2017,376-376,0,-1.995
+g003,legal,What is the minimum number of directors for a private company?,1008,companies_act_2017,380-381,0,-0.2
+g003,legal,What is the minimum number of directors for a private company?,1009,companies_act_2017,381-381,1,2.355
+g003,legal,What is the minimum number of directors for a private company?,5740,smeda_ilo_formalization_toolkit,48-49,0,-6.35
+g004,legal,How many directors does a single member company need?,275,companies_act_2017,102-102,2,7.161
+g004,legal,How many directors does a single member company need?,276,companies_act_2017,102-102,2,-1.347
+g004,legal,How many directors does a single member company need?,283,companies_act_2017,105-105,0,-0.018
+g004,legal,How many directors does a single member company need?,938,companies_act_2017,337-337,0,-1.896
+g004,legal,How many directors does a single member company need?,939,companies_act_2017,337-338,0,-0.818
+g004,legal,How many directors does a single member company need?,940,companies_act_2017,338-338,1,2.058
+g004,legal,How many directors does a single member company need?,941,companies_act_2017,338-339,1,1.156
+g004,legal,How many directors does a single member company need?,942,companies_act_2017,339-340,1,1.505
+g004,legal,How many directors does a single member company need?,944,companies_act_2017,340-341,0,-0.664
+g004,legal,How many directors does a single member company need?,963,companies_act_2017,352-352,0,-0.871
+g004,legal,How many directors does a single member company need?,998,companies_act_2017,376-376,0,-2.089
+g004,legal,How many directors does a single member company need?,1008,companies_act_2017,380-381,1,0.539
+g004,legal,How many directors does a single member company need?,1010,companies_act_2017,381-382,1,0.584
+g004,legal,How many directors does a single member company need?,1016,companies_act_2017,384-384,0,-0.284
+g004,legal,How many directors does a single member company need?,5733,smeda_ilo_formalization_toolkit,43-44,0,-1.217
+g004,legal,How many directors does a single member company need?,5734,smeda_ilo_formalization_toolkit,44-45,0,-1.502
+g004,legal,How many directors does a single member company need?,5735,smeda_ilo_formalization_toolkit,45-46,0,-0.359
+g005,legal,How much notice must be sent to members before an annual general meeting?,235,companies_act_2017,86-87,1,3.555
+g005,legal,How much notice must be sent to members before an annual general meeting?,241,companies_act_2017,89-89,2,2.08
+g005,legal,How much notice must be sent to members before an annual general meeting?,242,companies_act_2017,89-89,2,8.167
+g005,legal,How much notice must be sent to members before an annual general meeting?,245,companies_act_2017,90-91,2,0.729
+g005,legal,How much notice must be sent to members before an annual general meeting?,260,companies_act_2017,96-97,1,0.688
+g005,legal,How much notice must be sent to members before an annual general meeting?,267,companies_act_2017,98-99,0,-4.03
+g005,legal,How much notice must be sent to members before an annual general meeting?,426,companies_act_2017,158-158,1,0.232
+g005,legal,How much notice must be sent to members before an annual general meeting?,427,companies_act_2017,159-159,1,3.51
+g005,legal,How much notice must be sent to members before an annual general meeting?,906,companies_act_2017,325-325,1,2.092
+g005,legal,How much notice must be sent to members before an annual general meeting?,907,companies_act_2017,325-325,1,6.733
+g005,legal,How much notice must be sent to members before an annual general meeting?,926,companies_act_2017,332-332,0,-0.885
+g005,legal,How much notice must be sent to members before an annual general meeting?,932,companies_act_2017,334-334,1,3.515
+g005,legal,How much notice must be sent to members before an annual general meeting?,1001,companies_act_2017,377-378,1,1.056
+g005,legal,How much notice must be sent to members before an annual general meeting?,1002,companies_act_2017,378-378,1,3.372
+g005,legal,How much notice must be sent to members before an annual general meeting?,1024,companies_act_2017,387-388,0,-3.131
+g005,legal,How much notice must be sent to members before an annual general meeting?,1025,companies_act_2017,388-388,1,5.743
+g005,legal,How much notice must be sent to members before an annual general meeting?,5755,smeda_ilo_formalization_toolkit,57-57,0,-5.983
+g005,legal,How much notice must be sent to members before an annual general meeting?,5756,smeda_ilo_formalization_toolkit,57-57,0,-4.535
+g005,legal,How much notice must be sent to members before an annual general meeting?,8807,societies_registration_act_1860,4-4,0,-3.246
+g006,legal,What is the maximum number of members a private company can have?,17,companies_act_2017,9-9,2,-0.11
+g006,legal,What is the maximum number of members a private company can have?,49,companies_act_2017,22-23,0,-5.749
+g006,legal,What is the maximum number of members a private company can have?,51,companies_act_2017,23-24,0,-0.938
+g006,legal,What is the maximum number of members a private company can have?,69,companies_act_2017,30-31,0,-9.666
+g006,legal,What is the maximum number of members a private company can have?,99,companies_act_2017,42-42,0,-9.743
+g006,legal,What is the maximum number of members a private company can have?,154,companies_act_2017,59-59,0,-4.473
+g006,legal,What is the maximum number of members a private company can have?,221,companies_act_2017,82-82,0,-1.531
+g006,legal,What is the maximum number of members a private company can have?,239,companies_act_2017,88-88,0,-6.354
+g006,legal,What is the maximum number of members a private company can have?,275,companies_act_2017,102-102,1,2.077
+g006,legal,What is the maximum number of members a private company can have?,940,companies_act_2017,338-338,0,-2.637
+g006,legal,What is the maximum number of members a private company can have?,941,companies_act_2017,338-339,0,-4.217
+g006,legal,What is the maximum number of members a private company can have?,942,companies_act_2017,339-340,0,-3.825
+g006,legal,What is the maximum number of members a private company can have?,998,companies_act_2017,376-376,0,-2.9
+g006,legal,What is the maximum number of members a private company can have?,1083,companies_act_2017,425-426,0,-7.629
+g006,legal,What is the maximum number of members a private company can have?,5733,smeda_ilo_formalization_toolkit,43-44,0,-3.691
+g006,legal,What is the maximum number of members a private company can have?,5738,smeda_ilo_formalization_toolkit,47-47,0,-6.716
+g006,legal,What is the maximum number of members a private company can have?,5739,smeda_ilo_formalization_toolkit,47-48,0,-6.376
+g006,legal,What is the maximum number of members a private company can have?,5746,smeda_ilo_formalization_toolkit,52-52,0,-8.331
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,235,companies_act_2017,86-87,1,2.772
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,243,companies_act_2017,89-90,1,1.46
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,251,companies_act_2017,93-93,2,6.758
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,252,companies_act_2017,93-94,2,6.818
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,253,companies_act_2017,94-94,2,2.526
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,308,companies_act_2017,114-114,1,0.851
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,904,companies_act_2017,324-324,1,0.421
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,906,companies_act_2017,325-325,1,2.881
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,908,companies_act_2017,325-326,1,2.778
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,909,companies_act_2017,326-326,1,0.942
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,957,companies_act_2017,349-350,0,-0.066
+g007,legal,What is the quorum for a general meeting of a private company with share capital?,1004,companies_act_2017,379-379,1,1.629
+g008,legal,How many partners does a limited liability partnership need?,1097,llp_act_2017,4-4,0,-1.544
+g008,legal,How many partners does a limited liability partnership need?,1098,llp_act_2017,4-5,0,-1.485
+g008,legal,How many partners does a limited liability partnership need?,1108,llp_act_2017,9-9,1,0.781
+g008,legal,How many partners does a limited liability partnership need?,1110,llp_act_2017,10-11,2,0.01
+g008,legal,How many partners does a limited liability partnership need?,1111,llp_act_2017,11-11,2,3.086
+g008,legal,How many partners does a limited liability partnership need?,1113,llp_act_2017,12-12,2,0.784
+g008,legal,How many partners does a limited liability partnership need?,1116,llp_act_2017,13-13,0,-0.815
+g008,legal,How many partners does a limited liability partnership need?,1118,llp_act_2017,14-14,0,-0.664
+g008,legal,How many partners does a limited liability partnership need?,1122,llp_act_2017,15-16,0,-1.043
+g008,legal,How many partners does a limited liability partnership need?,1124,llp_act_2017,16-17,0,-0.677
+g008,legal,How many partners does a limited liability partnership need?,1160,llp_act_2017,30-31,1,0.718
+g008,legal,How many partners does a limited liability partnership need?,1161,llp_act_2017,31-31,1,0.404
+g008,legal,How many partners does a limited liability partnership need?,1162,llp_act_2017,31-32,0,-0.268
+g008,legal,How many partners does a limited liability partnership need?,5710,smeda_ilo_formalization_toolkit,28-29,0,0.862
+g008,legal,How many partners does a limited liability partnership need?,5711,smeda_ilo_formalization_toolkit,29-30,0,0.603
+g008,legal,How many partners does a limited liability partnership need?,5712,smeda_ilo_formalization_toolkit,30-30,0,-1.447
+g008,legal,How many partners does a limited liability partnership need?,5713,smeda_ilo_formalization_toolkit,30-31,0,-0.052
+g008,legal,How many partners does a limited liability partnership need?,5714,smeda_ilo_formalization_toolkit,31-33,0,-0.94
+g009,legal,What makes an agreement a valid contract?,1210,partnership_act_1932,16-16,0,-0.176
+g009,legal,What makes an agreement a valid contract?,1225,partnership_act_1932,21-21,0,-0.094
+g009,legal,What makes an agreement a valid contract?,1226,partnership_act_1932,22-22,0,-5.154
+g009,legal,What makes an agreement a valid contract?,5806,contract_act_1872,14-14,2,3.409
+g009,legal,What makes an agreement a valid contract?,5820,contract_act_1872,18-19,0,-2.57
+g009,legal,What makes an agreement a valid contract?,5827,contract_act_1872,21-21,0,-1.479
+g009,legal,What makes an agreement a valid contract?,5828,contract_act_1872,21-21,1,0.424
+g009,legal,What makes an agreement a valid contract?,5829,contract_act_1872,21-22,1,0.879
+g009,legal,What makes an agreement a valid contract?,5830,contract_act_1872,22-22,0,-1.739
+g009,legal,What makes an agreement a valid contract?,5833,contract_act_1872,23-23,0,-0.814
+g009,legal,What makes an agreement a valid contract?,5834,contract_act_1872,23-23,0,-1.806
+g009,legal,What makes an agreement a valid contract?,5835,contract_act_1872,23-23,0,-1.076
+g009,legal,What makes an agreement a valid contract?,5844,contract_act_1872,26-26,0,-2.923
+g009,legal,What makes an agreement a valid contract?,5867,contract_act_1872,32-33,0,-1.273
+g009,legal,What makes an agreement a valid contract?,5870,contract_act_1872,33-33,0,-0.473
+g009,legal,What makes an agreement a valid contract?,5877,contract_act_1872,35-35,0,-3.707
+g009,legal,What makes an agreement a valid contract?,5920,contract_act_1872,47-47,0,-3.593
+g009,legal,What makes an agreement a valid contract?,5971,contract_act_1872,56-56,0,-0.929
+g009,legal,What makes an agreement a valid contract?,6125,patents_ordinance_2000,23-23,0,-5.808
+g009,legal,What makes an agreement a valid contract?,6241,sale_of_goods_act_1930,7-7,0,-4.413
+g010,legal,Who is competent to enter into a contract?,346,companies_act_2017,127-128,0,-0.158
+g010,legal,Who is competent to enter into a contract?,369,companies_act_2017,137-137,0,-7.408
+g010,legal,Who is competent to enter into a contract?,1916,sindh_consumer_protection_2014,13-13,0,0.646
+g010,legal,Who is competent to enter into a contract?,5806,contract_act_1872,14-14,2,1.323
+g010,legal,Who is competent to enter into a contract?,5807,contract_act_1872,14-14,2,7.177
+g010,legal,Who is competent to enter into a contract?,5810,contract_act_1872,15-15,2,-1.819
+g010,legal,Who is competent to enter into a contract?,5814,contract_act_1872,17-17,0,-1.549
+g010,legal,Who is competent to enter into a contract?,5848,contract_act_1872,27-27,0,-4.233
+g010,legal,Who is competent to enter into a contract?,5850,contract_act_1872,27-27,0,-1.491
+g010,legal,Who is competent to enter into a contract?,5896,contract_act_1872,40-41,0,-6.54
+g010,legal,Who is competent to enter into a contract?,5903,contract_act_1872,42-42,0,-7.898
+g010,legal,Who is competent to enter into a contract?,5981,contract_act_1872,58-58,0,-4.999
+g010,legal,Who is competent to enter into a contract?,5985,contract_act_1872,59-59,0,-5.948
+g010,legal,Who is competent to enter into a contract?,5987,contract_act_1872,60-60,0,-6.644
+g010,legal,Who is competent to enter into a contract?,6009,contract_act_1872,65-65,0,-1.237
+g010,legal,Who is competent to enter into a contract?,7101,negotiable_instruments_act_1881,16-16,0,-7.407
+g010,legal,Who is competent to enter into a contract?,7115,negotiable_instruments_act_1881,19-19,0,-2.174
+g010,legal,Who is competent to enter into a contract?,8448,factories_act_1934,24-25,0,-10.716
+g010,legal,Who is competent to enter into a contract?,8449,factories_act_1934,25-25,0,-5.84
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1285,trade_marks_ordinance_2001,10-11,1,1.751
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1316,trade_marks_ordinance_2001,21-21,2,9.51
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1317,trade_marks_ordinance_2001,21-21,2,7.271
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1318,trade_marks_ordinance_2001,21-21,2,4.631
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1322,trade_marks_ordinance_2001,22-22,2,0.438
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1331,trade_marks_ordinance_2001,25-25,1,1.137
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1332,trade_marks_ordinance_2001,25-25,1,7.918
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1333,trade_marks_ordinance_2001,25-25,1,6.095
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1368,trade_marks_ordinance_2001,36-36,1,0.22
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1418,trade_marks_ordinance_2001,50-50,1,2.564
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1454,trade_marks_ordinance_2001,59-60,1,3.624
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1493,trade_marks_ordinance_2001,68-68,1,8.782
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1494,trade_marks_ordinance_2001,68-69,1,0.338
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1495,trade_marks_ordinance_2001,69-69,1,2.432
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1509,trade_marks_ordinance_2001,72-72,1,5.298
+g011,legal,"For how long is a trade mark registered, and can the registration be renewed?",1510,trade_marks_ordinance_2001,72-72,1,0.828
+g012,legal,How long does copyright last for a published literary work?,1514,copyright_ordinance_1962,1-3,0,-2.253
+g012,legal,How long does copyright last for a published literary work?,1534,copyright_ordinance_1962,15-15,0,-0.872
+g012,legal,How long does copyright last for a published literary work?,1538,copyright_ordinance_1962,16-17,0,-2.306
+g012,legal,How long does copyright last for a published literary work?,1549,copyright_ordinance_1962,20-20,2,-1.362
+g012,legal,How long does copyright last for a published literary work?,1550,copyright_ordinance_1962,20-20,2,1.504
+g012,legal,How long does copyright last for a published literary work?,1551,copyright_ordinance_1962,20-20,2,7.047
+g012,legal,How long does copyright last for a published literary work?,1552,copyright_ordinance_1962,20-21,2,4.659
+g012,legal,How long does copyright last for a published literary work?,1553,copyright_ordinance_1962,21-21,2,3.422
+g012,legal,How long does copyright last for a published literary work?,1554,copyright_ordinance_1962,21-21,2,4.952
+g012,legal,How long does copyright last for a published literary work?,1556,copyright_ordinance_1962,22-22,1,1.671
+g012,legal,How long does copyright last for a published literary work?,1557,copyright_ordinance_1962,22-23,1,3.049
+g012,legal,How long does copyright last for a published literary work?,1561,copyright_ordinance_1962,24-24,0,-2.019
+g012,legal,How long does copyright last for a published literary work?,1562,copyright_ordinance_1962,24-24,0,-1.169
+g012,legal,How long does copyright last for a published literary work?,1597,copyright_ordinance_1962,39-39,1,2.406
+g012,legal,How long does copyright last for a published literary work?,1602,copyright_ordinance_1962,41-41,1,1.268
+g013,legal,What is the term of a patent in Pakistan?,6074,patents_ordinance_2000,4-7,1,1.186
+g013,legal,What is the term of a patent in Pakistan?,6075,patents_ordinance_2000,7-7,1,2.941
+g013,legal,What is the term of a patent in Pakistan?,6077,patents_ordinance_2000,8-8,1,2.203
+g013,legal,What is the term of a patent in Pakistan?,6080,patents_ordinance_2000,9-9,1,3.903
+g013,legal,What is the term of a patent in Pakistan?,6115,patents_ordinance_2000,20-21,1,3.027
+g013,legal,What is the term of a patent in Pakistan?,6120,patents_ordinance_2000,22-22,1,1.871
+g013,legal,What is the term of a patent in Pakistan?,6129,patents_ordinance_2000,24-24,2,-1.527
+g013,legal,What is the term of a patent in Pakistan?,6143,patents_ordinance_2000,28-28,0,-2.674
+g013,legal,What is the term of a patent in Pakistan?,6152,patents_ordinance_2000,31-31,0,-9.048
+g013,legal,What is the term of a patent in Pakistan?,6171,patents_ordinance_2000,37-37,1,2.048
+g013,legal,What is the term of a patent in Pakistan?,6174,patents_ordinance_2000,38-38,1,3.739
+g013,legal,What is the term of a patent in Pakistan?,6193,patents_ordinance_2000,44-44,1,4.421
+g013,legal,What is the term of a patent in Pakistan?,6194,patents_ordinance_2000,44-44,1,5.182
+g013,legal,What is the term of a patent in Pakistan?,6195,patents_ordinance_2000,44-44,0,-7.401
+g013,legal,What is the term of a patent in Pakistan?,6200,patents_ordinance_2000,45-45,1,2.394
+g013,legal,What is the term of a patent in Pakistan?,6214,patents_ordinance_2000,48-49,1,0.697
+g013,legal,What is the term of a patent in Pakistan?,8639,ipo_pakistan_act_2012,3-3,0,-1.151
+g013,legal,What is the term of a patent in Pakistan?,8681,ipo_pakistan_act_2012,15-15,0,0.869
+g013,legal,What is the term of a patent in Pakistan?,8686,ipo_pakistan_act_2012,16-16,0,-2.491
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,5703,smeda_ilo_formalization_toolkit,23-24,0,-9.194
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,5704,smeda_ilo_formalization_toolkit,24-24,1,4.124
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,5729,smeda_ilo_formalization_toolkit,40-40,0,-7.927
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,5730,smeda_ilo_formalization_toolkit,40-41,1,4.076
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,5737,smeda_ilo_formalization_toolkit,46-47,0,-1.745
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,5744,smeda_ilo_formalization_toolkit,51-51,0,-2.055
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,5745,smeda_ilo_formalization_toolkit,51-52,0,0.348
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,5754,smeda_ilo_formalization_toolkit,56-57,0,-4.515
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,8268,eobi_act_1976,9-9,2,0.492
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,8269,eobi_act_1976,9-9,2,-0.989
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,8274,eobi_act_1976,10-10,2,-7.135
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,8277,eobi_act_1976,11-11,0,-2.418
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,8279,eobi_act_1976,11-11,0,-7.717
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,8295,eobi_act_1976,17-17,0,-9.194
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,8303,eobi_act_1976,18-19,0,-7.428
+g014,legal,At what rate must an employer pay EOBI contributions for a worker?,8315,eobi_act_1976,21-21,0,-3.718
+g015,legal,How many members must a workplace harassment inquiry committee have?,961,companies_act_2017,351-351,0,-9.563
+g015,legal,How many members must a workplace harassment inquiry committee have?,1666,competition_act_2010,12-12,0,-10.434
+g015,legal,How many members must a workplace harassment inquiry committee have?,1982,workplace_harassment_act_2010,1-3,0,-3.152
+g015,legal,How many members must a workplace harassment inquiry committee have?,1991,workplace_harassment_act_2010,5-5,2,5.41
+g015,legal,How many members must a workplace harassment inquiry committee have?,1992,workplace_harassment_act_2010,6-6,2,-0.55
+g015,legal,How many members must a workplace harassment inquiry committee have?,1993,workplace_harassment_act_2010,6-6,2,-0.536
+g015,legal,How many members must a workplace harassment inquiry committee have?,1995,workplace_harassment_act_2010,7-7,0,-0.672
+g015,legal,How many members must a workplace harassment inquiry committee have?,1996,workplace_harassment_act_2010,7-8,1,0.728
+g015,legal,How many members must a workplace harassment inquiry committee have?,2002,workplace_harassment_act_2010,9-10,0,-1.347
+g015,legal,How many members must a workplace harassment inquiry committee have?,2007,workplace_harassment_act_2010,12-12,0,-3.342
+g015,legal,How many members must a workplace harassment inquiry committee have?,2008,workplace_harassment_act_2010,12-12,0,-1.683
+g015,legal,How many members must a workplace harassment inquiry committee have?,2009,workplace_harassment_act_2010,12-12,0,-1.134
+g015,legal,How many members must a workplace harassment inquiry committee have?,2010,workplace_harassment_act_2010,13-13,0,-1.053
+g015,legal,How many members must a workplace harassment inquiry committee have?,2101,aml_act_2010,34-34,0,-8.239
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,771,companies_act_2017,275-276,0,-0.193
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,775,companies_act_2017,277-277,0,0.819
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1185,partnership_act_1932,7-7,0,-4.094
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1188,partnership_act_1932,8-8,0,-5.271
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1195,partnership_act_1932,11-11,0,-1.686
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1203,partnership_act_1932,14-14,0,-2.716
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1214,partnership_act_1932,18-18,0,-5.251
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1227,partnership_act_1932,22-22,0,-5.276
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1232,partnership_act_1932,24-24,0,-7.353
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1233,partnership_act_1932,24-24,0,-7.544
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1234,partnership_act_1932,24-25,2,-6.871
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1235,partnership_act_1932,25-25,2,-6.148
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1236,partnership_act_1932,25-25,2,-4.915
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1237,partnership_act_1932,25-26,2,-8.761
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1239,partnership_act_1932,26-26,2,-5.169
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1240,partnership_act_1932,26-27,2,3.091
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,1242,partnership_act_1932,27-28,2,-7.15
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,5711,smeda_ilo_formalization_toolkit,29-30,0,-1.649
+g016,legal,Can an unregistered partnership firm file a suit to enforce a contract?,5832,contract_act_1872,22-23,0,-2.338
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1648,competition_act_2010,5-5,2,5.552
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1650,competition_act_2010,6-6,2,0.162
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1651,competition_act_2010,6-6,2,1.399
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1652,competition_act_2010,6-6,2,2.275
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1653,competition_act_2010,7-7,1,2.274
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1654,competition_act_2010,7-7,1,1.476
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1658,competition_act_2010,9-9,1,1.114
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1659,competition_act_2010,9-9,1,2.377
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1660,competition_act_2010,10-10,1,2.744
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1661,competition_act_2010,10-10,1,1.961
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1662,competition_act_2010,10-10,1,2.161
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1663,competition_act_2010,11-11,1,1.734
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1664,competition_act_2010,11-11,1,1.532
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1665,competition_act_2010,11-12,1,1.048
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1667,competition_act_2010,12-13,1,2.352
+g017,legal,When is a business presumed to be dominant under the Competition Act?,1681,competition_act_2010,17-17,1,2.229
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",3881,income_tax_ordinance_2001,681-683,0,-2.019
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",3882,income_tax_ordinance_2001,683-683,0,-0.357
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",3883,income_tax_ordinance_2001,683-684,0,-0.339
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",3886,income_tax_ordinance_2001,685-687,0,-1.282
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",3887,income_tax_ordinance_2001,687-688,0,0.242
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4115,income_tax_ordinance_2001,772-772,0,-10.325
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4125,income_tax_ordinance_2001,776-777,0,-7.822
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4267,sales_tax_act_1990,1-6,1,1.329
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4293,sales_tax_act_1990,17-18,1,0.742
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4294,sales_tax_act_1990,18-18,1,3.109
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4298,sales_tax_act_1990,19-20,1,0.0
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4317,sales_tax_act_1990,28-28,2,5.847
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4328,sales_tax_act_1990,32-32,1,2.026
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4329,sales_tax_act_1990,32-32,1,4.731
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4330,sales_tax_act_1990,32-32,1,3.875
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4335,sales_tax_act_1990,34-35,1,0.737
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4402,sales_tax_act_1990,63-63,1,1.188
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4410,sales_tax_act_1990,66-66,1,0.552
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",4578,sales_tax_act_1990,134-134,1,0.589
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",8861,federal_excise_act_2005,18-18,0,2.134
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",9124,customs_act_1969,46-46,0,-0.0
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",9125,customs_act_1969,46-47,0,-8.97
+g018,tax,"What is the standard rate of sales tax under the Sales Tax Act, 1990?",9126,customs_act_1969,47-47,0,-9.301
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,2208,income_tax_ordinance_2001,52-52,1,3.547
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,2212,income_tax_ordinance_2001,53-53,1,4.909
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,2374,income_tax_ordinance_2001,114-115,0,-0.742
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,2512,income_tax_ordinance_2001,160-160,2,6.138
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,2515,income_tax_ordinance_2001,161-161,2,5.37
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,2518,income_tax_ordinance_2001,162-162,1,5.02
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,2538,income_tax_ordinance_2001,170-170,1,1.904
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,2697,income_tax_ordinance_2001,235-235,1,0.848
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,3074,income_tax_ordinance_2001,368-368,0,-0.522
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,3458,income_tax_ordinance_2001,516-516,1,1.986
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,3469,income_tax_ordinance_2001,519-519,1,3.916
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,3470,income_tax_ordinance_2001,519-519,0,-0.446
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,3514,income_tax_ordinance_2001,541-542,1,3.531
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,3523,income_tax_ordinance_2001,545-546,1,2.367
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,3524,income_tax_ordinance_2001,546-546,1,2.987
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,3875,income_tax_ordinance_2001,678-678,0,-0.772
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,4052,income_tax_ordinance_2001,750-750,1,1.466
+g019,tax,What period does a tax year cover under the Income Tax Ordinance?,4189,income_tax_ordinance_2001,805-805,1,1.512
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,2216,income_tax_ordinance_2001,55-55,0,-0.24
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,2456,income_tax_ordinance_2001,142-142,1,1.326
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,2605,income_tax_ordinance_2001,197-198,1,0.235
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,2650,income_tax_ordinance_2001,215-215,0,-0.308
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,2730,income_tax_ordinance_2001,249-249,1,3.46
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,2731,income_tax_ordinance_2001,249-249,1,4.966
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,2758,income_tax_ordinance_2001,258-258,1,2.159
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,3162,income_tax_ordinance_2001,404-404,2,5.506
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,3177,income_tax_ordinance_2001,413-414,1,2.343
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,3188,income_tax_ordinance_2001,421-421,1,2.768
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,3249,income_tax_ordinance_2001,441-441,1,2.27
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,3345,income_tax_ordinance_2001,474-474,1,1.675
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,4192,income_tax_ordinance_2001,806-806,1,3.149
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,4260,income_tax_ordinance_2001,836-836,1,4.393
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,4465,sales_tax_act_1990,90-90,0,-7.984
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,4466,sales_tax_act_1990,90-91,0,-7.854
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,4484,sales_tax_act_1990,98-99,0,-6.759
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,4732,smeda_bra_registration,5-7,0,-8.772
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,4735,smeda_bra_registration,12-13,0,-7.188
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,7265,foreign_exchange_regulation_act_1947,17-17,0,-11.079
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,8914,federal_excise_act_2005,36-37,0,-4.67
+g020,tax,Who has to register as a taxpayer under the Income Tax Ordinance?,9551,customs_act_1969,206-206,0,-10.14
+g021,tax,What benefits does PSEB registration give to IT companies?,3041,income_tax_ordinance_2001,356-356,0,-7.474
+g021,tax,What benefits does PSEB registration give to IT companies?,3759,income_tax_ordinance_2001,640-640,0,-10.656
+g021,tax,What benefits does PSEB registration give to IT companies?,4728,smeda_bra_registration,4-5,0,-7.561
+g021,tax,What benefits does PSEB registration give to IT companies?,4729,smeda_bra_registration,5-5,0,-0.666
+g021,tax,What benefits does PSEB registration give to IT companies?,8130,startup_pk_pseb_registration,1-1,2,6.499
+g021,tax,What benefits does PSEB registration give to IT companies?,8131,startup_pk_pseb_registration,1-1,2,5.652
+g021,tax,What benefits does PSEB registration give to IT companies?,8132,startup_pk_pseb_registration,1-1,2,5.063
+g021,tax,What benefits does PSEB registration give to IT companies?,8133,startup_pk_pseb_registration,1-1,2,5.945
+g021,tax,What benefits does PSEB registration give to IT companies?,8134,startup_pk_pseb_registration,1-1,2,7.786
+g021,tax,What benefits does PSEB registration give to IT companies?,8135,startup_pk_pseb_registration,1-1,2,4.403
+g021,tax,What benefits does PSEB registration give to IT companies?,8136,startup_pk_pseb_registration,1-1,2,2.724
+g021,tax,What benefits does PSEB registration give to IT companies?,9039,federal_excise_act_2005,101-101,0,-10.154
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7228,foreign_exchange_regulation_act_1947,4-5,2,-1.895
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7229,foreign_exchange_regulation_act_1947,5-5,2,-0.624
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7232,foreign_exchange_regulation_act_1947,6-7,2,7.159
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7233,foreign_exchange_regulation_act_1947,7-7,2,1.239
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7234,foreign_exchange_regulation_act_1947,7-7,2,2.32
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7235,foreign_exchange_regulation_act_1947,7-7,2,5.86
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7239,foreign_exchange_regulation_act_1947,8-9,1,4.266
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7240,foreign_exchange_regulation_act_1947,9-9,1,4.555
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7242,foreign_exchange_regulation_act_1947,10-10,1,1.747
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7244,foreign_exchange_regulation_act_1947,11-11,1,3.445
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7248,foreign_exchange_regulation_act_1947,12-12,1,1.544
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7249,foreign_exchange_regulation_act_1947,12-12,0,-0.114
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7250,foreign_exchange_regulation_act_1947,13-13,1,1.247
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7253,foreign_exchange_regulation_act_1947,14-14,1,4.978
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7255,foreign_exchange_regulation_act_1947,14-14,1,2.669
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7274,foreign_exchange_regulation_act_1947,19-19,1,2.249
+g022,tax,Who can authorise a person to deal in foreign exchange in Pakistan?,7307,foreign_exchange_regulation_act_1947,30-30,1,1.306
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,3769,income_tax_ordinance_2001,643-643,0,0.308
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4260,income_tax_ordinance_2001,836-836,0,-4.127
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4725,smeda_bra_registration,1-2,1,7.049
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4726,smeda_bra_registration,3-3,1,6.59
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4727,smeda_bra_registration,3-4,1,7.9
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4728,smeda_bra_registration,4-5,2,8.581
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4729,smeda_bra_registration,5-5,2,8.321
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4730,smeda_bra_registration,5-5,2,8.16
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4731,smeda_bra_registration,5-5,2,8.868
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4732,smeda_bra_registration,5-7,2,9.523
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4733,smeda_bra_registration,9-10,1,9.759
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4735,smeda_bra_registration,12-13,1,8.823
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,4736,smeda_bra_registration,13-13,1,9.197
+g023,tax,How do I register my business with the Balochistan Revenue Authority?,8136,startup_pk_pseb_registration,1-1,0,-5.397
+g024,digital,Is an electronic signature legally valid in Pakistan?,4746,peca_2016,10-10,0,0.401
+g024,digital,Is an electronic signature legally valid in Pakistan?,4751,peca_2016,12-13,0,0.161
+g024,digital,Is an electronic signature legally valid in Pakistan?,4804,peca_2016,27-27,0,-2.849
+g024,digital,Is an electronic signature legally valid in Pakistan?,4930,peca_2016,84-84,0,-2.244
+g024,digital,Is an electronic signature legally valid in Pakistan?,4935,peca_2016,86-86,0,-1.384
+g024,digital,Is an electronic signature legally valid in Pakistan?,5666,drf_national_ai_policy_2025,12-13,0,-6.333
+g024,digital,Is an electronic signature legally valid in Pakistan?,6011,electronic_transactions_ordinance_2002,3-4,0,-3.101
+g024,digital,Is an electronic signature legally valid in Pakistan?,6013,electronic_transactions_ordinance_2002,4-5,1,1.586
+g024,digital,Is an electronic signature legally valid in Pakistan?,6014,electronic_transactions_ordinance_2002,5-5,1,1.95
+g024,digital,Is an electronic signature legally valid in Pakistan?,6016,electronic_transactions_ordinance_2002,6-6,0,-4.565
+g024,digital,Is an electronic signature legally valid in Pakistan?,6023,electronic_transactions_ordinance_2002,8-8,2,-0.002
+g024,digital,Is an electronic signature legally valid in Pakistan?,6024,electronic_transactions_ordinance_2002,8-8,2,-1.65
+g024,digital,Is an electronic signature legally valid in Pakistan?,6025,electronic_transactions_ordinance_2002,8-8,2,-0.463
+g024,digital,Is an electronic signature legally valid in Pakistan?,6034,electronic_transactions_ordinance_2002,10-11,0,-4.684
+g024,digital,Is an electronic signature legally valid in Pakistan?,6041,electronic_transactions_ordinance_2002,13-13,1,0.897
+g024,digital,Is an electronic signature legally valid in Pakistan?,6065,electronic_transactions_ordinance_2002,19-19,0,-5.463
+g024,digital,Is an electronic signature legally valid in Pakistan?,6070,electronic_transactions_ordinance_2002,20-20,0,-3.681
+g024,digital,Is an electronic signature legally valid in Pakistan?,9926,digital_pakistan_policy,7-8,0,-4.027
+g024,digital,Is an electronic signature legally valid in Pakistan?,9927,digital_pakistan_policy,8-8,0,0.49
+g025,digital,Can a document be rejected only because it is in electronic form?,4751,peca_2016,12-13,0,-5.958
+g025,digital,Can a document be rejected only because it is in electronic form?,4999,payment_systems_eft_act_2007,7-8,0,-6.412
+g025,digital,Can a document be rejected only because it is in electronic form?,5025,payment_systems_eft_act_2007,16-17,0,-6.261
+g025,digital,Can a document be rejected only because it is in electronic form?,5030,payment_systems_eft_act_2007,18-18,0,-7.762
+g025,digital,Can a document be rejected only because it is in electronic form?,6015,electronic_transactions_ordinance_2002,5-5,0,-4.724
+g025,digital,Can a document be rejected only because it is in electronic form?,6016,electronic_transactions_ordinance_2002,6-6,2,-1.21
+g025,digital,Can a document be rejected only because it is in electronic form?,6019,electronic_transactions_ordinance_2002,7-7,2,4.147
+g025,digital,Can a document be rejected only because it is in electronic form?,6020,electronic_transactions_ordinance_2002,7-7,2,0.544
+g025,digital,Can a document be rejected only because it is in electronic form?,6021,electronic_transactions_ordinance_2002,7-7,2,-0.913
+g025,digital,Can a document be rejected only because it is in electronic form?,6022,electronic_transactions_ordinance_2002,7-8,2,1.385
+g025,digital,Can a document be rejected only because it is in electronic form?,6024,electronic_transactions_ordinance_2002,8-8,2,-3.692
+g025,digital,Can a document be rejected only because it is in electronic form?,6028,electronic_transactions_ordinance_2002,8-8,2,-3.338
+g025,digital,Can a document be rejected only because it is in electronic form?,6033,electronic_transactions_ordinance_2002,10-10,0,-0.603
+g025,digital,Can a document be rejected only because it is in electronic form?,6049,electronic_transactions_ordinance_2002,15-15,0,-4.372
+g025,digital,Can a document be rejected only because it is in electronic form?,6069,electronic_transactions_ordinance_2002,19-20,0,-0.634
+g025,digital,Can a document be rejected only because it is in electronic form?,6070,electronic_transactions_ordinance_2002,20-20,0,-2.207
+g025,digital,Can a document be rejected only because it is in electronic form?,9973,cloud_first_policy_2022,9-9,0,-11.259
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4737,peca_2016,1-3,0,-3.991
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4738,peca_2016,3-4,0,-3.266
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4750,peca_2016,12-12,0,-2.645
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4751,peca_2016,12-13,2,-4.31
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4754,peca_2016,14-14,2,-2.071
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4755,peca_2016,14-14,2,-1.832
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4756,peca_2016,14-14,2,7.107
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4757,peca_2016,14-14,2,2.472
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4758,peca_2016,14-15,2,5.273
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4759,peca_2016,15-15,2,0.952
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4765,peca_2016,15-16,2,-0.823
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4768,peca_2016,16-16,1,3.046
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4769,peca_2016,16-16,0,-2.273
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4771,peca_2016,17-17,1,3.454
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4823,peca_2016,32-32,1,0.161
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4927,peca_2016,82-83,0,-7.737
+g026,digital,What is the punishment for unauthorized access to an information system under PECA?,4928,peca_2016,84-84,0,-3.846
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4737,peca_2016,1-3,0,-9.682
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4747,peca_2016,10-11,0,-2.817
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4754,peca_2016,14-14,2,-7.176
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4755,peca_2016,14-14,2,-0.498
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4756,peca_2016,14-14,2,-0.922
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4757,peca_2016,14-14,2,6.871
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4758,peca_2016,14-15,2,-2.696
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4759,peca_2016,15-15,2,6.337
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4765,peca_2016,15-16,2,-3.363
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4768,peca_2016,16-16,1,2.759
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4770,peca_2016,16-16,1,1.674
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4771,peca_2016,17-17,0,-1.661
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4778,peca_2016,19-19,1,3.033
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4782,peca_2016,20-20,0,-1.936
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4823,peca_2016,32-32,0,-5.389
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4929,peca_2016,84-84,0,-7.794
+g027,digital,What is the punishment for copying or transmitting data without authorization under PECA?,4969,peca_2016,98-98,0,-5.367
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6491,telecom_reorganization_act_1996,6-7,1,5.397
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6500,telecom_reorganization_act_1996,10-11,1,3.956
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6501,telecom_reorganization_act_1996,11-11,1,6.241
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6513,telecom_reorganization_act_1996,15-15,1,3.881
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6522,telecom_reorganization_act_1996,17-18,2,6.24
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6523,telecom_reorganization_act_1996,18-18,2,8.554
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6524,telecom_reorganization_act_1996,18-19,2,5.873
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6526,telecom_reorganization_act_1996,19-20,2,6.757
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6527,telecom_reorganization_act_1996,20-20,1,5.971
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6528,telecom_reorganization_act_1996,20-20,1,5.053
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6539,telecom_reorganization_act_1996,23-23,1,5.516
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6544,telecom_reorganization_act_1996,24-24,1,4.097
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6565,telecom_reorganization_act_1996,32-32,1,7.929
+g028,digital,Do I need a licence to provide telecommunication services in Pakistan?,6587,telecom_reorganization_act_1996,40-40,1,6.093
+g029,digital,Which authority regulates virtual assets in Pakistan?,6500,telecom_reorganization_act_1996,10-11,0,-1.823
+g029,digital,Which authority regulates virtual assets in Pakistan?,6979,virtual_assets_act_2026,5-5,2,7.988
+g029,digital,Which authority regulates virtual assets in Pakistan?,6991,virtual_assets_act_2026,10-10,1,7.325
+g029,digital,Which authority regulates virtual assets in Pakistan?,6992,virtual_assets_act_2026,10-11,1,6.252
+g029,digital,Which authority regulates virtual assets in Pakistan?,6993,virtual_assets_act_2026,11-11,1,8.655
+g029,digital,Which authority regulates virtual assets in Pakistan?,6994,virtual_assets_act_2026,11-11,1,6.845
+g029,digital,Which authority regulates virtual assets in Pakistan?,6996,virtual_assets_act_2026,12-12,1,7.829
+g029,digital,Which authority regulates virtual assets in Pakistan?,6997,virtual_assets_act_2026,12-12,1,7.069
+g029,digital,Which authority regulates virtual assets in Pakistan?,7005,virtual_assets_act_2026,14-15,1,7.759
+g029,digital,Which authority regulates virtual assets in Pakistan?,7006,virtual_assets_act_2026,15-15,1,7.393
+g029,digital,Which authority regulates virtual assets in Pakistan?,7007,virtual_assets_act_2026,15-16,1,7.386
+g029,digital,Which authority regulates virtual assets in Pakistan?,7011,virtual_assets_act_2026,17-17,1,7.546
+g029,digital,Which authority regulates virtual assets in Pakistan?,7043,virtual_assets_act_2026,26-26,1,6.125
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",5651,drf_national_ai_policy_2025,1-3,2,0.372
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",5652,drf_national_ai_policy_2025,3-4,2,2.862
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",5653,drf_national_ai_policy_2025,4-4,2,0.104
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",5658,drf_national_ai_policy_2025,7-8,1,0.781
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10003,national_ai_policy_2025,6-6,0,1.116
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10006,national_ai_policy_2025,7-7,0,2.328
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10008,national_ai_policy_2025,7-8,0,1.496
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10009,national_ai_policy_2025,8-8,0,1.519
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10016,national_ai_policy_2025,11-11,0,1.985
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10017,national_ai_policy_2025,11-11,0,2.662
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10018,national_ai_policy_2025,11-12,1,4.408
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10019,national_ai_policy_2025,12-12,1,6.223
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10032,national_ai_policy_2025,18-19,0,1.565
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10034,national_ai_policy_2025,19-19,0,2.932
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10037,national_ai_policy_2025,20-21,0,2.683
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10038,national_ai_policy_2025,21-22,1,3.384
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10039,national_ai_policy_2025,22-22,0,1.903
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10044,national_ai_policy_2025,25-25,1,7.58
+g030,digital,"How many AI professionals does the National AI Policy 2025 aim to train, and by when?",10051,national_ai_policy_2025,27-27,1,3.286
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5061,nist_csf_2_0,1-2,1,4.49
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5063,nist_csf_2_0,2-4,1,3.976
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5065,nist_csf_2_0,5-5,1,4.796
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5066,nist_csf_2_0,5-5,1,4.686
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5067,nist_csf_2_0,5-6,1,5.819
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5070,nist_csf_2_0,7-7,2,4.813
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5073,nist_csf_2_0,8-9,2,7.732
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5074,nist_csf_2_0,9-9,2,7.063
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5075,nist_csf_2_0,9-10,2,7.069
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5089,nist_csf_2_0,17-17,1,4.524
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5095,nist_csf_2_0,20-20,1,5.15
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5111,nist_csf_2_0,30-30,1,4.683
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5113,nist_csf_2_0,31-31,1,8.392
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,5115,nist_csf_2_0,32-32,1,2.906
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,7438,nist_privacy_framework,10-11,1,7.102
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,7439,nist_privacy_framework,11-11,1,6.567
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,7468,nist_privacy_framework,22-22,1,5.295
+g031,standards,What are the six functions of the NIST Cybersecurity Framework 2.0?,7469,nist_privacy_framework,22-22,1,4.84
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,5093,nist_csf_2_0,18-20,1,4.47
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7523,nist_ai_rmf,7-8,1,7.803
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7524,nist_ai_rmf,8-8,1,6.29
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7526,nist_ai_rmf,9-9,1,4.828
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7537,nist_ai_rmf,14-14,1,4.83
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7554,nist_ai_rmf,22-22,1,6.724
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7559,nist_ai_rmf,24-24,2,5.974
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7560,nist_ai_rmf,25-26,2,9.616
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7564,nist_ai_rmf,27-27,1,7.061
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7565,nist_ai_rmf,27-27,1,7.699
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7571,nist_ai_rmf,30-30,1,6.866
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7572,nist_ai_rmf,30-31,1,6.67
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7584,nist_ai_rmf,36-37,1,8.074
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7585,nist_ai_rmf,37-37,1,8.197
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7587,nist_ai_rmf,37-38,1,8.346
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7600,nist_ai_rmf,44-44,1,5.581
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7601,nist_ai_rmf,44-44,1,6.259
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7606,nist_ai_rmf,46-47,1,5.142
+g032,standards,What are the four functions of the NIST AI Risk Management Framework?,7608,nist_ai_rmf,47-47,1,5.896
+g033,standards,What are the five functions of the NIST Privacy Framework?,7417,nist_privacy_framework,2-2,1,4.282
+g033,standards,What are the five functions of the NIST Privacy Framework?,7418,nist_privacy_framework,2-3,1,4.189
+g033,standards,What are the five functions of the NIST Privacy Framework?,7419,nist_privacy_framework,3-4,1,4.015
+g033,standards,What are the five functions of the NIST Privacy Framework?,7420,nist_privacy_framework,4-4,1,1.445
+g033,standards,What are the five functions of the NIST Privacy Framework?,7421,nist_privacy_framework,4-5,1,3.592
+g033,standards,What are the five functions of the NIST Privacy Framework?,7424,nist_privacy_framework,6-6,1,5.519
+g033,standards,What are the five functions of the NIST Privacy Framework?,7437,nist_privacy_framework,10-10,2,6.616
+g033,standards,What are the five functions of the NIST Privacy Framework?,7438,nist_privacy_framework,10-11,2,9.407
+g033,standards,What are the five functions of the NIST Privacy Framework?,7439,nist_privacy_framework,11-11,2,9.081
+g033,standards,What are the five functions of the NIST Privacy Framework?,7440,nist_privacy_framework,11-11,2,5.498
+g033,standards,What are the five functions of the NIST Privacy Framework?,7445,nist_privacy_framework,13-13,1,4.892
+g033,standards,What are the five functions of the NIST Privacy Framework?,7446,nist_privacy_framework,13-13,1,7.358
+g033,standards,What are the five functions of the NIST Privacy Framework?,7468,nist_privacy_framework,22-22,1,7.253
+g033,standards,What are the five functions of the NIST Privacy Framework?,7469,nist_privacy_framework,22-22,1,4.307
+g033,standards,What are the five functions of the NIST Privacy Framework?,7487,nist_privacy_framework,32-32,1,5.112
+g033,standards,What are the five functions of the NIST Privacy Framework?,7492,nist_privacy_framework,34-34,1,5.084
+g033,standards,What are the five functions of the NIST Privacy Framework?,7554,nist_ai_rmf,22-22,0,2.631
+g033,standards,What are the five functions of the NIST Privacy Framework?,7600,nist_ai_rmf,44-44,0,2.006
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8064,owasp_top10_2021,1-1,2,5.109
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8070,owasp_top10_2021,1-1,2,5.153
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8076,owasp_top10_2021,1-1,2,4.65
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8085,owasp_top10_2021,1-1,2,4.584
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8091,owasp_top10_2021,1-1,2,4.373
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8092,owasp_top10_2021,1-1,2,5.369
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8097,owasp_top10_2021,1-1,2,5.016
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8098,owasp_top10_2021,1-1,2,4.853
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8101,owasp_top10_2021,1-1,2,5.633
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8107,owasp_top10_2021,1-1,2,5.666
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8111,owasp_top10_2021,1-1,2,4.477
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8112,owasp_top10_2021,1-1,2,4.388
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8113,owasp_top10_2021,1-1,2,5.91
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8114,owasp_top10_2021,1-1,2,4.682
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8117,owasp_top10_2021,1-1,2,4.405
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8118,owasp_top10_2021,1-1,2,5.536
+g034,standards,Which risk is ranked first in the OWASP Top 10 2021?,8121,owasp_top10_2021,1-1,2,4.848
+g035,standards,Do I need environmental approval before starting construction of a project?,8331,environmental_protection_act_1997,6-6,0,-8.159
+g035,standards,Do I need environmental approval before starting construction of a project?,8333,environmental_protection_act_1997,7-7,0,-5.991
+g035,standards,Do I need environmental approval before starting construction of a project?,8339,environmental_protection_act_1997,10-10,0,-5.092
+g035,standards,Do I need environmental approval before starting construction of a project?,8340,environmental_protection_act_1997,11-11,0,-2.997
+g035,standards,Do I need environmental approval before starting construction of a project?,8342,environmental_protection_act_1997,12-12,0,-8.373
+g035,standards,Do I need environmental approval before starting construction of a project?,8351,environmental_protection_act_1997,15-16,2,-11.064
+g035,standards,Do I need environmental approval before starting construction of a project?,8352,environmental_protection_act_1997,16-16,2,3.916
+g035,standards,Do I need environmental approval before starting construction of a project?,8353,environmental_protection_act_1997,16-16,2,-2.301
+g035,standards,Do I need environmental approval before starting construction of a project?,8354,environmental_protection_act_1997,16-17,2,-4.749
+g035,standards,Do I need environmental approval before starting construction of a project?,8355,environmental_protection_act_1997,17-17,2,-6.513
+g035,standards,Do I need environmental approval before starting construction of a project?,8369,environmental_protection_act_1997,20-20,0,-10.876
+g035,standards,Do I need environmental approval before starting construction of a project?,8370,environmental_protection_act_1997,20-21,0,-10.653
+g035,standards,Do I need environmental approval before starting construction of a project?,8375,environmental_protection_act_1997,22-22,0,-10.907
+g035,standards,Do I need environmental approval before starting construction of a project?,8385,environmental_protection_act_1997,24-24,0,-9.616
+g035,standards,Do I need environmental approval before starting construction of a project?,10179,drap_medical_devices_rules_2017,39-40,0,-10.938
+g035,standards,Do I need environmental approval before starting construction of a project?,10241,drap_medical_devices_rules_2017,74-74,0,-10.853
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5118,psqca_act_1996,1-2,0,-6.55
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5119,psqca_act_1996,2-2,0,-4.544
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5127,psqca_act_1996,6-6,0,-8.733
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5128,psqca_act_1996,7-7,2,-3.161
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5129,psqca_act_1996,7-7,2,-3.915
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5132,psqca_act_1996,8-8,2,-1.033
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5133,psqca_act_1996,8-8,2,-4.689
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5134,psqca_act_1996,8-8,2,-5.119
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5136,psqca_act_1996,9-9,2,-8.28
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5142,psqca_act_1996,10-10,0,-9.743
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5143,psqca_act_1996,10-10,0,-5.595
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5147,psqca_act_1996,11-11,0,-10.743
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,5224,drap_act_2012,26-26,0,-8.365
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,6607,halal_authority_act_2016,8-8,0,-3.952
+g036,standards,Can I use the PSQCA quality mark on my product without permission?,6658,halal_authority_act_2016,28-28,0,-6.015
+g037,standards,What is an accredited halal certification body?,6592,halal_authority_act_2016,3-3,2,7.529
+g037,standards,What is an accredited halal certification body?,6593,halal_authority_act_2016,4-4,2,3.083
+g037,standards,What is an accredited halal certification body?,6594,halal_authority_act_2016,4-4,2,-7.76
+g037,standards,What is an accredited halal certification body?,6602,halal_authority_act_2016,7-7,0,-0.127
+g037,standards,What is an accredited halal certification body?,6603,halal_authority_act_2016,8-8,0,-2.379
+g037,standards,What is an accredited halal certification body?,6609,halal_authority_act_2016,9-9,1,2.119
+g037,standards,What is an accredited halal certification body?,6610,halal_authority_act_2016,9-9,1,3.63
+g037,standards,What is an accredited halal certification body?,6611,halal_authority_act_2016,9-9,1,2.823
+g037,standards,What is an accredited halal certification body?,6613,halal_authority_act_2016,9-9,0,-4.482
+g037,standards,What is an accredited halal certification body?,6614,halal_authority_act_2016,10-10,0,-4.119
+g037,standards,What is an accredited halal certification body?,6632,halal_authority_act_2016,13-14,0,-2.458
+g037,standards,What is an accredited halal certification body?,6635,halal_authority_act_2016,15-16,0,-8.885
+g037,standards,What is an accredited halal certification body?,6656,halal_authority_act_2016,27-27,0,-4.728
+g037,standards,What is an accredited halal certification body?,6662,halal_authority_act_2016,31-31,0,-5.054
+g037,standards,What is an accredited halal certification body?,6663,halal_authority_act_2016,31-31,0,-8.104
+g037,standards,What is an accredited halal certification body?,6664,halal_authority_act_2016,32-32,0,-7.617
+g037,standards,What is an accredited halal certification body?,8367,environmental_protection_act_1997,20-20,0,-11.146
+g038,marketing,What are the two common types of business plans?,8143,sba_plan_your_business,1-1,2,0.513
+g038,marketing,What are the two common types of business plans?,8144,sba_plan_your_business,1-1,2,6.794
+g038,marketing,What are the two common types of business plans?,8145,sba_plan_your_business,1-1,2,2.021
+g038,marketing,What are the two common types of business plans?,8147,sba_plan_your_business,1-1,2,-5.29
+g038,marketing,What are the two common types of business plans?,8150,sba_plan_your_business,1-1,2,1.64
+g038,marketing,What are the two common types of business plans?,8151,sba_plan_your_business,1-1,2,-0.603
+g038,marketing,What are the two common types of business plans?,8160,sba_plan_your_business,1-1,2,-4.691
+g038,marketing,What are the two common types of business plans?,8173,sba_plan_your_business,1-1,2,1.601
+g038,marketing,What are the two common types of business plans?,8174,sba_plan_your_business,1-1,2,2.427
+g038,marketing,What are the two common types of business plans?,8175,sba_plan_your_business,1-1,2,3.109
+g038,marketing,What are the two common types of business plans?,8192,sba_manage_your_business,1-1,0,-3.754
+g038,marketing,What are the two common types of business plans?,8194,sba_manage_your_business,1-1,0,-2.684
+g038,marketing,What are the two common types of business plans?,8209,sba_manage_your_business,1-1,0,-3.92
+g038,marketing,What are the two common types of business plans?,8213,sba_manage_your_business,1-1,0,-8.397
+g038,marketing,What are the two common types of business plans?,8229,sba_manage_your_business,1-1,0,-5.038
+g038,marketing,What are the two common types of business plans?,8230,sba_manage_your_business,1-1,0,-6.478
+g039,marketing,What is the difference between market research and competitive analysis?,7402,pide_sme_sector,7-9,0,-10.742
+g039,marketing,What is the difference between market research and competitive analysis?,8137,sba_plan_your_business,1-1,2,3.933
+g039,marketing,What is the difference between market research and competitive analysis?,8138,sba_plan_your_business,1-1,2,0.695
+g039,marketing,What is the difference between market research and competitive analysis?,8139,sba_plan_your_business,1-1,2,2.288
+g039,marketing,What is the difference between market research and competitive analysis?,8140,sba_plan_your_business,1-1,2,3.765
+g039,marketing,What is the difference between market research and competitive analysis?,8141,sba_plan_your_business,1-1,2,-0.546
+g039,marketing,What is the difference between market research and competitive analysis?,8142,sba_plan_your_business,1-1,2,-3.799
+g039,marketing,What is the difference between market research and competitive analysis?,8146,sba_plan_your_business,1-1,2,2.793
+g039,marketing,What is the difference between market research and competitive analysis?,8156,sba_plan_your_business,1-1,2,-4.237
+g039,marketing,What is the difference between market research and competitive analysis?,8157,sba_plan_your_business,1-1,2,-6.949
+g039,marketing,What is the difference between market research and competitive analysis?,8172,sba_plan_your_business,1-1,2,-5.251
+g039,marketing,What is the difference between market research and competitive analysis?,8210,sba_manage_your_business,1-1,0,-4.624
+g039,marketing,What is the difference between market research and competitive analysis?,8213,sba_manage_your_business,1-1,0,-10.784
+g039,marketing,What is the difference between market research and competitive analysis?,10655,sme_issues_paper_pakistan,13-13,0,-7.423
+g039,marketing,What is the difference between market research and competitive analysis?,10656,sme_issues_paper_pakistan,13-13,0,-6.694
+g040,marketing,Why should a small business make a marketing plan?,8137,sba_plan_your_business,1-1,0,-0.365
+g040,marketing,Why should a small business make a marketing plan?,8138,sba_plan_your_business,1-1,0,-3.544
+g040,marketing,Why should a small business make a marketing plan?,8139,sba_plan_your_business,1-1,0,-1.612
+g040,marketing,Why should a small business make a marketing plan?,8143,sba_plan_your_business,1-1,0,-4.342
+g040,marketing,Why should a small business make a marketing plan?,8145,sba_plan_your_business,1-1,0,-4.059
+g040,marketing,Why should a small business make a marketing plan?,8146,sba_plan_your_business,1-1,0,-5.554
+g040,marketing,Why should a small business make a marketing plan?,8148,sba_plan_your_business,1-1,0,-1.998
+g040,marketing,Why should a small business make a marketing plan?,8150,sba_plan_your_business,1-1,0,-7.405
+g040,marketing,Why should a small business make a marketing plan?,8163,sba_plan_your_business,1-1,0,-2.647
+g040,marketing,Why should a small business make a marketing plan?,8170,sba_plan_your_business,1-1,0,-4.062
+g040,marketing,Why should a small business make a marketing plan?,8171,sba_plan_your_business,1-1,0,-2.936
+g040,marketing,Why should a small business make a marketing plan?,8183,sba_manage_your_business,1-1,2,0.985
+g040,marketing,Why should a small business make a marketing plan?,8209,sba_manage_your_business,1-1,2,2.539
+g040,marketing,Why should a small business make a marketing plan?,8210,sba_manage_your_business,1-1,2,-3.969
+g040,marketing,Why should a small business make a marketing plan?,8212,sba_manage_your_business,1-1,2,-1.599
+g040,marketing,Why should a small business make a marketing plan?,8213,sba_manage_your_business,1-1,2,-3.536
+g040,marketing,Why should a small business make a marketing plan?,8220,sba_manage_your_business,1-1,2,-0.135
+g040,marketing,Why should a small business make a marketing plan?,8236,sba_manage_your_business,1-1,2,-2.621
+g040,marketing,Why should a small business make a marketing plan?,8238,sba_manage_your_business,1-1,2,-0.016
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,7398,pide_sme_sector,1-3,2,6.156
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,7399,pide_sme_sector,3-4,2,4.52
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,7400,pide_sme_sector,4-5,2,2.705
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,7404,pide_sme_sector,10-12,1,7.597
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,7406,pide_sme_sector,13-15,1,5.773
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,7413,pide_sme_sector,23-24,1,5.117
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10630,sme_issues_paper_pakistan,3-4,1,4.003
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10632,sme_issues_paper_pakistan,4-4,1,4.109
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10633,sme_issues_paper_pakistan,4-5,1,4.549
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10637,sme_issues_paper_pakistan,6-6,1,3.859
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10658,sme_issues_paper_pakistan,14-15,1,3.627
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10659,sme_issues_paper_pakistan,15-15,1,4.252
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10668,sme_issues_paper_pakistan,18-18,1,4.349
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10670,sme_issues_paper_pakistan,19-19,1,4.637
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10683,sme_issues_paper_pakistan,24-25,1,3.574
+g041,marketing,How did the National SME Policy 2007 define an SME in Pakistan?,10684,sme_issues_paper_pakistan,25-25,1,3.134
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7772,pseb_gaming_profile,3-3,0,-3.413
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7781,pseb_gaming_profile,5-5,2,8.116
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7787,pseb_gaming_profile,5-5,2,1.62
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7788,pseb_gaming_profile,5-5,2,3.006
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7790,pseb_gaming_profile,6-6,2,5.539
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7791,pseb_gaming_profile,6-6,2,3.019
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7793,pseb_gaming_profile,6-6,2,1.363
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7797,pseb_gaming_profile,6-6,2,2.359
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7798,pseb_gaming_profile,6-6,2,3.006
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7800,pseb_gaming_profile,7-7,1,8.419
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7803,pseb_gaming_profile,7-7,0,-0.528
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7804,pseb_gaming_profile,7-7,0,-3.653
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7807,pseb_gaming_profile,7-7,1,3.006
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7819,pseb_gaming_profile,9-10,1,2.015
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7831,pseb_gaming_profile,12-12,1,0.897
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7857,pseb_gaming_profile,18-18,1,0.45
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7883,pseb_gaming_profile,26-26,1,2.024
+g042,marketing,Which were the first major game studios founded in Pakistan around 2000?,7896,pseb_animation_profile,3-3,0,-2.757
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5254,i2i_startup_ecosystem_2019,6-6,0,1.745
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5264,i2i_startup_ecosystem_2019,9-9,0,0.803
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5294,i2i_startup_ecosystem_2019,22-22,1,4.937
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5308,i2i_startup_ecosystem_2019,25-25,1,4.26
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5310,i2i_startup_ecosystem_2019,25-25,1,4.459
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5312,i2i_startup_ecosystem_2019,26-26,1,5.896
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5321,i2i_startup_ecosystem_2019,29-29,1,4.727
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5339,i2i_startup_ecosystem_2019,33-33,1,4.404
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5345,i2i_startup_ecosystem_2019,37-37,0,2.245
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5385,i2i_startup_ecosystem_2019,48-48,1,4.451
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5387,i2i_startup_ecosystem_2019,49-49,1,3.575
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5394,i2i_startup_ecosystem_2019,53-53,1,4.008
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5395,i2i_startup_ecosystem_2019,53-53,1,5.138
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5398,i2i_startup_ecosystem_2019,54-54,1,6.596
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,5436,i2i_startup_ecosystem_2019,67-68,1,4.052
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,8122,ignite_pakistan_startup_fund,1-1,2,3.618
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,8123,ignite_pakistan_startup_fund,1-1,2,2.647
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,8124,ignite_pakistan_startup_fund,1-1,2,8.264
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,8166,sba_plan_your_business,1-1,0,-2.603
+g043,funding,How much funding can the Pakistan Startup Fund provide to a startup?,10589,yc_seed_fundraising_guide,1-1,0,-5.76
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6293,stza_act_2021,5-6,1,0.07
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6301,stza_act_2021,9-9,1,0.296
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6313,stza_act_2021,14-15,1,3.258
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6316,stza_act_2021,15-16,2,2.433
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6317,stza_act_2021,16-16,2,5.392
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6318,stza_act_2021,16-17,2,3.24
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6319,stza_act_2021,17-17,2,5.079
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6320,stza_act_2021,17-17,2,2.423
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6321,stza_act_2021,17-18,2,6.191
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6322,stza_act_2021,18-18,2,3.696
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,6332,stza_act_2021,22-22,1,1.033
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,10474,special_economic_zones_act_2012,20-20,1,4.561
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,10475,special_economic_zones_act_2012,20-20,0,2.801
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,10476,special_economic_zones_act_2012,21-21,1,3.239
+g044,funding,What tax incentives do enterprises in Special Technology Zones get?,10478,special_economic_zones_act_2012,21-21,1,3.698
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7332,psx_gem_board_overview,2-3,2,5.878
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7334,psx_gem_board_overview,3-4,2,7.728
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7335,psx_gem_board_overview,4-5,2,5.38
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7336,psx_gem_board_overview,5-5,1,5.744
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7338,psx_gem_board_overview,6-8,1,6.697
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7340,psx_gem_board_overview,10-12,1,5.466
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7344,psx_gem_board_overview,15-16,1,5.145
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7345,psx_gem_board_overview,16-19,1,3.585
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7346,psx_gem_board_overview,19-19,1,0.019
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7368,psx_gem_regulations_ch5a,6-7,1,5.639
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7379,psx_gem_regulations_ch5a,10-10,1,4.347
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7382,psx_gem_regulations_ch5a,11-11,1,3.874
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7384,psx_gem_board_presentation,2-3,1,7.206
+g045,funding,What are the requirements to list a company on PSX's GEM board?,7389,psx_gem_board_presentation,5-8,1,6.232
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7332,psx_gem_board_overview,2-3,2,10.43
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7334,psx_gem_board_overview,3-4,2,6.646
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7335,psx_gem_board_overview,4-5,1,8.093
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7336,psx_gem_board_overview,5-5,1,7.589
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7337,psx_gem_board_overview,5-6,1,7.718
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7338,psx_gem_board_overview,6-8,1,7.112
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7339,psx_gem_board_overview,8-10,1,7.41
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7341,psx_gem_board_overview,12-13,1,6.784
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7342,psx_gem_board_overview,13-14,1,7.158
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7343,psx_gem_board_overview,14-15,1,6.699
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7345,psx_gem_board_overview,16-19,1,7.091
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7346,psx_gem_board_overview,19-19,1,6.946
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7347,psx_gem_regulations_ch5a,1-1,1,5.765
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7348,psx_gem_regulations_ch5a,1-1,1,6.954
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7384,psx_gem_board_presentation,2-3,1,9.545
+g046,funding,What is the Growth Enterprise Market (GEM) board?,7389,psx_gem_board_presentation,5-8,1,4.782
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6675,securities_act_2015,12-12,1,1.839
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6822,securities_act_2015,62-62,2,7.651
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6823,securities_act_2015,62-63,2,4.037
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6824,securities_act_2015,63-63,2,5.202
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6825,securities_act_2015,63-63,2,5.183
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6826,securities_act_2015,63-63,2,4.657
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6827,securities_act_2015,64-64,1,6.786
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6833,securities_act_2015,65-65,1,7.242
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6864,securities_act_2015,74-75,1,0.392
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6867,securities_act_2015,75-75,0,-1.517
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6868,securities_act_2015,75-75,1,2.892
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,6869,securities_act_2015,75-75,1,3.282
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,7390,psx_gem_board_presentation,8-9,0,2.338
+g047,funding,Can a company make a public offer of securities without an approved prospectus?,7393,psx_gem_board_presentation,10-12,0,0.492
+g048,funding,How much does Sarmayacar invest per startup?,5258,i2i_startup_ecosystem_2019,7-7,0,-0.862
+g048,funding,How much does Sarmayacar invest per startup?,5281,i2i_startup_ecosystem_2019,18-19,1,3.848
+g048,funding,How much does Sarmayacar invest per startup?,5290,i2i_startup_ecosystem_2019,21-22,0,-4.809
+g048,funding,How much does Sarmayacar invest per startup?,5308,i2i_startup_ecosystem_2019,25-25,0,-4.789
+g048,funding,How much does Sarmayacar invest per startup?,5330,i2i_startup_ecosystem_2019,30-31,2,-2.351
+g048,funding,How much does Sarmayacar invest per startup?,5331,i2i_startup_ecosystem_2019,31-31,2,-2.322
+g048,funding,How much does Sarmayacar invest per startup?,5332,i2i_startup_ecosystem_2019,31-32,2,-0.474
+g048,funding,How much does Sarmayacar invest per startup?,5334,i2i_startup_ecosystem_2019,32-32,2,-3.477
+g048,funding,How much does Sarmayacar invest per startup?,5339,i2i_startup_ecosystem_2019,33-33,0,-5.065
+g048,funding,How much does Sarmayacar invest per startup?,5353,i2i_startup_ecosystem_2019,40-40,0,-8.175
+g048,funding,How much does Sarmayacar invest per startup?,5384,i2i_startup_ecosystem_2019,48-48,0,-7.199
+g048,funding,How much does Sarmayacar invest per startup?,5385,i2i_startup_ecosystem_2019,48-48,0,-5.233
+g048,funding,How much does Sarmayacar invest per startup?,5386,i2i_startup_ecosystem_2019,48-49,0,-2.363
+g048,funding,How much does Sarmayacar invest per startup?,5439,i2i_startup_ecosystem_2019,68-68,1,4.92
+g048,funding,How much does Sarmayacar invest per startup?,7342,psx_gem_board_overview,13-14,0,-9.436
+g048,funding,How much does Sarmayacar invest per startup?,8123,ignite_pakistan_startup_fund,1-1,0,-9.226
+g048,funding,How much does Sarmayacar invest per startup?,10589,yc_seed_fundraising_guide,1-1,0,-9.126
+g048,funding,How much does Sarmayacar invest per startup?,10599,yc_seed_fundraising_guide,1-1,0,-9.07
+g048,funding,How much does Sarmayacar invest per startup?,10617,yc_seed_fundraising_guide,1-1,0,-9.595
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7401,pide_sme_sector,5-6,0,-5.621
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7615,pseb_bpo_profile,3-3,0,-6.658
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7620,pseb_bpo_profile,5-5,0,1.559
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7621,pseb_bpo_profile,5-5,0,-4.898
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7622,pseb_bpo_profile,5-5,1,6.554
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7623,pseb_bpo_profile,5-6,0,2.295
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7774,pseb_gaming_profile,4-4,0,-1.681
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7778,pseb_gaming_profile,4-5,0,-6.041
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7779,pseb_gaming_profile,5-5,0,-2.122
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7780,pseb_gaming_profile,5-5,0,2.118
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7794,pseb_gaming_profile,6-6,0,-3.896
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7797,pseb_gaming_profile,6-6,0,-2.444
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7803,pseb_gaming_profile,7-7,0,-7.291
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7810,pseb_gaming_profile,8-8,0,-5.87
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7902,pseb_animation_profile,4-4,0,-6.799
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7907,pseb_animation_profile,5-6,0,-4.588
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,7908,pseb_animation_profile,6-6,0,-6.661
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,10633,sme_issues_paper_pakistan,4-5,0,-5.503
+g049,funding,How much were Pakistan's IT exports in FY 2024-25?,10684,sme_issues_paper_pakistan,25-25,0,-9.134
+g050,funding,How much did Bykea raise in its Series A round?,5295,i2i_startup_ecosystem_2019,22-23,0,-10.491
+g050,funding,How much did Bykea raise in its Series A round?,5309,i2i_startup_ecosystem_2019,25-25,0,-5.507
+g050,funding,How much did Bykea raise in its Series A round?,5310,i2i_startup_ecosystem_2019,25-25,0,-2.381
+g050,funding,How much did Bykea raise in its Series A round?,5330,i2i_startup_ecosystem_2019,30-31,2,3.246
+g050,funding,How much did Bykea raise in its Series A round?,5331,i2i_startup_ecosystem_2019,31-31,2,5.729
+g050,funding,How much did Bykea raise in its Series A round?,5334,i2i_startup_ecosystem_2019,32-32,2,5.721
+g050,funding,How much did Bykea raise in its Series A round?,5413,i2i_startup_ecosystem_2019,60-60,0,-6.82
+g050,funding,How much did Bykea raise in its Series A round?,5414,i2i_startup_ecosystem_2019,60-60,0,-7.144
+g050,funding,How much did Bykea raise in its Series A round?,5417,i2i_startup_ecosystem_2019,61-61,0,-6.069
+g050,funding,How much did Bykea raise in its Series A round?,5466,i2i_startup_ecosystem_2019,79-79,0,-7.858
+g050,funding,How much did Bykea raise in its Series A round?,5474,i2i_startup_ecosystem_2019,84-84,0,-10.497
+g050,funding,How much did Bykea raise in its Series A round?,5487,i2i_startup_ecosystem_2019,91-92,0,-6.893
+g050,funding,How much did Bykea raise in its Series A round?,7370,psx_gem_regulations_ch5a,7-8,0,-11.335
+g050,funding,How much did Bykea raise in its Series A round?,7372,psx_gem_regulations_ch5a,8-8,0,-11.241
+g050,funding,How much did Bykea raise in its Series A round?,10589,yc_seed_fundraising_guide,1-1,0,-5.719
+g050,funding,How much did Bykea raise in its Series A round?,10591,yc_seed_fundraising_guide,1-1,0,-3.921
+g050,funding,How much did Bykea raise in its Series A round?,10593,yc_seed_fundraising_guide,1-1,0,-6.451

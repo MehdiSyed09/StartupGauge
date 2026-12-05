@@ -1,0 +1,27 @@
+flowchart LR
+    F([Founder]):::actor
+    M([Member]):::actor
+    A([Workspace admin]):::actor
+    S([Super admin]):::actor
+    subgraph SG[StartupGauge, Module 1]
+      UC1[Sign up, confirm email, log in]
+      UC2[Reset a forgotten password]
+      UC3[Create a workspace and pick a plan]
+      UC4[Fill the 4-step onboarding form]
+      UC5[Edit the startup profile]
+      UC6[Upload and download private files]
+      UC7[Ask questions in chat]
+      UC8[Switch language English or Urdu]
+      UC9[Invite teammates, change roles, remove members]
+      UC10[Change plan, rename or delete workspace]
+      UC11[See workspace analytics and download CSV]
+      UC12[Manage users, workspaces, plans, blocked words]
+      UC13[Read the audit log and platform analytics]
+    end
+    F --- UC1 & UC2 & UC3 & UC8
+    M --- UC4 & UC5 & UC6 & UC7
+    A --- UC9 & UC10 & UC11
+    S --- UC12 & UC13 & UC11
+    A -. "is also a" .-> M
+    F -. "becomes admin of the workspace they create" .-> A
+    classDef actor fill:#14284b,color:#fff,stroke:#11998b

@@ -1,0 +1,16 @@
+# user data and secrets never leave the laptop
+data/startupgauge.db*
+data/secret.key
+data/keys.json
+.env
+# build and caches
+frontend/node_modules/
+__pycache__/
+*.pyc
+models/hf_cache/
+# Module 1: private uploads and test emails stay on this computer
+private_media/
+data/outbox/
+
+# large local model copies (downloaded by Setup_StartupGauge.bat)
+models/

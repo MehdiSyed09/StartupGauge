@@ -1,0 +1,6 @@
+﻿Route,Messages,Precision,Recall,F1
+Startup question,126,0.962,1.0,0.981
+Greeting,12,0.923,1.0,0.96
+Out of scope,32,0.963,0.812,0.881
+Live data,15,0.857,0.8,0.828
+Not allowed,15,1.0,1.0,1.0

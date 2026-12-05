@@ -1,0 +1,7 @@
+﻿Measure,Language,Only hybrid found it,Only semantic found it,p-value
+Hit@1,English,0,0,1.0
+Hit@1,Roman Urdu,0,2,0.5
+Hit@1,Total,0,2,0.5
+Hit@6,English,1,0,1.0
+Hit@6,Roman Urdu,4,2,0.69
+Hit@6,Total,5,2,0.45

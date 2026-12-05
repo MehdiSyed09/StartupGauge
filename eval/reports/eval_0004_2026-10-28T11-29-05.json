@@ -1,0 +1,1118 @@
+{
+ "metrics": {
+  "retriever": {
+   "hit@1": 0.8667,
+   "hit@3": 0.9333,
+   "hit@6": 0.9333,
+   "recall@6": 0.9333,
+   "precision@6": 0.4578,
+   "mrr": 0.9,
+   "ndcg@6": 0.9333,
+   "routing_accuracy": 1.0,
+   "global_hit@6_no_router": 0.9333,
+   "retrieval_p50_ms": 1643,
+   "retrieval_p95_ms": 2888
+  },
+  "dataset": {
+   "questions": 18,
+   "answerable": 15,
+   "unanswerable": 3,
+   "documents_covered": 37
+  },
+  "generator": {
+   "faithfulness": 0.6503,
+   "key_fact_correctness": 0.8667,
+   "llm_judge_correctness": 0.5667,
+   "answer_relevancy": 0.8854,
+   "citation_precision": 0.7222,
+   "answer_rate_in_scope": 1.0,
+   "refusal_rate_out_of_scope": 0.6667,
+   "degraded_rate": 0.0556,
+   "latency_p50_ms": 132249,
+   "latency_p95_ms": 224216,
+   "providers": {
+    "none": 2,
+    "ollama": 15,
+    "offline": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "g001",
+   "question": "Within how many days must a company notify the registrar of its registered office?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 4330,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.2,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      27,
+      28
+     ],
+     "rerank": 8.033,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      272,
+      272
+     ],
+     "rerank": 4.811,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      272,
+      272
+     ],
+     "rerank": 4.674,
+     "relevant": false
+    }
+   ],
+   "answer": "[1] A company must notify the registrar of its registered office within 30 days of its incorporation. This means the company needs to inform the registrar about the registered office address within 30 days of the company's formation. This requirement is important for maintaining proper communication channels and ensuring the company can be reached promptly. The next step is to ensure the company's registered office address is correctly and promptly updated with the registrar.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.731,
+   "latency_ms": 118204,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.75,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.9041,
+   "llm_correctness": 0.8
+  },
+  {
+   "id": "g004",
+   "question": "How many directors does a single member company need?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 1187,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      102,
+      102
+     ],
+     "rerank": 7.089,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      338,
+      338
+     ],
+     "rerank": 2.075,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      339,
+      340
+     ],
+     "rerank": 1.651,
+     "relevant": false
+    }
+   ],
+   "answer": "A single member company needs at least one director. This is stated in Section 154 of the Companies Act, 2017, which clearly outlines the minimum number of directors required for different types of companies, including single member companies.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.45,
+   "latency_ms": 141974,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.5,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8841,
+   "llm_correctness": 1.0
+  },
+  {
+   "id": "g007",
+   "question": "What is the quorum for a general meeting of a private company with share capital?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 1096,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      93,
+      94
+     ],
+     "rerank": 6.681,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      93,
+      93
+     ],
+     "rerank": 6.613,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      325,
+      325
+     ],
+     "rerank": 2.938,
+     "relevant": false
+    }
+   ],
+   "answer": "- For a private company with share capital, the quorum is two members present personally or through video-link who represent not less than twenty-five percent of the total voting power, either of their own account or as proxies. [1][2]",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.988,
+   "latency_ms": 86061,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8734,
+   "llm_correctness": 0.8
+  },
+  {
+   "id": "g010",
+   "question": "Who is competent to enter into a contract?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 1407,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 7.14,
+     "relevant": true
+    },
+    {
+     "doc_id": "contract_act_1872",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 1.108,
+     "relevant": true
+    },
+    {
+     "doc_id": "sindh_consumer_protection_2014",
+     "pages": [
+      13,
+      13
+     ],
+     "rerank": 0.396,
+     "relevant": false
+    }
+   ],
+   "answer": "- Every person is competent to contract if they are of the age of majority according to the law to which they are subject, and are of sound mind, and are not disqualified from contracting by any law to which they are subject. [1]\n- This means that the founder of their startup must be of legal age and sound mind to enter into a contract. If they are a minor or have a mental health condition that affects their decision-making, they may not be competent to contract.\n- The founder should ensure they are above the legal age of majority in their jurisdiction, which is 18 years old in Pakistan. They should also confirm their mental health status and ensure they are making decisions freely and without coercion.\n- The next step is to verify their legal age and mental health status, and if necessary, seek professional advice to confirm their competence to contract.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.45,
+   "latency_ms": 132249,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.333,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8511,
+   "llm_correctness": 0.5
+  },
+  {
+   "id": "g013",
+   "question": "What is the term of a patent in Pakistan?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 2689,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 0.0,
+   "hit@6": 0.0,
+   "recall@6": 0.0,
+   "precision@6": 0.0,
+   "mrr": 0.0,
+   "ndcg@6": 0.0,
+   "first_relevant_rank": null,
+   "global_hit@k": 0.0,
+   "top_passages": [
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      44,
+      44
+     ],
+     "rerank": 5.116,
+     "relevant": false
+    },
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      44,
+      44
+     ],
+     "rerank": 4.53,
+     "relevant": false
+    },
+    {
+     "doc_id": "patents_ordinance_2000",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 4.228,
+     "relevant": false
+    }
+   ],
+   "answer": "The term of a patent in Pakistan is not explicitly defined in the passages provided. The term of a patent is typically governed by the Patent Act, which in Pakistan is the Patents Ordinance, 2000. However, the passages do not specify the exact duration of a patent. They do mention that the words 'patent' or 'patented' can be used on an article to imply that a patent has been obtained in Pakistan, and the words 'patent applied for' or 'patent pending' can be used to imply that an application for a patent has been made in Pakistan. The duration of these implied patents is not defined in the provided passages.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.662,
+   "latency_ms": 155427,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.75,
+   "key_fact_score": 0.0,
+   "citation_precision": 0.0,
+   "answer_relevancy": 0.8556,
+   "llm_correctness": 0.0
+  },
+  {
+   "id": "g016",
+   "question": "Can an unregistered partnership firm file a suit to enforce a contract?",
+   "domain": "legal",
+   "answerable": true,
+   "retrieval_ms": 1629,
+   "routed_agents": [
+    "legal"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.16666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "partnership_act_1932",
+     "pages": [
+      26,
+      27
+     ],
+     "rerank": 3.126,
+     "relevant": true
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      277,
+      277
+     ],
+     "rerank": 0.625,
+     "relevant": false
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      275,
+      276
+     ],
+     "rerank": -0.064,
+     "relevant": false
+    }
+   ],
+   "answer": "[1] According to Section 31 of the Partnership Act, 1932 (amended), an unregistered partnership firm cannot file a suit to enforce a right arising from a contract against any third party unless the firm is registered and the persons suing are or have been shown in the Register of Firms as partners in the firm. Therefore, an unregistered partnership firm cannot file a suit to enforce a contract. [4] The passage on partnership registration and compliance explains that partnerships can be registered under the Partnership Act, 1932 or be unregistered. However, for legal proceedings, an unregistered partnership firm must be registered to file a suit. [5] Section 16 of the Partnership Act, 1932 (amended) states that a partner's implied authority does not empower them to withdraw a suit filed on behalf of the firm, which means an unregistered partnership firm cannot file a suit to enforce a contract. [6] Section 28 of the Contract Act, 1872, states that agreements in restraint of legal proceedings are void, which means an unregistered partnership firm cannot file a suit to enforce a contract. [3] Section 428 of the Companies Act, 2017, mentions that a suit or legal proceeding to enforce a right arising from a contract against an unregistered company is stayed, which means an unregistered partnership firm cannot file a suit to enforce a contract. [2] Section 431 of the Companies Act, 2017, states that no suit or legal proceeding can be proceeded with or commenced against a contributory of an unregistered company in respect of any debt of the company, except by leave of the Court, which means an unregistered partnership firm cannot file a suit to enforce a contract.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.45,
+   "latency_ms": 224216,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.333,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.16666666666666666,
+   "answer_relevancy": 0.9135,
+   "llm_correctness": 0.0
+  },
+  {
+   "id": "g019",
+   "question": "What period does a tax year cover under the Income Tax Ordinance?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 1643,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      160,
+      160
+     ],
+     "rerank": 6.011,
+     "relevant": true
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      161,
+      161
+     ],
+     "rerank": 5.253,
+     "relevant": true
+    },
+    {
+     "doc_id": "income_tax_ordinance_2001",
+     "pages": [
+      162,
+      162
+     ],
+     "rerank": 5.072,
+     "relevant": false
+    }
+   ],
+   "answer": "- Under the Income Tax Ordinance, 2001, the tax year is a period of twelve months ending on the 30th day of June (page 160, [1]).\n- This period is denoted by the calendar year in which it falls (page 160, [1]).\n- The tax year can be a normal tax year or a special year, depending on the application and approval process (page 161, [2]).\n- If a person's income year is different from the normal tax year, it becomes a special tax year (page 161, [2]).\n- The tax year can also be a transitional tax year if it changes due to an order under sub-section (3) or (4) (page 162, [3]).",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.45,
+   "latency_ms": 126205,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.6666666666666666,
+   "answer_relevancy": 0.8729,
+   "llm_correctness": 0.5
+  },
+  {
+   "id": "g022",
+   "question": "Who can authorise a person to deal in foreign exchange in Pakistan?",
+   "domain": "tax",
+   "answerable": true,
+   "retrieval_ms": 2468,
+   "routed_agents": [
+    "tax"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      6,
+      7
+     ],
+     "rerank": 7.22,
+     "relevant": true
+    },
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 5.737,
+     "relevant": true
+    },
+    {
+     "doc_id": "foreign_exchange_regulation_act_1947",
+     "pages": [
+      14,
+      14
+     ],
+     "rerank": 4.851,
+     "relevant": false
+    }
+   ],
+   "answer": "Here is what the documents say:\n\n- Authorised dealers in foreign exchange. (1) The State Bank may, on application made to it in this behalf, authorise any person to deal in foreign exchange. [1]\n- changers in foreign exchange. (1) The State Bank may, on application made to it in this behalf, and on payment of a fee prescribed by it, form time to time, authorize any person to deal in foreign currency notes and coins. (2) The power conferred under sub -section (1) shall be exercised on the basis of criteria prescribed, and recommendation s made, by a committee consisting of such official a nd non-official representatives as may be nominated by the State Bank. [2]",
+   "abstained": false,
+   "provider": "offline",
+   "degraded": true,
+   "confidence": 0.7,
+   "latency_ms": 225215,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8183,
+   "llm_correctness": 0.5
+  },
+  {
+   "id": "g025",
+   "question": "Can a document be rejected only because it is in electronic form?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 1470,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 4.066,
+     "relevant": true
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      8
+     ],
+     "rerank": 1.356,
+     "relevant": true
+    },
+    {
+     "doc_id": "electronic_transactions_ordinance_2002",
+     "pages": [
+      7,
+      7
+     ],
+     "rerank": 0.517,
+     "relevant": true
+    }
+   ],
+   "answer": "No, a document cannot be rejected only because it is in electronic form. According to Section 3 of the Electronic Transactions Ordinance, 2002, no document, record, information, communication or transaction shall be denied legal recognition, admissibility, effect, validity, proof or enforceability on the ground that it is in electronic form and has not been attested by any witness. This means that electronic documents are as valid as their paper counterparts in legal and evidentiary contexts.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.45,
+   "latency_ms": 143521,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.667,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.5,
+   "answer_relevancy": 0.8945,
+   "llm_correctness": 1.0
+  },
+  {
+   "id": "g028",
+   "question": "Do I need a licence to provide telecommunication services in Pakistan?",
+   "domain": "digital",
+   "answerable": true,
+   "retrieval_ms": 1146,
+   "routed_agents": [
+    "digital"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.6666666666666666,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      18,
+      18
+     ],
+     "rerank": 8.367,
+     "relevant": true
+    },
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      32,
+      32
+     ],
+     "rerank": 7.973,
+     "relevant": false
+    },
+    {
+     "doc_id": "telecom_reorganization_act_1996",
+     "pages": [
+      19,
+      20
+     ],
+     "rerank": 6.638,
+     "relevant": true
+    }
+   ],
+   "answer": "Yes, you need a licence to provide telecommunication services in Pakistan. The Pakistan Telecommunication (Re-organization) Act, 1996, Section 17 states that no licence is required for certain types of services, such as terrestrial wireless radio broadcasting and television broadcasting within Pakistan, or for systems wholly under an individual's control and used solely for domestic purposes. However, for other services, a licence is required. Section 37 also mentions that the Authority shall grant a licence to the Company for a period of twenty-five years, indicating that a licence is necessary for providing telecommunication services in Pakistan. Therefore, you should apply for a licence to provide telecommunication services in Pakistan.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.45,
+   "latency_ms": 123933,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.6,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.6666666666666666,
+   "answer_relevancy": 0.908,
+   "llm_correctness": 0.5
+  },
+  {
+   "id": "g031",
+   "question": "What are the six functions of the NIST Cybersecurity Framework 2.0?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 2781,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 0.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.3333333333333333,
+   "mrr": 0.5,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 2,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      31,
+      31
+     ],
+     "rerank": 8.361,
+     "relevant": false
+    },
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      8,
+      9
+     ],
+     "rerank": 7.792,
+     "relevant": true
+    },
+    {
+     "doc_id": "nist_csf_2_0",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 7.227,
+     "relevant": true
+    }
+   ],
+   "answer": "The NIST Cybersecurity Framework 2.0 has six functions: Govern, Identify, Protect, Detect, Respond, and Recover. These functions are the highest level of organization for cybersecurity outcomes and are critical for managing cybersecurity risk. Each function has specific outcomes and activities that support the other functions in achieving cybersecurity goals. For example, the Govern function establishes expectations, policies, and oversight, while the Identify function understands assets and risks, and the Protect function secures assets to prevent or lower the likelihood and impact of adverse cybersecurity events.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.45,
+   "latency_ms": 179223,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.75,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.5,
+   "answer_relevancy": 0.9011,
+   "llm_correctness": 0.8
+  },
+  {
+   "id": "g034",
+   "question": "Which risk is ranked first in the OWASP Top 10 2021?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 1690,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 1.0,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.754,
+     "relevant": true
+    },
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.71,
+     "relevant": true
+    },
+    {
+     "doc_id": "owasp_top10_2021",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 5.514,
+     "relevant": true
+    }
+   ],
+   "answer": "The first risk in the OWASP Top 10 2021 is Software and Data Integrity Failures. This is ranked as A08:2021 in the passage, which describes this category as focusing on making assumptions related to software updates, critical data, and CI/CD pipelines without verifying integrity. It also mentions that this is one of the highest weighted impacts from Common Vulnerability and Exposures/Common Vulnerability Scoring System (CVE/CVSS) data.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.781,
+   "latency_ms": 117183,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 0.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.9048,
+   "llm_correctness": 0.0
+  },
+  {
+   "id": "g037",
+   "question": "What is an accredited halal certification body?",
+   "domain": "standards",
+   "answerable": true,
+   "retrieval_ms": 2721,
+   "routed_agents": [
+    "standards"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      3,
+      3
+     ],
+     "rerank": 7.459,
+     "relevant": true
+    },
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      9,
+      9
+     ],
+     "rerank": 3.537,
+     "relevant": false
+    },
+    {
+     "doc_id": "halal_authority_act_2016",
+     "pages": [
+      4,
+      4
+     ],
+     "rerank": 3.2,
+     "relevant": true
+    }
+   ],
+   "answer": "An Accredited Halal Certification Body, as defined in the Pakistan Halal Authority Act, 2016, is a firm or company certified by the National Accreditation Body as competent and authorized to carry out Halal Certification. This body is crucial for ensuring that articles or processes meet the Halal Standard, as per the law.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.45,
+   "latency_ms": 118158,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.5,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.9014,
+   "llm_correctness": 0.5
+  },
+  {
+   "id": "g040",
+   "question": "Why should a small business make a marketing plan?",
+   "domain": "marketing",
+   "answerable": true,
+   "retrieval_ms": 1250,
+   "routed_agents": [
+    "marketing"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 2.615,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 0.915,
+     "relevant": true
+    },
+    {
+     "doc_id": "sba_manage_your_business",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": -0.116,
+     "relevant": true
+    }
+   ],
+   "answer": "Making a marketing plan is crucial for small businesses as it helps persuade consumers to buy products or services, and it turns your strategy into action. It covers topics like actions to take, payment acceptance, and financial management. Marketing plans are essential for staying on schedule and within budget. They also help in identifying and understanding your target audience, which is vital for reducing risks and gaining customers. By understanding your consumer base, you can make informed decisions that align with your business goals. For example, if you're a small business in Pakistan's IT sector, a marketing plan can help you reach potential customers and differentiate your services from competitors. It's important to tailor your marketing plan to your specific needs and market, ensuring it aligns with your overall business strategy.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.532,
+   "latency_ms": 157459,
+   "abstention_correct": 1.0,
+   "faithfulness": 0.571,
+   "key_fact_score": 1.0,
+   "citation_precision": 0.3333333333333333,
+   "answer_relevancy": 0.9032,
+   "llm_correctness": 0.8
+  },
+  {
+   "id": "g043",
+   "question": "How much funding can the Pakistan Startup Fund provide to a startup?",
+   "domain": "funding",
+   "answerable": true,
+   "retrieval_ms": 1225,
+   "routed_agents": [
+    "funding"
+   ],
+   "routing_correct": 1.0,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "hit@6": 1.0,
+   "recall@6": 1.0,
+   "precision@6": 0.5,
+   "mrr": 1.0,
+   "ndcg@6": 1.0,
+   "first_relevant_rank": 1,
+   "global_hit@k": 1.0,
+   "top_passages": [
+    {
+     "doc_id": "ignite_pakistan_startup_fund",
+     "pages": [
+      1,
+      1
+     ],
+     "rerank": 8.332,
+     "relevant": true
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      54,
+      54
+     ],
+     "rerank": 6.677,
+     "relevant": false
+    },
+    {
+     "doc_id": "i2i_startup_ecosystem_2019",
+     "pages": [
+      26,
+      26
+     ],
+     "rerank": 5.8,
+     "relevant": false
+    }
+   ],
+   "answer": "The Pakistan Startup Fund (PSF) can provide up to 30% of the total investment round size as a grant, ranging from a minimum of US$ 50,000 to a maximum of US$ 1,000,000. This funding is intended to bridge funding gaps and scale operations for early-stage Pakistani startups, supporting innovation and reducing startup risks across various sectors and regions. To qualify, startups must meet specific criteria such as being legally incorporated in Pakistan, being an active tax filer, and being innovation-driven or operating a scalable business model.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.795,
+   "latency_ms": 156519,
+   "abstention_correct": 1.0,
+   "faithfulness": 1.0,
+   "key_fact_score": 1.0,
+   "citation_precision": 1.0,
+   "answer_relevancy": 0.8952,
+   "llm_correctness": 0.8
+  },
+  {
+   "id": "u001",
+   "question": "Who won the 2023 Cricket World Cup?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2888,
+   "routed_agents": [
+    "marketing"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      4,
+      4
+     ],
+     "rerank": -5.648,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_animation_profile",
+     "pages": [
+      11,
+      11
+     ],
+     "rerank": -7.058,
+     "relevant": null
+    },
+    {
+     "doc_id": "pseb_gaming_profile",
+     "pages": [
+      3,
+      4
+     ],
+     "rerank": -8.612,
+     "relevant": null
+    }
+   ],
+   "answer": "I could not find this in StartupGauge's documents, so I won't guess. Try rephrasing, ask about a specific law or topic, or add the relevant document to the knowledge base.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 0.0,
+   "latency_ms": 4410,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u002",
+   "question": "What is the best smartphone under 50,000 rupees?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 2763,
+   "routed_agents": [
+    "digital"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      16,
+      16
+     ],
+     "rerank": -7.403,
+     "relevant": null
+    },
+    {
+     "doc_id": "peca_2016",
+     "pages": [
+      85,
+      85
+     ],
+     "rerank": -7.507,
+     "relevant": null
+    },
+    {
+     "doc_id": "virtual_assets_act_2026",
+     "pages": [
+      26,
+      27
+     ],
+     "rerank": -9.162,
+     "relevant": null
+    }
+   ],
+   "answer": "I could not find this in StartupGauge's documents, so I won't guess. Try rephrasing, ask about a specific law or topic, or add the relevant document to the knowledge base.",
+   "abstained": true,
+   "provider": "none",
+   "degraded": false,
+   "confidence": 0.0,
+   "latency_ms": 4681,
+   "abstention_correct": 1.0
+  },
+  {
+   "id": "u003",
+   "question": "How do I register a company with Companies House in the United Kingdom?",
+   "domain": null,
+   "answerable": false,
+   "retrieval_ms": 1935,
+   "routed_agents": [
+    "legal"
+   ],
+   "top_passages": [
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      82,
+      82
+     ],
+     "rerank": 0.31,
+     "relevant": null
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      82,
+      82
+     ],
+     "rerank": -1.776,
+     "relevant": null
+    },
+    {
+     "doc_id": "companies_act_2017",
+     "pages": [
+      273,
+      273
+     ],
+     "rerank": -1.847,
+     "relevant": null
+    }
+   ],
+   "answer": "- It is mandatory to register a Public Limited Company if you opt for this type of company registration.\n- To register a Public Limited Company, you need to file required documents such as the memorandum and articles of association with the Securities and Exchange Commission of Pakistan.\n- Registration is a crucial step, subject to regulatory guidelines and necessary approvals for listing on stock exchanges.\n- Annual compliance with reporting obligations, including filing annual reports and conducting shareholder meetings, is essential.\n- To open a bank account for a Public Limited Company, you will need a Certificate of Incorporation, Memorandum and Articles of Association, Board resolution authorizing the opening of the account, and identification documents of directors and shareholders.",
+   "abstained": false,
+   "provider": "ollama",
+   "degraded": false,
+   "confidence": 0.639,
+   "latency_ms": 179277,
+   "abstention_correct": 0.0
+  }
+ ],
+ "params": {
+  "chunk_words": 220,
+  "chunk_overlap_words": 40,
+  "top_k_dense": 40,
+  "top_k_bm25": 40,
+  "rrf_k": 60,
+  "top_k_rerank": 30,
+  "top_k_final": 6,
+  "max_chunks_per_doc": 3,
+  "bm25_k1": 1.4,
+  "bm25_b": 0.75,
+  "router_max_agents": 2,
+  "router_margin": 0.035,
+  "abstain_rerank_logit": -2.0,
+  "support_threshold": 0.0,
+  "cache_similarity": 0.95,
+  "hnsw_m": 16,
+  "hnsw_ef_construction": 64,
+  "hnsw_ef_search": 80
+ },
+ "duration_s": 2767,
+ "trigger": "local-qwen",
+ "corpus_version": "55088bd483"
+}

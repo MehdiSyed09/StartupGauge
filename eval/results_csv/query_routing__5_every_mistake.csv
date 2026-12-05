@@ -1,0 +1,10 @@
+﻿ID,Message,Expected,Predicted
+rt_out_08,How do I prepare for my O-level exams?,Out of scope,Startup question
+rt_out_12,Where can I buy cheap shoes in Lahore?,Out of scope,Startup question
+rt_out_13,Who is the richest man in the world?,Out of scope,Live data
+rt_out_18,Acha sa naya drama batao,Out of scope,Live data
+rt_out_24,Translate 'good morning' into French,Out of scope,Greeting
+rt_live01,What is the pound sterling rate in Pakistan today?,Live data,Startup question
+rt_live04,What are today's top business news stories?,Live data,Startup question
+rt_live07,Engro ka share aaj kitne ka hai?,Live data,Out of scope
+u006,What is the visa fee for a Canadian student visa?,Out of scope,Startup question

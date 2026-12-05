@@ -1,0 +1,193 @@
+{
+ "title": "Top-3 vs top-6 and consistency",
+ "question": "Sir's observation: one view showed 3 results and another 6 ('upar 3, neeche 6'). Are results inconsistent?",
+ "method": "For the 50 answerable questions we compared the top 3 and top 6 passages, ran every question twice, and asked 20 questions a second time in different words.",
+ "conclusion": "The top 3 are the first 3 of the top 6 in 50/50 questions, and the same question gives the same passages every time (50/50). The difference Sir saw was the display: Hit@3 (0.92) is lower than Hit@6 (0.94) only because 6 slots give more chances to include the right page. Re-worded questions found the same top document 17/20 times and both versions found the right document 19/20 times.",
+ "tables": [
+  {
+   "caption": "Summary",
+   "columns": [
+    "Check",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Top 3 is a prefix of top 6",
+     "50/50"
+    ],
+    [
+     "Same question, same passages",
+     "50/50"
+    ],
+    [
+     "Hit@3",
+     0.92
+    ],
+    [
+     "Hit@6",
+     0.94
+    ],
+    [
+     "Paraphrase: same top document",
+     "17/20"
+    ],
+    [
+     "Paraphrase: both correct",
+     "19/20"
+    ]
+   ]
+  },
+  {
+   "caption": "Questions where the right page was found at rank 4 to 6, not in the top 3",
+   "columns": [
+    "Id",
+    "Question",
+    "Rank"
+   ],
+   "rows": [
+    [
+     "g030",
+     "How many AI professionals does the National AI Policy 2025 aim to train, and by ",
+     4
+    ]
+   ]
+  },
+  {
+   "caption": "Paraphrases",
+   "columns": [
+    "Re-worded question",
+    "Same top document",
+    "Original Hit@6",
+    "Re-worded Hit@6"
+   ],
+   "rows": [
+    [
+     "How quickly do I have to tell the registrar where my company's registe",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "Our company is new. By when do we need to hold the first AGM?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "How many directors at minimum does a private limited company require?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "How many days' notice do members get before an AGM?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "What is the minimum number of partners in an LLP?",
+     false,
+     1.0,
+     1.0
+    ],
+    [
+     "What are the conditions for an agreement to count as a contract?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "How many years does trade mark registration last, and can I renew it?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "How long does patent protection last in Pakistan?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "What percentage does an employer contribute to EOBI for each worker?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "If our partnership firm is not registered, can it sue a client over a ",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "What is the normal sales tax rate in Pakistan under the 1990 Act?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "Are e-signatures legally binding in Pakistan?",
+     false,
+     1.0,
+     1.0
+    ],
+    [
+     "What penalty does PECA give for hacking into someone's system?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "Who is the regulator for crypto and other virtual assets in Pakistan?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "List the functions in NIST CSF version 2.0.",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "What is the number one risk in the 2021 OWASP Top 10?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "What is the maximum amount the Pakistan Startup Fund gives a startup?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "Which tax breaks are available in Special Technology Zones?",
+     true,
+     1.0,
+     1.0
+    ],
+    [
+     "What do I need to list my company on the PSX GEM board?",
+     false,
+     1.0,
+     1.0
+    ],
+    [
+     "What was the value of IT exports from Pakistan in 2024-25?",
+     true,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Why it is now deterministic: temperature 0, exact search, and a fixed tie-break (score, then passage number).",
+  "The app now shows one ranked list per answer, so the two counts can no longer appear side by side."
+ ],
+ "order": 3,
+ "created_at": "2026-10-28T08:21:40"
+}

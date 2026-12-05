@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor U as Founder
+    participant W as React app
+    participant API as FastAPI (auth.py)
+    participant DB as Database
+    participant E as Email (Gmail SMTP or data/outbox)
+    U->>W: name, email, password x2, ticks terms
+    W->>API: POST /api/auth/signup
+    API->>API: check email, password rules (10+ chars, not common, not like email)
+    API->>DB: insert user (email_verified = false, scrypt hash)
+    API->>DB: audit signup, usage_event signup
+    API->>E: confirmation link (signed, 3 days) in the user's language
+    API-->>W: verify_needed
+    W-->>U: "Check your inbox" + Resend email
+    U->>API: POST /api/auth/signin (before confirming)
+    API-->>U: 403 Please confirm your email first
+    U->>W: opens /#/verify/token
+    W->>API: POST /api/auth/verify
+    API->>API: check signature, expiry, email still the same
+    API->>DB: email_verified = true, audit email_verified
+    API-->>W: verified
+    U->>API: POST /api/auth/signin (+ Remember me)
+    API->>DB: new session, usage_event login
+    API-->>W: session cookie (HttpOnly)
+    W-->>U: Create your workspace, then onboarding

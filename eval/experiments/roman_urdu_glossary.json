@@ -1,0 +1,109 @@
+{
+ "title": "Roman Urdu glossary in query expansion",
+ "question": "Offline there is no AI model to translate Roman Urdu. Does adding the English meaning of common Roman Urdu words to the search query find the right passage more often?",
+ "method": "retrieval/expand.py detects Roman Urdu (at least two function words such as hai, ka, ki, mein, kaise) and appends the English meaning of 138 common Roman Urdu business words and verbs (kitne din -> how many days, jurmana -> fine penalty, batana -> notify inform). The original words are kept. Same knowledge base, semantic search, reranker and the same 50 English + 50 Roman Urdu questions; English questions are not changed.",
+ "conclusion": "Roman Urdu Hit@6 0.72 -> 0.78, MRR 0.618 -> 0.672, nDCG@6 0.638 -> 0.695; English unchanged (Hit@6 0.90). The gain is not statistically significant with 50 questions (McNemar p = 0.38 for Hit@6: 4 questions improved, 1 got worse), so it is kept as a low-risk improvement, not a proven one.",
+ "tables": [
+  {
+   "caption": "Retrieval, before and after",
+   "columns": [
+    "Search",
+    "Language",
+    "Questions",
+    "Hit@1",
+    "Hit@3",
+    "Hit@6",
+    "MRR",
+    "nDCG@6"
+   ],
+   "rows": [
+    [
+     "Without glossary",
+     "English",
+     50,
+     0.74,
+     0.9,
+     0.9,
+     0.817,
+     0.824
+    ],
+    [
+     "With Roman Urdu glossary",
+     "English",
+     50,
+     0.74,
+     0.9,
+     0.9,
+     0.817,
+     0.824
+    ],
+    [
+     "Without glossary",
+     "Roman Urdu",
+     50,
+     0.56,
+     0.7,
+     0.72,
+     0.618,
+     0.638
+    ],
+    [
+     "With Roman Urdu glossary",
+     "Roman Urdu",
+     50,
+     0.6,
+     0.74,
+     0.78,
+     0.672,
+     0.695
+    ]
+   ]
+  },
+  {
+   "caption": "Paired test (McNemar)",
+   "columns": [
+    "Measure",
+    "Language",
+    "Only without glossary",
+    "Only with glossary",
+    "p-value"
+   ],
+   "rows": [
+    [
+     "Hit@1",
+     "English",
+     0,
+     0,
+     1.0
+    ],
+    [
+     "Hit@6",
+     "English",
+     0,
+     0,
+     1.0
+    ],
+    [
+     "Hit@1",
+     "Roman Urdu",
+     2,
+     4,
+     0.69
+    ],
+    [
+     "Hit@6",
+     "Roman Urdu",
+     1,
+     4,
+     0.38
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The glossary is general business vocabulary, but its author had seen the Roman Urdu test questions before, so a fresh Roman Urdu test set would give a fairer estimate.",
+  "When Gemini or Groq is available, Urdu-script questions are translated by the AI model instead; Roman Urdu always uses the glossary."
+ ],
+ "order": 5,
+ "created_at": "2026-11-29T04:11:12"
+}

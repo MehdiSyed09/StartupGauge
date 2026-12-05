@@ -1,0 +1,232 @@
+import { useCallback, useEffect, useState } from "react";
+import { api } from "../api";
+import { LineChart } from "../components/LineChart";
+import { DomainChip, Icon, Metric, Spinner } from "../components/ui";
+import type { Candidate, EvalRunSummary, GoldItem, Health } from "../types";
+
+type Row = Record<string, unknown> & { id: string; question: string; domain?: string; answerable: boolean };
+type Tab = "results" | "testset" | "candidates";
+
+const RET_HINT: Record<string, string> = {
+  "hit@1": "Right passage ranked first", "hit@3": "Right passage in top 3", "hit@6": "Right passage among the 6 given to the agent",
+  "recall@6": "Share of gold pages found", "precision@6": "Share of the 6 passages that are relevant",
+  mrr: "1 / rank of first right passage", "ndcg@6": "Ranking quality of the whole list",
+  routing_accuracy: "Question sent to the right agent",
+};
+const GEN_HINT: Record<string, string> = {
+  faithfulness: "Answer sentences backed by a cited source", key_fact_correctness: "Reference key facts present in the answer",
+  llm_judge_correctness: "Correctness graded by a second AI model", answer_relevancy: "Answer stays on the question",
+  citation_precision: "Cited passages that are truly relevant", answer_rate_in_scope: "In-scope questions answered (not refused)",
+  refusal_rate_out_of_scope: "Out-of-scope questions correctly refused", degraded_rate: "Answers made offline because AI was unreachable",
+};
+
+export function EvaluationPage() {
+  const [runs, setRuns] = useState<EvalRunSummary[]>([]);
+  const [detail, setDetail] = useState<{ id: number; report: { rows: Row[] } } | null>(null);
+  const [health, setHealth] = useState<Health | null>(null);
+  const [tab, setTab] = useState<Tab>("results");
+  const [gold, setGold] = useState<GoldItem[]>([]);
+  const [cands, setCands] = useState<Candidate[]>([]);
+  const [onlyFails, setOnlyFails] = useState(false);
+  const [err, setErr] = useState("");
+
+  const load = useCallback(async () => {
+    const [r, h] = await Promise.all([api.get<EvalRunSummary[]>("/api/eval/runs"), api.get<Health>("/api/health")]);
+    setRuns(r);
+    setHealth(h);
+    if (r.length && (!detail || detail.id !== r[0].id)) setDetail(await api.get(`/api/eval/runs/${r[0].id}`));
+  }, [detail]);
+
+  useEffect(() => { load().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!health?.eval_running.active) return;
+    const t = setInterval(() => load().catch(() => {}), 2500);
+    return () => clearInterval(t);
+  }, [health?.eval_running.active, load]);
+  useEffect(() => {
+    if (tab === "testset") api.get<GoldItem[]>("/api/eval/gold").then(setGold).catch(() => {});
+    if (tab === "candidates") api.get<Candidate[]>("/api/eval/candidates").then(setCands).catch(() => {});
+  }, [tab]);
+
+  const start = async (retrieval_only: boolean) => {
+    setErr("");
+    try { await api.post("/api/eval/run", { retrieval_only }); await load(); } catch (e) { setErr((e as Error).message); }
+  };
+
+  const latest = runs[0];
+  const running = health?.eval_running;
+  const chartRuns = [...runs].reverse().slice(-12);
+  const gen = latest?.metrics.generator as Record<string, number | null> | undefined;
+  const rows = (detail?.report.rows ?? []).filter((r) => !onlyFails || (r.answerable ? !r["hit@6"] || (r.key_fact_score as number) < 1 || r.abstention_correct === 0 : r.abstention_correct === 0));
+
+  return (
+    <div className="page">
+      <div className="page-head">
+        <div>
+          <h1>Evaluation</h1>
+          <p>Every run asks the whole test set and scores the retriever and the generator. Runs automatically every week{health?.next_weekly_eval ? ` (next: ${new Date(health.next_weekly_eval).toLocaleString()})` : ""}.</p>
+        </div>
+        <div className="row">
+          <button className="btn ghost" disabled={running?.active} onClick={() => start(true)}><Icon name="play" size={14} /> Quick check (retrieval only)</button>
+          <button className="btn" disabled={running?.active} onClick={() => start(false)}><Icon name="play" size={14} /> Full evaluation</button>
+        </div>
+      </div>
+      {err && <div className="err" style={{ marginBottom: 12 }}>{err}</div>}
+      {running?.active && (
+        <div className="card row" style={{ marginBottom: 16 }}>
+          <Spinner /> Running {running.progress}/{running.total} questions
+          <div style={{ flex: 1 }}><div className="bar"><i style={{ width: `${(running.progress / Math.max(1, running.total)) * 100}%` }} /></div></div>
+        </div>
+      )}
+
+      <div className="tabs">
+        {(["results", "testset", "candidates"] as Tab[]).map((t) => (
+          <button key={t} className={`tab ${tab === t ? "on" : ""}`} onClick={() => setTab(t)}>
+            {{ results: "Results", testset: "Test set", candidates: "New question candidates" }[t]}
+          </button>
+        ))}
+      </div>
+
+      {tab === "results" && (!latest ? <div className="card">No evaluation yet. Click <b>Quick check</b> to run one.</div> : (
+        <>
+          <div className="row" style={{ justifyContent: "flex-end" }}>
+            <button className="btn ghost sm" onClick={() => {
+              const rows: string[][] = [["part", "metric", "value"]];
+              for (const part of ["retriever", "generator", "dataset"] as const) {
+                const m = (latest.metrics as Record<string, unknown>)[part] as Record<string, unknown> | undefined;
+                if (m) for (const [k, v] of Object.entries(m)) if (v === null || typeof v !== "object") rows.push([part, k, v === null ? "not run" : String(v)]);
+              }
+              const url = URL.createObjectURL(new Blob(["\ufeff" + rows.map((r) => r.join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+              const a = document.createElement("a"); a.href = url; a.download = `startupgauge_evaluation_run_${latest.id}.csv`; a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }}>Download results (CSV)</button>
+          </div>
+          <p className="muted small">Latest run #{latest.id} · {new Date(latest.created_at).toLocaleString()} · {latest.trigger} · {latest.metrics.dataset.questions} questions ({latest.metrics.dataset.answerable} answerable, {latest.metrics.dataset.unanswerable} out of scope)</p>
+          <h2>Retriever: did it find the right passages?</h2>
+          <div className="grid g4" style={{ marginBottom: 18 }}>
+            {Object.entries(RET_HINT).map(([k, h]) => <Metric key={k} k={k.replace("_", " ")} v={latest.metrics.retriever[k]} hint={h} />)}
+            <Metric k="search time p50" v={latest.metrics.retriever.retrieval_p50_ms} fmt="ms" hint="Typical time to route + search + rerank" />
+            <Metric k="search time p95" v={latest.metrics.retriever.retrieval_p95_ms} fmt="ms" hint="Slowest 5% of questions" />
+            <Metric k="hit@6 without router" v={latest.metrics.retriever["global_hit@6_no_router"]} hint="Same search over all documents (comparison)" />
+          </div>
+          {gen ? (
+            <>
+              <h2>Generator: is the answer right and grounded?</h2>
+              <div className="grid g4" style={{ marginBottom: 18 }}>
+                {Object.entries(GEN_HINT).map(([k, h]) => <Metric key={k} k={k.replace(/_/g, " ")} v={gen[k] as number | null} hint={h} />)}
+                <Metric k="answer time p50" v={gen.latency_p50_ms as number} fmt="ms" hint="Whole pipeline" />
+                <Metric k="answer time p95" v={gen.latency_p95_ms as number} fmt="ms" />
+              </div>
+            </>
+          ) : <p className="muted">This was a retrieval-only run; run a full evaluation to score the answers.</p>}
+
+          {chartRuns.length > 1 && (
+            <div className="card" style={{ marginBottom: 18 }}>
+              <h2>Trend over runs</h2>
+              <LineChart labels={chartRuns.map((r) => `#${r.id}`)} series={[
+                { name: "Hit@6", values: chartRuns.map((r) => r.metrics.retriever["hit@6"] ?? null) },
+                { name: "MRR", values: chartRuns.map((r) => r.metrics.retriever.mrr ?? null) },
+                { name: "Faithfulness", values: chartRuns.map((r) => (r.metrics.generator?.faithfulness as number) ?? null) },
+                { name: "Key-fact correctness", values: chartRuns.map((r) => (r.metrics.generator?.key_fact_correctness as number) ?? null) },
+              ]} />
+            </div>
+          )}
+
+          <div className="card">
+            <div className="row" style={{ marginBottom: 6 }}>
+              <h2 style={{ margin: 0 }}>Per question (run #{detail?.id})</h2>
+              <span className="spacer" />
+              <label className="row" style={{ margin: 0 }}><input type="checkbox" style={{ width: "auto" }} checked={onlyFails} onChange={(e) => setOnlyFails(e.target.checked)} /> only problems</label>
+            </div>
+            <table>
+              <thead><tr><th>ID</th><th>Question</th><th>Agent</th><th>Found (rank)</th><th>Key facts</th><th>Grounded</th><th>Scope</th></tr></thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.id}>
+                    <td className="small">{r.id}</td>
+                    <td>{r.question}</td>
+                    <td>{(r.routed_agents as string[] | undefined)?.map((a) => <DomainChip key={a} domain={a} />)}</td>
+                    <td>{r.answerable ? (r["hit@6"] ? <span className="ok">rank {String(r.first_relevant_rank)}</span> : <span className="bad">missed</span>) : "n/a"}</td>
+                    <td>{r.key_fact_score !== undefined ? `${Math.round((r.key_fact_score as number) * 100)}%` : "n/a"}</td>
+                    <td>{r.faithfulness !== undefined && r.faithfulness !== null ? `${Math.round((r.faithfulness as number) * 100)}%` : "n/a"}</td>
+                    <td>{r.abstention_correct === undefined ? "n/a" : r.abstention_correct ? <span className="ok">correct</span> : <span className="bad">{r.answerable ? "refused" : "answered"}</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ))}
+
+      {tab === "testset" && (
+        <div className="card">
+          <p className="muted small">{gold.length} questions. Answerable ones list the gold document, page and key facts; out-of-scope ones must be refused. New questions come from the Candidates tab.</p>
+          <table>
+            <thead><tr><th>ID</th><th>Question</th><th>Domain</th><th>Gold source</th><th>Key facts</th></tr></thead>
+            <tbody>
+              {gold.map((g) => (
+                <tr key={g.id}>
+                  <td className="small">{g.id}</td>
+                  <td>{g.question}</td>
+                  <td>{g.domain ? <DomainChip domain={g.domain} /> : <span className="chip">out of scope</span>}</td>
+                  <td className="small">{g.gold_docs?.join(", ")}{g.gold_pages?.length ? ` p.${g.gold_pages.join(",")}` : ""}</td>
+                  <td className="small">{g.key_facts?.map((k) => (Array.isArray(k) ? k[0] : k)).join(" · ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === "candidates" && <Candidates cands={cands} reload={() => api.get<Candidate[]>("/api/eval/candidates").then(setCands)} />}
+    </div>
+  );
+}
+
+function Candidates({ cands, reload }: { cands: Candidate[]; reload: () => void }) {
+  const [q, setQ] = useState("");
+  const add = async () => { if (q.trim()) { await api.post("/api/eval/candidates", { question: q.trim() }); setQ(""); reload(); } };
+  return (
+    <div className="grid">
+      <div className="card">
+        <p className="muted small">Questions waiting for review. They come from "helpful" and "not helpful" feedback, from AI-drafted questions for new or under-tested documents, or are typed here. Approving adds them to the test set, so the test set grows every week.</p>
+        <div className="row"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type a new test question" style={{ flex: 1 }} /><button className="btn" onClick={add}>Add</button></div>
+      </div>
+      {cands.length === 0 && <div className="card muted">Nothing waiting for review.</div>}
+      {cands.map((c) => <CandidateCard key={c.id} c={c} reload={reload} />)}
+    </div>
+  );
+}
+
+function CandidateCard({ c, reload }: { c: Candidate; reload: () => void }) {
+  const [question, setQuestion] = useState(c.question);
+  const [answer, setAnswer] = useState(c.answer);
+  const [docs, setDocs] = useState((c.doc_ids ?? []).join(", "));
+  const [facts, setFacts] = useState((c.key_facts ?? []).map((k) => (Array.isArray(k) ? k.join(" | ") : k)).join("\n"));
+  const [answerable, setAnswerable] = useState(true);
+  const approve = async () => {
+    await api.post(`/api/eval/candidates/${c.id}/approve`, {
+      question, answer, answerable,
+      doc_ids: docs.split(",").map((d) => d.trim()).filter(Boolean),
+      key_facts: facts.split("\n").map((l) => l.split("|").map((x) => x.trim()).filter(Boolean)).filter((x) => x.length),
+    });
+    reload();
+  };
+  return (
+    <div className="card">
+      <div className="row" style={{ marginBottom: 8 }}><span className="chip">{c.source}</span><span className="muted small">{new Date(c.created_at).toLocaleString()}</span></div>
+      <div className="grid g2">
+        <div><label>Question</label><input value={question} onChange={(e) => setQuestion(e.target.value)} /></div>
+        <div><label>Gold document ids (comma separated)</label><input value={docs} onChange={(e) => setDocs(e.target.value)} /></div>
+        <div><label>Reference answer</label><textarea rows={3} value={answer} onChange={(e) => setAnswer(e.target.value)} /></div>
+        <div><label>Key facts (one per line; alternatives separated by |)</label><textarea rows={3} value={facts} onChange={(e) => setFacts(e.target.value)} placeholder={"thirty days | 30 days\nregistrar"} /></div>
+      </div>
+      <div className="row" style={{ marginTop: 10 }}>
+        <label className="row" style={{ margin: 0 }}><input type="checkbox" style={{ width: "auto" }} checked={!answerable} onChange={(e) => setAnswerable(!e.target.checked)} /> out of scope (must be refused)</label>
+        <span className="spacer" />
+        <button className="btn ghost sm" onClick={async () => { await api.post(`/api/eval/candidates/${c.id}/reject`); reload(); }}>Reject</button>
+        <button className="btn sm" onClick={approve}>Approve into test set</button>
+      </div>
+    </div>
+  );
+}

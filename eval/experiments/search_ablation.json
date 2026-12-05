@@ -1,0 +1,59 @@
+{
+ "title": "Which search parts matter",
+ "question": "Do we need keyword search (BM25) and the reranker, or is meaning search with embeddings enough?",
+ "method": "The 50 answerable test questions were run four ways through the same router and the same agent indexes, switching parts of the search on and off. Hit@k and MRR as on the Evaluation page.",
+ "conclusion": "Meaning search with embeddings does most of the work: Hit@6 0.92 on its own. The reranker gives the biggest gain (Hit@1 0.62 to 0.76, MRR 0.723 to 0.8383). Keyword search (BM25) adds a small extra gain on top (Hit@3 0.9 to 0.92, MRR 0.8383 to 0.8417) for about 1.6 ms, mainly on exact section numbers and acronyms. So embeddings and the reranker are the core, and BM25 stays as a cheap helper.",
+ "tables": [
+  {
+   "caption": "Search set-ups on the test set",
+   "columns": [
+    "Set-up",
+    "Hit@1",
+    "Hit@3",
+    "Hit@6",
+    "MRR",
+    "p50 ms"
+   ],
+   "rows": [
+    [
+     "Meaning search only",
+     0.62,
+     0.8,
+     0.92,
+     0.723,
+     0.6
+    ],
+    [
+     "Meaning search + reranker",
+     0.76,
+     0.9,
+     0.94,
+     0.8383,
+     1563.44
+    ],
+    [
+     "Meaning + keyword (BM25), no reranker",
+     0.6,
+     0.9,
+     0.92,
+     0.735,
+     2.22
+    ],
+    [
+     "Meaning + keyword + reranker (StartupGauge)",
+     0.76,
+     0.92,
+     0.94,
+     0.8417,
+     1579.62
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "The reranker is the slowest part (it reads 30 passages per agent) but gives the biggest gain in ranking.",
+  "Run on a 2-core machine; times on a laptop are usually lower."
+ ],
+ "order": 7,
+ "created_at": "2026-10-28T10:34:59"
+}

@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor A as Workspace admin
+    actor P as Invited person
+    participant API as FastAPI (module1/workspaces.py)
+    participant DB as Database
+    participant E as Email
+    A->>API: POST /api/workspace/invites (email, role)
+    API->>DB: checks: admin role, plan member limit, not a member, no open invite, under 20 today
+    API->>DB: insert invitation (SHA-256 of token, expires in 7 days)
+    API->>E: link /#/invite/token
+    API->>DB: audit invite_sent, usage_event invite
+    P->>API: GET /api/invites/token
+    API-->>P: open / expired / revoked / used / wrong email
+    alt not signed in
+        P->>API: POST /api/auth/signup with invite_token (same email)
+        API->>DB: user created, email counts as confirmed
+    else signed in with the invited email
+        P->>API: POST /api/invites/token/accept
+    end
+    API->>DB: UPDATE invitation SET accepted_at WHERE accepted_at IS NULL (works only once)
+    API->>DB: insert membership with the invited role, audit invite_accepted
+    API-->>P: lands in the workspace
+    P->>API: same link again
+    API-->>P: "This invite has already been used"

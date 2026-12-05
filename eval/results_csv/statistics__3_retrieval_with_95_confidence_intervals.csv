@@ -1,0 +1,5 @@
+﻿Measure,Result
+hit@1,0.760 (95% CI 0.626 to 0.857) (38 of 50)
+hit@6,0.940 (95% CI 0.838 to 0.979) (47 of 50)
+routing,0.980 (95% CI 0.895 to 0.996) (49 of 50)
+out of scope refused by gate,0.900 (95% CI 0.596 to 0.982) (9 of 10)

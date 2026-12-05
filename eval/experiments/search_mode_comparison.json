@@ -1,0 +1,163 @@
+{
+ "title": "Semantic-only vs hybrid search (English and Roman Urdu)",
+ "question": "Does searching by meaning alone find the right passage as well as meaning plus keywords?",
+ "method": "The same knowledge base (semantic chunks) was searched two ways through the full pipeline (router, search, cross-encoder reranker): hybrid = embeddings + BM25 keywords merged with RRF; semantic = embeddings only, with no keyword index in search or routing. 100 questions: 50 English test questions and the same 50 in Roman Urdu. A passage is relevant when it comes from a gold document and overlaps a gold page.",
+ "conclusion": "Total Hit@6: hybrid 0.84 vs semantic 0.81; MRR 0.715 vs 0.718. English Hit@6 0.92 vs 0.9; Roman Urdu Hit@6 0.76 vs 0.72. No difference is statistically significant (McNemar p >= 0.45).",
+ "tables": [
+  {
+   "caption": "Retrieval results, by language and in total",
+   "columns": [
+    "Search",
+    "Language",
+    "Questions",
+    "Hit@1",
+    "Hit@3",
+    "Hit@6",
+    "MRR",
+    "nDCG@6",
+    "Precision@6",
+    "Routing accuracy",
+    "p50 ms"
+   ],
+   "rows": [
+    [
+     "Hybrid",
+     "English",
+     50,
+     0.74,
+     0.9,
+     0.92,
+     0.821,
+     0.832,
+     0.28,
+     0.98,
+     2269
+    ],
+    [
+     "Hybrid",
+     "Roman Urdu",
+     50,
+     0.52,
+     0.72,
+     0.76,
+     0.61,
+     0.642,
+     0.22,
+     0.98,
+     2185
+    ],
+    [
+     "Hybrid",
+     "Total",
+     100,
+     0.63,
+     0.81,
+     0.84,
+     0.715,
+     0.737,
+     0.25,
+     0.98,
+     2211
+    ],
+    [
+     "Semantic",
+     "English",
+     50,
+     0.74,
+     0.9,
+     0.9,
+     0.817,
+     0.824,
+     0.28,
+     0.98,
+     1978
+    ],
+    [
+     "Semantic",
+     "Roman Urdu",
+     50,
+     0.56,
+     0.7,
+     0.72,
+     0.618,
+     0.638,
+     0.2,
+     0.98,
+     2200
+    ],
+    [
+     "Semantic",
+     "Total",
+     100,
+     0.65,
+     0.8,
+     0.81,
+     0.718,
+     0.731,
+     0.24,
+     0.98,
+     2023
+    ]
+   ]
+  },
+  {
+   "caption": "Paired test (McNemar): questions only one method found",
+   "columns": [
+    "Measure",
+    "Language",
+    "Only hybrid found it",
+    "Only semantic found it",
+    "p-value"
+   ],
+   "rows": [
+    [
+     "Hit@1",
+     "English",
+     0,
+     0,
+     1.0
+    ],
+    [
+     "Hit@1",
+     "Roman Urdu",
+     0,
+     2,
+     0.5
+    ],
+    [
+     "Hit@1",
+     "Total",
+     0,
+     2,
+     0.5
+    ],
+    [
+     "Hit@6",
+     "English",
+     1,
+     0,
+     1.0
+    ],
+    [
+     "Hit@6",
+     "Roman Urdu",
+     4,
+     2,
+     0.69
+    ],
+    [
+     "Hit@6",
+     "Total",
+     5,
+     2,
+     0.45
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Switch with SEARCH_MODE=semantic or SEARCH_MODE=hybrid in .env (default shown on the System page)."
+ ],
+ "order": 4,
+ "created_at": "2026-11-28T23:12:25"
+}

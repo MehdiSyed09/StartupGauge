@@ -1,0 +1,242 @@
+{
+ "title": "Semantic vs fixed-size chunking (English and Roman Urdu)",
+ "question": "Does cutting passages where the topic changes (semantic chunking) find the right passage more often than cutting every 220 words, in English and in Roman Urdu?",
+ "method": "The whole knowledge base was chunked twice: fixed-size (about 220 words with 40 shared) and semantic (sentences embedded with multilingual-e5-small; a passage ends where the meaning change between neighbouring sentences is in the top 15% for that document, between 80 and 300 words, never across a section heading). Both were searched through the full pipeline with the 50 answerable English test questions and the same 50 written in Roman Urdu. A passage is relevant when it comes from a gold document and overlaps a gold page.",
+ "conclusion": "Total (100 questions): Hit@6 0.89 fixed vs 0.85 semantic; MRR 0.752 vs 0.713; nDCG@6 0.782 vs 0.739. English Hit@6 0.94 vs 0.92; Roman Urdu Hit@6 0.84 vs 0.78. None of the differences is statistically significant (McNemar p >= 0.39), so on this test set neither method is shown to be better (fixed is a few questions ahead); semantic chunking makes 579 fewer passages, and passages end where the topic changes instead of in the middle of a sentence.",
+ "tables": [
+  {
+   "caption": "Retrieval results, by language and in total",
+   "columns": [
+    "Chunking",
+    "Language",
+    "Questions",
+    "Hit@1",
+    "Hit@3",
+    "Hit@6",
+    "MRR",
+    "nDCG@6",
+    "Precision@6",
+    "Routing accuracy",
+    "p50 ms"
+   ],
+   "rows": [
+    [
+     "Fixed-size (220 words, 40 overlap)",
+     "English",
+     50,
+     0.76,
+     0.92,
+     0.94,
+     0.842,
+     0.86,
+     0.283,
+     0.98,
+     2895
+    ],
+    [
+     "Fixed-size (220 words, 40 overlap)",
+     "Roman Urdu",
+     50,
+     0.54,
+     0.78,
+     0.84,
+     0.663,
+     0.704,
+     0.25,
+     0.98,
+     3159
+    ],
+    [
+     "Fixed-size (220 words, 40 overlap)",
+     "Total",
+     100,
+     0.65,
+     0.85,
+     0.89,
+     0.752,
+     0.782,
+     0.267,
+     0.98,
+     3063
+    ],
+    [
+     "Semantic (topic breaks)",
+     "English",
+     50,
+     0.72,
+     0.9,
+     0.92,
+     0.811,
+     0.828,
+     0.28,
+     0.98,
+     1879
+    ],
+    [
+     "Semantic (topic breaks)",
+     "Roman Urdu",
+     50,
+     0.52,
+     0.74,
+     0.78,
+     0.616,
+     0.651,
+     0.23,
+     0.98,
+     1943
+    ],
+    [
+     "Semantic (topic breaks)",
+     "Total",
+     100,
+     0.62,
+     0.82,
+     0.85,
+     0.713,
+     0.739,
+     0.255,
+     0.98,
+     1894
+    ]
+   ]
+  },
+  {
+   "caption": "Passages",
+   "columns": [
+    "Chunking",
+    "Passages",
+    "Average words",
+    "Median words"
+   ],
+   "rows": [
+    [
+     "Fixed-size",
+     10776,
+     164,
+     180
+    ],
+    [
+     "Semantic",
+     10197,
+     148,
+     130
+    ]
+   ]
+  },
+  {
+   "caption": "Paired test (McNemar): questions only one method found",
+   "columns": [
+    "Measure",
+    "Language",
+    "Only fixed found it",
+    "Only semantic found it",
+    "p-value"
+   ],
+   "rows": [
+    [
+     "Hit@1",
+     "English",
+     7,
+     5,
+     0.77
+    ],
+    [
+     "Hit@1",
+     "Roman Urdu",
+     3,
+     2,
+     1.0
+    ],
+    [
+     "Hit@1",
+     "Total",
+     10,
+     7,
+     0.63
+    ],
+    [
+     "Hit@6",
+     "English",
+     2,
+     1,
+     1.0
+    ],
+    [
+     "Hit@6",
+     "Roman Urdu",
+     6,
+     3,
+     0.51
+    ],
+    [
+     "Hit@6",
+     "Total",
+     8,
+     4,
+     0.39
+    ]
+   ]
+  },
+  {
+   "caption": "Hit@6 by agent",
+   "columns": [
+    "Agent",
+    "Fixed, English",
+    "Fixed, Roman Urdu",
+    "Semantic, English",
+    "Semantic, Roman Urdu"
+   ],
+   "rows": [
+    [
+     "digital",
+     0.857,
+     0.857,
+     1.0,
+     1.0
+    ],
+    [
+     "funding",
+     0.875,
+     0.875,
+     0.75,
+     0.75
+    ],
+    [
+     "legal",
+     0.941,
+     0.765,
+     0.882,
+     0.706
+    ],
+    [
+     "marketing",
+     1.0,
+     1.0,
+     1.0,
+     0.8
+    ],
+    [
+     "standards",
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     "tax",
+     1.0,
+     0.667,
+     1.0,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Roman Urdu questions are the English test questions rewritten in Roman Urdu with the same gold documents and pages (eval/roman_urdu.jsonl).",
+  "Run on a 2-core machine without an LLM, so only retrieval is measured here; answer accuracy is measured separately.",
+  "p50 ms is not a fair speed comparison: the fixed-size run shared the processor with the semantic re-index."
+ ],
+ "order": 3,
+ "created_at": "2026-11-24T21:41:46"
+}

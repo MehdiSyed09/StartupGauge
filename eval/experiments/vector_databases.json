@@ -1,0 +1,89 @@
+{
+ "title": "Vector database comparison",
+ "question": "Should StartupGauge store its vectors in Pinecone, ChromaDB, pgvector or something else?",
+ "method": "The same 384-dimension multilingual-e5 vectors of every passage were loaded into each store, then the 50 answerable test questions were searched. Recall@10 compares each store's top 10 with the exact top 10. Pinecone is a paid cloud service; it was compared on features only, because it needs an account and internet.",
+ "conclusion": "All local stores found almost the same passages (recall 0.96 to 1.0). FAISS HNSW was fastest (0.06 ms per search, recall 0.96), but our built-in exact search (1.28 ms, recall 1.0) is already a tiny part of the 1 to 2 seconds a question takes, needs no extra software and works on any laptop, so it stays the default. PostgreSQL with pgvector (0.88 ms, recall 0.96) is the choice for a shared server. Pinecone was not chosen: it needs internet and an account, and sends the documents' vectors to a third party.",
+ "tables": [
+  {
+   "caption": "Same vectors, same questions",
+   "columns": [
+    "Store",
+    "Load (s)",
+    "p50 ms",
+    "p95 ms",
+    "Recall@10",
+    "Filter by agent",
+    "Works offline",
+    "Setup"
+   ],
+   "rows": [
+    [
+     "NumPy exact (current default)",
+     0.0,
+     1.28,
+     1.62,
+     1.0,
+     "yes (separate index per agent)",
+     "yes",
+     "nothing to install"
+    ],
+    [
+     "FAISS HNSW",
+     0.27,
+     0.06,
+     0.1,
+     0.96,
+     "no (filter before or after)",
+     "yes",
+     "pip install faiss-cpu"
+    ],
+    [
+     "ChromaDB (local, HNSW)",
+     7.4,
+     1.58,
+     1.77,
+     0.988,
+     "yes (metadata where)",
+     "yes",
+     "pip install chromadb (large)"
+    ],
+    [
+     "Qdrant (local mode)",
+     0.82,
+     7.86,
+     8.98,
+     1.0,
+     "yes (payload filter)",
+     "yes",
+     "pip install qdrant-client; server needs Docker for real use"
+    ],
+    [
+     "PostgreSQL + pgvector (HNSW)",
+     2.19,
+     0.88,
+     1.67,
+     0.96,
+     "yes (SQL WHERE)",
+     "yes",
+     "install PostgreSQL and the pgvector extension"
+    ],
+    [
+     "Pinecone (managed cloud)",
+     null,
+     null,
+     null,
+     null,
+     "yes (metadata filter)",
+     "no, needs internet",
+     "needs an account and API key; not run here"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Load time includes building the store's index.",
+  "Timings are from a 2-core cloud machine; a laptop is usually faster."
+ ],
+ "order": 2,
+ "created_at": "2026-10-28T08:34:08"
+}

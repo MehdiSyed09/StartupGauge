@@ -1,0 +1,7 @@
+﻿Store,Load (s),p50 ms,p95 ms,Recall@10,Filter by agent,Works offline,Setup
+NumPy exact (current default),0.0,1.28,1.62,1.0,yes (separate index per agent),yes,nothing to install
+FAISS HNSW,0.27,0.06,0.1,0.96,no (filter before or after),yes,pip install faiss-cpu
+"ChromaDB (local, HNSW)",7.4,1.58,1.77,0.988,yes (metadata where),yes,pip install chromadb (large)
+Qdrant (local mode),0.82,7.86,8.98,1.0,yes (payload filter),yes,pip install qdrant-client; server needs Docker for real use
+PostgreSQL + pgvector (HNSW),2.19,0.88,1.67,0.96,yes (SQL WHERE),yes,install PostgreSQL and the pgvector extension
+Pinecone (managed cloud),,,,,yes (metadata filter),"no, needs internet",needs an account and API key; not run here

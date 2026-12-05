@@ -1,0 +1,20 @@
+# Optional: run the evaluation every week in GitHub Actions (cloud), if the project is on GitHub.
+# Add GEMINI_API_KEY and GROQ_API_KEY as repository secrets. The data/ folder must be committed.
+name: weekly-eval
+on:
+  schedule: [{ cron: "0 21 * * 6" }]   # Saturday 21:00 UTC = Sunday 02:00 PKT
+  workflow_dispatch: {}
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.run_eval --trigger weekly
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-report, path: eval/reports/ }

@@ -1,0 +1,7 @@
+﻿Search,Language,Questions,Hit@1,Hit@3,Hit@6,MRR,nDCG@6,Precision@6,Routing accuracy,p50 ms
+Hybrid,English,50,0.74,0.9,0.92,0.821,0.832,0.28,0.98,2269
+Hybrid,Roman Urdu,50,0.52,0.72,0.76,0.61,0.642,0.22,0.98,2185
+Hybrid,Total,100,0.63,0.81,0.84,0.715,0.737,0.25,0.98,2211
+Semantic,English,50,0.74,0.9,0.9,0.817,0.824,0.28,0.98,1978
+Semantic,Roman Urdu,50,0.56,0.7,0.72,0.618,0.638,0.2,0.98,2200
+Semantic,Total,100,0.65,0.8,0.81,0.718,0.731,0.24,0.98,2023

@@ -1,0 +1,196 @@
+{
+ "title": "Multilingual embeddings (English and Urdu)",
+ "question": "Does switching from an English-only embedding model to a multilingual one help Urdu questions without hurting English?",
+ "method": "The whole knowledge base was re-embedded with multilingual-e5-small. English: the 50 answerable test questions through the full pipeline. Urdu: 20 test questions translated into Urdu, answered offline with meaning search only (no translation step). Head to head: both models on the same pool of 3,500 passages.",
+ "conclusion": "On the same pool, Urdu Hit@6 rose from 0.15 with the English-only model to 0.9 with the multilingual model, while English stayed at 0.98 (was 0.9). Through the full offline pipeline 19 of 20 Urdu questions found the right document in the top 6 without any translation.",
+ "tables": [
+  {
+   "caption": "Head to head on the same passages (meaning search only)",
+   "columns": [
+    "Questions",
+    "Model",
+    "Hit@6",
+    "n"
+   ],
+   "rows": [
+    [
+     "English questions",
+     "bge-small-en-v1.5 (old)",
+     0.9,
+     50
+    ],
+    [
+     "English questions",
+     "multilingual-e5-small (new)",
+     0.98,
+     50
+    ],
+    [
+     "Urdu questions",
+     "bge-small-en-v1.5 (old)",
+     0.15,
+     20
+    ],
+    [
+     "Urdu questions",
+     "multilingual-e5-small (new)",
+     0.9,
+     20
+    ]
+   ]
+  },
+  {
+   "caption": "English, full pipeline (hybrid search and reranker)",
+   "columns": [
+    "Metric",
+    "bge-small (previous run)",
+    "e5-small (now)"
+   ],
+   "rows": [
+    [
+     "Hit@1",
+     0.76,
+     0.76
+    ],
+    [
+     "Hit@3",
+     0.92,
+     0.92
+    ],
+    [
+     "Hit@6",
+     0.94,
+     0.94
+    ],
+    [
+     "MRR",
+     0.8383,
+     0.8417
+    ],
+    [
+     "nDCG@6",
+     0.8791,
+     0.8885
+    ]
+   ]
+  },
+  {
+   "caption": "Urdu questions, offline path",
+   "columns": [
+    "Id",
+    "Question",
+    "Rank of right document"
+   ],
+   "rows": [
+    [
+     "ur_g001",
+     "کمپنی کو اپنے رجسٹرڈ دفتر کے بارے میں رجسٹرار کو کتنے دنوں میں اطلاع دینی ہوتی ہے؟",
+     1
+    ],
+    [
+     "ur_g003",
+     "پرائیویٹ کمپنی کے لیے کم از کم کتنے ڈائریکٹر ضروری ہیں؟",
+     1
+    ],
+    [
+     "ur_g004",
+     "سنگل ممبر کمپنی کو کتنے ڈائریکٹرز کی ضرورت ہوتی ہے؟",
+     1
+    ],
+    [
+     "ur_g006",
+     "ایک پرائیویٹ کمپنی کے زیادہ سے زیادہ کتنے ممبر ہو سکتے ہیں؟",
+     1
+    ],
+    [
+     "ur_g008",
+     "لمیٹڈ لائبیلٹی پارٹنرشپ کے لیے کتنے پارٹنرز ضروری ہیں؟",
+     5
+    ],
+    [
+     "ur_g009",
+     "کون سا معاہدہ قانونی طور پر درست کنٹریکٹ بنتا ہے؟",
+     1
+    ],
+    [
+     "ur_g011",
+     "ٹریڈ مارک کتنے عرصے کے لیے رجسٹر ہوتا ہے اور کیا اس کی تجدید ہو سکتی ہے؟",
+     1
+    ],
+    [
+     "ur_g013",
+     "پاکستان میں پیٹنٹ کی مدت کتنی ہے؟",
+     2
+    ],
+    [
+     "ur_g014",
+     "آجر کو کسی ملازم کے لیے ای او بی آئی کا کنٹریبیوشن کس شرح سے دینا ہوتا ہے؟",
+     3
+    ],
+    [
+     "ur_g018",
+     "سیلز ٹیکس ایکٹ 1990 کے تحت سیلز ٹیکس کی معیاری شرح کیا ہے؟",
+     1
+    ],
+    [
+     "ur_g019",
+     "انکم ٹیکس آرڈیننس کے تحت ٹیکس سال کس مدت پر مشتمل ہوتا ہے؟",
+     1
+    ],
+    [
+     "ur_g021",
+     "آئی ٹی کمپنیوں کو پی ایس ای بی رجسٹریشن سے کیا فائدے ملتے ہیں؟",
+     5
+    ],
+    [
+     "ur_g024",
+     "کیا پاکستان میں الیکٹرانک دستخط قانونی طور پر درست ہے؟",
+     5
+    ],
+    [
+     "ur_g026",
+     "پیکا کے تحت کسی انفارمیشن سسٹم تک غیر مجاز رسائی کی سزا کیا ہے؟",
+     1
+    ],
+    [
+     "ur_g028",
+     "کیا پاکستان میں ٹیلی کمیونیکیشن سروس دینے کے لیے لائسنس ضروری ہے؟",
+     1
+    ],
+    [
+     "ur_g029",
+     "پاکستان میں ورچوئل اثاثوں کو کون سا ادارہ ریگولیٹ کرتا ہے؟",
+     1
+    ],
+    [
+     "ur_g031",
+     "این آئی ایس ٹی سائبر سیکیورٹی فریم ورک 2.0 کے چھ فنکشن کون سے ہیں؟",
+     1
+    ],
+    [
+     "ur_g043",
+     "پاکستان اسٹارٹ اپ فنڈ کسی اسٹارٹ اپ کو کتنی فنڈنگ دے سکتا ہے؟",
+     3
+    ],
+    [
+     "ur_g044",
+     "اسپیشل ٹیکنالوجی زونز میں کاروبار کو کون سی ٹیکس مراعات ملتی ہیں؟",
+     1
+    ],
+    [
+     "ur_g049",
+     "مالی سال 2024-25 میں پاکستان کی آئی ٹی برآمدات کتنی تھیں؟",
+     "missed"
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "Embedding the pool with bge took 747 s on this machine.",
+  "When an AI key is set, Urdu questions are also translated to English first, so the keyword search and the English reranker help too.",
+  "e5 needs the prefixes 'query: ' and 'passage: ', which the code adds automatically.",
+  "Offline Urdu answers (no AI key): sentences are now picked by the multilingual embedding instead of the English-only reranker. Key-fact correctness on the 20 Urdu questions rose from 0.25 to 0.475 (measured 28 Oct 2026)."
+ ],
+ "order": 4,
+ "created_at": "2026-10-28T08:48:08"
+}

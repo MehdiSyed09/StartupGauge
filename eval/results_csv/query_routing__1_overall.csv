@@ -1,0 +1,7 @@
+﻿Measure,Result
+Messages in the test set,200
+Routing accuracy (5 routes),0.955
+Macro F1,0.93
+Startup questions wrongly sent away (false refusals),0.0% of 126
+Non-startup requests declined (any decline route),90.3% of 62
+Router time per message (p50),13.5 ms
