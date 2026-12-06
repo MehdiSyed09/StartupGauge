@@ -4,7 +4,7 @@ AI assistant for startup founders in Pakistan. FYP Group 17, BS Business Data An
 University Islamabad.
 
 A founder fills a short 4-step profile about their startup. StartupGauge then shows which laws, taxes and
-standards apply to them, answers their questions in English or Urdu from 78 official documents with the
+standards apply to them, answers their questions in English or Urdu from 79 official documents with the
 source of every fact, and helps with finding investors and building a pitch deck.
 
 | Part | Technology |
