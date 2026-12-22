@@ -423,12 +423,57 @@ def init_db() -> None:
             c.exec_driver_sql("CREATE EXTENSION IF NOT EXISTS vector")
     metadata.create_all(eng)
     _migrate(eng)
+    _seed_knowledge(eng)
     _module1_defaults(eng)
     if IS_PG:
         with eng.begin() as c:
             c.exec_driver_sql(
                 f"CREATE INDEX IF NOT EXISTS chunks_embedding_hnsw ON chunks USING hnsw "
                 f"(embedding vector_cosine_ops) WITH (m = {settings.hnsw_m}, ef_construction = {settings.hnsw_ef_construction})")
+
+
+def _seed_knowledge(eng) -> None:
+    """A fresh copy from GitHub has the vectors (data/index) but no database, because startupgauge.db also holds
+    accounts and is never uploaded. data/seed/knowledge.db holds only the public documents, their passages and
+    the past evaluation runs, so the first start fills the empty tables from it. Existing data is never touched."""
+    import json
+    import sqlite3
+
+    from sqlalchemy import func, insert, select
+
+    from ..config import ROOT
+    seed = ROOT / "data" / "seed" / "knowledge.db"
+    if IS_PG or not seed.exists():
+        return
+    with eng.connect() as c:
+        if c.execute(select(func.count()).select_from(chunks)).scalar():
+            return
+    src = sqlite3.connect(f"file:{seed.as_posix()}?mode=ro", uri=True)
+    src.row_factory = sqlite3.Row
+    try:
+        with eng.begin() as c:
+            for name in ("documents", "document_versions", "chunks", "eval_runs"):
+                table = metadata.tables[name]
+                if c.execute(select(func.count()).select_from(table)).scalar():
+                    continue
+                kinds = {col.name: col.type for col in table.columns}
+                rows = []
+                for r in src.execute(f"SELECT * FROM {name}"):      # names come from the fixed list above
+                    row = {}
+                    for k in r.keys():
+                        if k not in kinds:
+                            continue
+                        v = r[k]
+                        if isinstance(kinds[k], JSON) and isinstance(v, str):
+                            v = json.loads(v)
+                        elif isinstance(kinds[k], Boolean) and v is not None:
+                            v = bool(v)
+                        row[k] = v
+                    rows.append(row)
+                for i in range(0, len(rows), 500):
+                    c.execute(insert(table), rows[i:i + 500])
+    finally:
+        src.close()
 
 
 def _migrate(eng) -> None:
