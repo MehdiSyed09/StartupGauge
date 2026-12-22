@@ -124,6 +124,33 @@ async def main():
     ver = r["why"]["verification"]
     check("number mismatch flagged", ver["numbers_ok"] is False, str([s.get("unverified_numbers") for s in ver["sentences"]]))
     check("confidence capped", r["confidence"] <= 0.45, str(r["confidence"]))
+    check("answer with a wrong number is not shown", r["not_found"] and "sixty" not in r["answer"], r["answer"][:60])
+
+    async def half_wrong(model, s, u):
+        if "fact-checker" in s:
+            raise ProviderError("judge off", retryable=False)
+        return fake_answer("Under the Companies Act, 2017, a company must notify the registrar within thirty days [1]. "
+                           "The fine for being late is Rs. 987 million [1].")
+    set_behaviour(half_wrong, half_wrong)
+    r = await orchestrator.answer(Q, log=False, use_cache=False)
+    check("only the wrong sentence is left out", r["withheld"] == 1 and "thirty days" in r["answer"]
+          and "987" not in r["answer"], r["answer"][:120])
+
+    async def right(model, s, u):
+        if "fact-checker" in s:
+            raise ProviderError("judge off", retryable=False)
+        return fake_answer("Under the Companies Act, 2017, a company must notify the registrar within 30 days [1].")
+    set_behaviour(right, right)
+    r = await orchestrator.answer(Q, log=False, use_cache=False)
+    check("the year in a law's name is not a wrong number", r["withheld"] == 0 and r["why"]["verification"]["numbers_ok"])
+
+    async def own_figure(model, s, u):
+        if "fact-checker" in s:
+            raise ProviderError("judge off", retryable=False)
+        return fake_answer("Your round of Rs. 7,350,000 does not change this. You must notify the registrar within thirty days [1].")
+    set_behaviour(own_figure, own_figure)
+    r = await orchestrator.answer(Q, log=False, use_cache=False, profile={"raising": "PKR 7,350,000"})
+    check("the founder's own figures are not wrong numbers", r["withheld"] == 0, r["answer"][:80])
 
     print("7. Circuit breaker skips a failing provider")
     set_behaviour(down, groq_ok)

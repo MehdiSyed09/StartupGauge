@@ -49,6 +49,7 @@ export interface AnswerResult {
   language: string;
   answer: string;
   not_found: boolean;
+  withheld?: number;              // sentences taken out because a number was not in the cited source
   confidence: number;
   confidence_label: string;
   degraded: boolean;

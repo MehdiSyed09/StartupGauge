@@ -88,7 +88,7 @@ base, signing in, onboarding, asking a question, and evaluation. File paths are 
 - `scripts/check_rules.py`: checks every checklist rule against the documents for five very different startups.
 - `scripts/test_local_ai.py`: asks test questions through the real pipeline with only the local Qwen model on.
 - `scripts/write_benchmarks.py`: writes `docs/BENCHMARKS.md` from the saved results.
-- `scripts/smoke_test.py`: 21 end-to-end checks with simulated AI failures.
+- `scripts/smoke_test.py`: 25 end-to-end checks with simulated AI failures.
 
 ## 7. Frontend (frontend/src)
 

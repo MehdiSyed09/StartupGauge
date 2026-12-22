@@ -52,8 +52,8 @@ class Settings:
     # ---------- LLM providers (tried in this order) ----------
     gemini_api_key: str = ""
     groq_api_key: str = ""
-    gemini_models: str = "gemini-2.5-flash,gemini-flash-latest,gemini-2.5-flash-lite"
-    groq_models: str = "llama-3.3-70b-versatile,openai/gpt-oss-120b,llama-3.1-8b-instant"
+    gemini_models: str = "gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-2.5-flash"   # 2.5 is closed to new keys (Dec 2026)
+    groq_models: str = "openai/gpt-oss-120b,openai/gpt-oss-20b"   # Groq retired the Llama models (Dec 2026)
     ollama_enabled: bool = True           # local fallback model, used only if Ollama is running
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_models: str = "qwen2.5:3b,llama3.2:3b"

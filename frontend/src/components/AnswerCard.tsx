@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { api } from "../api";
 import type { AnswerResult } from "../types";
 import { plural } from "../lib/format.js";
+import { t as tr } from "../lib/i18n";
 import { Markdown } from "./Markdown";
 import { Bar, ConfidenceBadge, DomainChip, Icon } from "./ui";
 
@@ -53,6 +54,13 @@ export function AnswerCard({ r, admin = false, tech = false, onAsk }: { r: Answe
           <div className="warn" style={{ marginBottom: 12 }}>
             The AI writer could not be reached (internet or API limit), so this answer is exact text from the documents.
             It switches back automatically when a connection works.
+          </div>
+        )}
+        {!!r.withheld && !r.not_found && (
+          <div className="warn" style={{ marginBottom: 12 }}>
+            {tr(r.withheld === 1 ? "1 sentence was left out because a number in it did not match the cited document."
+              : "{n} sentences were left out because numbers in them did not match the cited documents.", { n: r.withheld })}{" "}
+            <button type="button" className="linkish" onClick={() => { setOpen(true); setTab("check"); }}>{tr("See the fact check")}</button>
           </div>
         )}
         <Markdown text={r.answer} onCite={showSource} />

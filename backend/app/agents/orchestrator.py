@@ -8,7 +8,8 @@
     -> evidence gate                 (nothing relevant -> "not in our documents", no AI call)
     -> each SPECIALIST drafts        (Gemini -> Groq -> offline extractive, in parallel)
     -> SYNTHESIZER                   (only when two agents answered)
-    -> VERIFIER                      (citations, support, numbers; optional cross-model judge)
+    -> VERIFIER                      (citations, support, numbers; optional cross-model judge;
+                                      a sentence with a number that is not in its source is withheld)
     -> confidence + explanation      (why this answer, from which passages, how sure)
     -> log                           (query_log table: feeds evaluation and the cache)
 """
@@ -40,7 +41,7 @@ from .. import orgkb
 from .registry import agent_of
 from .query_router import classify as classify_query, reply as route_reply, suggestions as route_suggestions
 from .router import route
-from .verifier import apply_llm_verdicts, split_sentences, verify_local
+from .verifier import apply_llm_verdicts, split_sentences, verify_local, withhold_wrong_numbers
 from ..security import injection_signals
 
 URDU = re.compile(r"[؀-ۿ]")
@@ -63,6 +64,10 @@ def clean_output(text: str) -> str:
 
 NOT_FOUND_TEXT = ("I could not find this in StartupGauge's verified documents, so I won't guess. "
                   "Try rephrasing, or ask about a specific law, tax or topic.")
+WITHHELD_TEXT = ("I found related passages, but numbers in the drafted answer did not match them, so I have not shown it. "
+                 "Open \"Why this answer?\" to read the passages, or ask the question in another way.")
+WITHHELD_TEXT_UR = ("متعلقہ اقتباسات مل گئے ہیں، مگر تیار کیے گئے جواب کے اعداد ان سے میل نہیں کھاتے تھے، اس لیے جواب نہیں دکھایا گیا۔ "
+                    "اقتباسات پڑھنے کے لیے \"Why this answer?\" کھولیں، یا سوال دوسرے انداز میں پوچھیں۔")
 TIME_WORDS = re.compile(r"\b(latest|current(ly)?|today|now|this (year|month)|new(est)?|recent(ly)?|updated?|20(2[4-9]|3\d)|"
                         r"abhi|aaj|naya|nayi|taaza)\b|تازہ|نیا|موجودہ", re.I)
 
@@ -418,7 +423,8 @@ async def answer(question: str, profile: dict | None = None, history: list[dict]
     # 7. verify ---------------------------------------------------------------------
     emit("verify", "checking every sentence against the sources")
     ts = time.time()
-    ver = await asyncio.to_thread(verify_local, text, all_passages)
+    ver = await asyncio.to_thread(verify_local, text, all_passages, search_en,
+                                  " ; ".join(str(v) for v in (profile or {}).values()))
     judge_name = None
     if llm_ok and not degraded and not not_found and len(CHAIN.configured()) > 1:
         sents = [r["sentence"] for r in ver["sentences"] if not r.get("meta")]
@@ -431,6 +437,15 @@ async def answer(question: str, profile: dict | None = None, history: list[dict]
                 events += [dict(e, role="judge") for e in r.events]
             except Exception as e:  # noqa: BLE001
                 events.append({"provider": "judge", "status": "error", "error": str(e)[:120]})
+    # a number that is not in its source is never shown: the sentence is taken out, and if nothing cited is left
+    # (or the sentence cannot be cut out cleanly) the whole answer is withheld. Extracts are exact quotes.
+    withheld: list[str] = []
+    if not extractive and not not_found and not ver["numbers_ok"]:
+        wrong = sum(1 for r in ver["sentences"] if not r["numbers_ok"])
+        text, withheld = withhold_wrong_numbers(text, ver)
+        if len(withheld) < wrong or not _CIT.search(text):
+            text, not_found = (WITHHELD_TEXT_UR if language == "ur" else WITHHELD_TEXT), True
+            withheld = [r["sentence"] for r in ver["sentences"] if not r["numbers_ok"]]
     timings["verify_ms"] = int((time.time() - ts) * 1000)
 
     if not_found:
@@ -453,6 +468,7 @@ async def answer(question: str, profile: dict | None = None, history: list[dict]
                      provider, degraded=degraded, abstained=not_found, confidence=conf, label=label,
                      reasoning=str(final.get("reasoning", "")), events=events, timings=timings, t0=t0,
                      gold=gold, passages=all_passages, used=used, model=model, drafts=drafts, active=active)
+    result["withheld"] = len(withheld)
     if log:
         # an answer given inside an organization with its own documents is never reused for anyone else,
         # even if it cites only shared passages (its trace still describes that organization's search)

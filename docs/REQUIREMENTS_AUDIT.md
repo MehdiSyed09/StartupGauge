@@ -84,7 +84,7 @@ languages are now in `docs/screenshots/`.)
 
 | Script | What it checks | Result now |
 |---|---|---|
-| `python -m scripts.smoke_test` | pipeline, fallbacks, verifier, cache, guardrails | 21 of 21 pass |
+| `python -m scripts.smoke_test` | pipeline, fallbacks, verifier, cache, guardrails | 25 of 25 pass |
 | `python -m scripts.api_test` (app running) | sign-up checks (now with email confirmation), roles, profile, checklist, chats, injection, two-step, devices, lockout, demo, export, delete, rate limit | 37 of 37 pass |
 | `python -m scripts.module1_test` (app running) | the Module 1 guide's test table: sign up and login, isolation, roles, last admin, invitations, plan limits, uploads, content filter, onboarding, language, console | 105 of 105 pass |
 | `python -m scripts.ui_test` (app running, needs Playwright) | every page in English and Urdu: right to left, Urdu font, no English menus, buttons, headings or labels; `--screenshots` saves them for the report | 16 of 16 pages pass |

@@ -22,11 +22,17 @@ def _usable(s: str) -> bool:
     return 8 <= len(words) <= 90 and letters >= 0.6 * len(s.replace(" ", ""))
 
 
+PASSAGE_WEIGHT = 2.0      # how much the passage's own search score counts next to the sentence's score
+
+
 def extractive_answer(question: str, passages: list[dict], max_picks: int = 3) -> dict:
     """Quotes up to 3 windows of 1 to 2 consecutive sentences from the 3 best passages.
     A window gives the reranker enough context to judge legal text, where single sentences are often
     fragments. Tested on the 50 answerable test questions (key-fact correctness): single sentences 0.544,
-    windows scored on the window and on its passage 0.604 (chosen), adding meaning similarity 0.594."""
+    windows scored on the window and on its passage 0.604 (chosen), adding meaning similarity 0.594.
+    PASSAGE_WEIGHT was raised from 0.6 to 2.0 on 22 Dec 2026: a good-looking sentence from a weak passage no longer
+    beats the best passage. Citation precision 0.588 to 0.639 (test set), 0.275 to 0.383 (paraphrases), 0.391 to
+    0.448 (Roman Urdu); key facts did not drop on any of the three."""
     import numpy as np
     ranked_p = sorted(enumerate(passages, start=1), key=lambda x: -x[1].get("rerank", 0))[:3]
     cands = []                                          # (text, passage number, passage score, sentence ids)
@@ -46,7 +52,7 @@ def extractive_answer(question: str, passages: list[dict], max_picks: int = 3) -
         score = 40 * (sim - sim.max()) + 0.6 * np.array([c[2] for c in cands])
     else:
         ce = np.array(models.rerank_scores(question, texts))
-        score = ce + 0.6 * np.array([c[2] for c in cands])
+        score = ce + PASSAGE_WEIGHT * np.array([c[2] for c in cands])
     order = np.argsort(-score)
     best = float(score[order[0]])
     picked: list[tuple[str, int]] = []

@@ -4,7 +4,10 @@ Local verifier (always runs, offline, ~100 ms):
   * citation check   - every [n] must point to a passage that exists
   * support check    - cross-encoder scores each sentence against the passages it cites
   * number check     - every number in a sentence (30, thirty, 16 months, Rs. 5,000, 18%) must
-                       appear in the cited passages; catches the most dangerous kind of error
+                       appear in the cited passages (or their title); catches the most dangerous kind
+                       of error. List markers like "(1) ... (2)" and counting phrases like "all three
+                       criteria" are not facts from a document, so they are not checked
+  * withhold         - a sentence whose number is not in its source is taken out of the answer
 LLM judge (optional): a *different* model from the one that wrote the answer re-checks each
 claim (Gemini writes -> Groq checks, or the other way round).
 """
@@ -23,6 +26,20 @@ _NUMWORD = re.compile(r"\b((?:%s)(?:[\s-]+(?:and[\s-]+)?(?:%s))*)\b" % (
     "|".join(list(_UNITS) + list(_TENS) + list(_SCALE)), "|".join(list(_UNITS) + list(_TENS) + list(_SCALE))), re.I)
 _DIGITS = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _CIT = re.compile(r"\[(\d+)\]")
+_SCALED = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(hundred|thousand|lakh|million|crore|billion)s?\b", re.I)
+# Urdu and Arabic digits, and the special hyphens some models write ("six\u2011month")
+_EASTERN = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٬٫\u2010\u2011", "01234567890123456789,.--")
+# "What are the six functions ...?": the answer may repeat "six". A yes/no question ("Is the minimum three
+# directors?") gets no such pass, because repeating its number is a claim.
+_WH = re.compile(r"\s*(?:what|which|who|when|where|why|how)\b", re.I)
+_SENTENCE_END = r"(?<=[.!?])%s(?=[*_]*[A-Z\"(])|(?<=[۔؟])%s"      # %s: how much space to match
+_ENUM = re.compile(r"(?<![\w)])\((\d{1,2})\)(?=\s)")
+# "all three criteria", "these two steps": the writer counting its own points, not a number from a law
+_COUNTING = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:\w+\s+)?(?:criteria|conditions|things|"
+                       r"steps|points|tests|options|ways|parts|reasons|elements|requirements|factors|questions)\b", re.I)
+_COUNT_OF = re.compile(r"\b(?:two|three|four|five|six|seven|eight|nine|ten)\s+(?=(?:%s|\d+)[\s-]+(?:day|week|month|year)s?\b)"
+                       % "|".join(list(_UNITS) + list(_TENS)), re.I)      # "two six-month periods": only six is a fact
+_ONE = re.compile(r"\b(?:no one|(?:any|some|every|each|this|that|which) one|one (?:of|or more|another|that|who|place))\b", re.I)
 
 
 def _words_to_int(phrase: str) -> int | None:
@@ -44,23 +61,54 @@ def _words_to_int(phrase: str) -> int | None:
     return total + cur if seen else None
 
 
+def _separate(phrase: str) -> list[str]:
+    """"two six" (two six-month periods) is two numbers; "twenty one" and "one hundred and two" are one."""
+    groups, prev = [[]], None
+    for w in re.split(r"[\s-]+", phrase.lower()):
+        if (w in _UNITS and prev in _UNITS) or (w in _TENS and (prev in _UNITS or prev in _TENS)):
+            groups.append([])
+        groups[-1].append(w)
+        prev = w
+    return [" ".join(g) for g in groups]
+
+
+def _claim_text(sentence: str) -> str:
+    """The sentence without the numbers that are not claims: list markers and counting phrases."""
+    sentence = sentence.translate(_EASTERN)
+    marks = [int(m) for m in _ENUM.findall(sentence)]
+    if len(marks) > 1 and marks == list(range(1, len(marks) + 1)):      # "(1) free consent, (2) lawful object"
+        sentence = _ENUM.sub(" ", sentence)
+    return _ONE.sub(" ", _COUNT_OF.sub(" ", _COUNTING.sub(" ", sentence)))
+
+
 def numbers_in(text: str) -> set[str]:
-    out = set()
+    out, text = set(), text.translate(_EASTERN)
+    text = re.sub(r"(?<=\d)\s?M\b", " million", re.sub(r"(?<=\d)\s?[kK]\b", " thousand", text))      # "$50k", "$1 M"
+    for n, unit in _SCALED.findall(text):                               # "2 million" is also "2,000,000"
+        v = float(n.replace(",", "")) * {**_SCALE, "billion": 10 ** 9}[unit.lower()]
+        if v == int(v):
+            out.add(str(int(v)))
+    text = _SCALED.sub(" ", text)
     for m in _DIGITS.findall(text):
         v = m.replace(",", "").rstrip(".")
         if v and len(v) <= 12:
             out.add(v.lstrip("0") or "0")
-    for m in _NUMWORD.findall(text):
-        n = _words_to_int(m)
-        if n is not None:
-            out.add(str(n))
+    for phrase in _NUMWORD.findall(text):
+        for m in _separate(phrase):
+            n = _words_to_int(m)
+            if n is not None:
+                out.add(str(n))
     return out
 
 
+def _plain(text: str) -> str:
+    text = re.sub(r"(?m)^\s*(?:[-*•]|\d+\.)\s+", "", text)          # bullets / numbered lists
+    return re.sub(r"[*_#`]+", "", text)
+
+
 def split_sentences(answer: str) -> list[str]:
-    text = re.sub(r"(?m)^\s*(?:[-*•]|\d+\.)\s+", "", answer)          # bullets / numbered lists
-    text = re.sub(r"[*_#`]+", "", text)
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z\"(])|\n+", text)
+    text = _plain(answer)
+    parts = re.split(_SENTENCE_END % (r"\s+", r"\s*") + r"|\n+", text)
     return [p.strip() for p in parts if len(re.sub(_CIT, "", p).split()) >= 4]
 
 
@@ -71,7 +119,9 @@ def _is_meta(sentence: str) -> bool:
                                 "not in the documents", "passages do not", "documents do not", "not specified"))
 
 
-def verify_local(answer: str, passages: list[dict]) -> dict:
+def verify_local(answer: str, passages: list[dict], question: str = "", profile: str = "") -> dict:
+    own = numbers_in(profile)          # the founder's own figures, allowed only next to "your" ("your team of 4")
+    asked = numbers_in(question) if _WH.match(question) else set()
     sentences = split_sentences(answer)
     results, n_cited = [], 0
     for s in sentences:
@@ -89,8 +139,10 @@ def verify_local(answer: str, passages: list[dict]) -> dict:
         scores = models.rerank_scores(clean, [p["text"] for p in pool]) if pool else []
         best = max(scores) if scores else -99.0
         best_p = pool_ids[scores.index(best)] if scores else None
-        nums = numbers_in(clean) - {str(c) for c in cites}
-        src_nums = set().union(*(numbers_in(p["text"]) for p in pool)) if pool else set()
+        nums = numbers_in(_claim_text(clean)) - asked - (own if re.search(r"\byour\b|آپ", clean, re.I) else set())
+        # the title and section count too: "Companies Act, 2017" is often only in the title
+        src_nums = set().union(*(numbers_in(f'{p.get("title") or ""} \n {p.get("section") or ""} \n {p["text"]}')
+                                 for p in pool)) if pool else set()
         missing = sorted(n for n in nums if n not in src_nums)
         results.append({"sentence": clean, "citations": valid, "invalid_citations": [c for c in cites if c not in valid],
                         "supported": best > settings.support_threshold and not missing,
@@ -105,6 +157,28 @@ def verify_local(answer: str, passages: list[dict]) -> dict:
         "citation_coverage": round(n_cited / len(factual), 3) if factual else 1.0,
         "numbers_ok": all(r["numbers_ok"] for r in factual),
     }
+
+
+def withhold_wrong_numbers(answer: str, ver: dict) -> tuple[str, list[str]]:
+    """Takes every sentence whose number is not in its cited source out of the answer.
+    Returns the remaining answer and the removed sentences. The layout (bullets, headings) is kept."""
+    bad = {re.sub(r"\W+", "", r["sentence"]).lower() for r in ver.get("sentences", [])
+           if not r.get("meta") and not r["numbers_ok"]}
+    if not bad:
+        return answer, []
+    lines, removed = [], []
+    for line in answer.split("\n"):
+        lead = re.match(r"\s*(?:(?:[-*•]|\d+\.)\s+|#+\s+)?", line).group()
+        kept = []
+        for part in re.split(_SENTENCE_END % (r"[*_]*\s+", r"\s*"), line[len(lead):]):
+            key = re.sub(r"\W+", "", _CIT.sub("", _plain(part))).lower()
+            if key and key in bad:
+                removed.append(_CIT.sub("", _plain(part)).strip())
+            elif part.strip():
+                kept.append(part + ("**" if part.count("**") % 2 else ""))      # bold cut in half: close it
+        if kept or not line.strip():
+            lines.append(lead + " ".join(k.strip() for k in kept) if kept else line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip(), removed
 
 
 def apply_llm_verdicts(local: dict, verdicts: list[dict], judge_name: str) -> dict:

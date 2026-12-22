@@ -73,6 +73,9 @@ MoE gate, the router consults only the top 1 or 2 experts for each question, so 
 10. **Verify** (agents/verifier.py): every cited passage must exist, every sentence is scored against its
    cited passage, every number must appear in the passages, and when two providers are set a different model
    judges each claim. The answer card shows all of this under "Why this answer".
+   A sentence with a number that is not in its cited source is taken out of the answer, and the card says so; if
+   nothing cited is left, the whole answer is withheld. The judge's verdict lowers confidence but never removes a
+   sentence, because it also rejects plain advice ("your next step is ...").
 11. **Confidence** = 0.35 x search strength + 0.45 x share of supported sentences + 0.20 x share of cited
    sentences; capped at 0.45 if a number is not in the sources and at 0.70 for offline extracts.
 12. **Log**: answer, agents, sources, timings and feedback go to `query_log` for the evaluation, with the
