@@ -14,6 +14,8 @@ import { EvaluationPage } from "./pages/EvaluationPage";
 import { ExperimentsPage } from "./pages/ExperimentsPage";
 import { FilesPage } from "./pages/FilesPage";
 import { GuidesPage } from "./pages/GuidesPage";
+import { HealthPage } from "./pages/HealthPage";
+import { LabPage } from "./pages/LabPage";
 import { KnowledgePage } from "./pages/KnowledgePage";
 import { LoginPage } from "./pages/LoginPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
@@ -25,7 +27,7 @@ import { CreateWorkspacePage, PlansPage, TeamPage, WorkspaceSettingsPage } from 
 import type { Health } from "./types";
 
 export type Page = "ask" | "startup" | "guides" | "account" | "profile" | "docs" | "eval" | "experiments" | "system" | "users"
-  | "files" | "team" | "plans" | "wsettings" | "analytics" | "console" | "newws" | "quality";
+  | "lab" | "health" | "files" | "team" | "plans" | "wsettings" | "analytics" | "console" | "newws" | "quality";
 const MAIN: { key: Page; label: string; icon: string }[] = [
   { key: "ask", label: "Ask", icon: "chat" },
   { key: "startup", label: "My startup", icon: "target" },
@@ -36,6 +38,8 @@ const MAIN: { key: Page; label: string; icon: string }[] = [
 const ADMIN: { key: Page; label: string; icon: string }[] = [
   { key: "console", label: "Console", icon: "shield" },
   { key: "quality", label: "Question quality", icon: "check" },
+  { key: "health", label: "Model health", icon: "pulse" },
+  { key: "lab", label: "RAG lab", icon: "layers" },
   { key: "docs", label: "Knowledge base", icon: "docs" },
   { key: "eval", label: "Evaluation", icon: "eval" },
   { key: "experiments", label: "Experiments", icon: "flask" },
@@ -53,7 +57,7 @@ const ORG: { key: Page; label: string; icon: string }[] = [
 ];
 const ORG_ONLY = new Set<Page>(["analytics", "wsettings", "plans"]);
 const ALL = new Set<string>(["ask", "startup", "guides", "account", "profile", "docs", "eval", "experiments", "system", "users",
-  "files", "team", "plans", "wsettings", "analytics", "console", "newws", "quality"]);
+  "files", "team", "plans", "wsettings", "analytics", "console", "newws", "quality", "lab", "health"]);
 // pages opened from email links, and the terms and privacy pages: they work before signing in
 type Public = { kind: "verify" | "reset" | "invite"; token: string } | { kind: "terms" | "privacy" } | null;
 
@@ -293,6 +297,8 @@ export default function App() {
         {shown === "system" && <SystemPage />}
         {shown === "users" && <UsersPage me={user.id} />}
         {shown === "quality" && <QualityPage />}
+        {shown === "health" && <HealthPage go={go} />}
+        {shown === "lab" && <LabPage />}
       </main>
       <footer className="foot muted small">
         {t("StartupGauge gives guidance, not legal advice.")} <a href="#/terms">{t("Terms")}</a> · <a href="#/privacy">{t("Privacy")}</a>

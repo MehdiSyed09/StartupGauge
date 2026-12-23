@@ -15,6 +15,11 @@ export interface Source {
   bm25_rank: number | null;
   file_id?: string;               // set for the organization's own files: a link to download it
   dense_sim: number;
+  kind?: string;                  // law, policy, regulator, standard, report, guide, org
+  kind_label?: string;
+  weight?: number | null;         // share of the evidence this cited source carries (relevance x authority)
+  spans?: number[][];             // where in the text the answer comes from
+  context_pages?: number[];       // the AI writer also read the text around the passage, on these pages
 }
 
 export interface SentenceCheck {
@@ -58,6 +63,11 @@ export interface AnswerResult {
   agents: { key: string; name: string }[];
   route?: "in_scope" | "greeting" | "out_of_scope" | "live_data" | "unsafe";
   suggestions?: string[];
+  related?: string[];             // what to ask next (only questions the documents are known to answer)
+  steps?: string[];               // knowledge escalation: specialists, then reworded or keywords
+  parts?: string[];               // a message with several questions was searched part by part
+  research?: { plan: string[]; planned_by: "ai" | "rules"; gaps: string[];
+    sections: { question: string; confidence: number; label: string; agents: string[] }[] };
   why: {
     summary: string;
     routing: { agents: string[]; scores: Record<string, AgentScore>; reason: string; fallback?: string;

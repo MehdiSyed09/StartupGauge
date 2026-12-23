@@ -1,4 +1,6 @@
 ﻿file,experiment,table
+advanced_rag__1_one_question_per_message_before_to_after.csv,"Evidence-led search, two-part questions and parent context (December 2026)",One question per message (before to after)
+advanced_rag__2_two_questions_in_one_message.csv,"Evidence-led search, two-part questions and parent context (December 2026)",Two questions in one message
 chunking_comparison__1_retrieval_results_by_language_and_in_total.csv,Semantic vs fixed-size chunking (English and Roman Urdu),"Retrieval results, by language and in total"
 chunking_comparison__2_passages.csv,Semantic vs fixed-size chunking (English and Roman Urdu),Passages
 chunking_comparison__3_paired_test_mcnemar_questions_only_one_method_found.csv,Semantic vs fixed-size chunking (English and Roman Urdu),Paired test (McNemar): questions only one method found
@@ -36,5 +38,5 @@ topk_consistency__3_paraphrases.csv,Top-3 vs top-6 and consistency,Paraphrases
 vector_databases__1_same_vectors_same_questions.csv,Vector database comparison,"Same vectors, same questions"
 with_without_context__1_summary.csv,With vs without context,Summary
 with_without_context__2_per_question.csv,With vs without context,Per question
-evaluation_latest_metrics.csv,"Evaluation page, run 7 (2026-11-29T04:58:01)",all metrics
+evaluation_latest_metrics.csv,"Evaluation page, run 8 (2026-12-23T00:32:02)",all metrics
 evaluation_runs_history.csv,Evaluation page,every run

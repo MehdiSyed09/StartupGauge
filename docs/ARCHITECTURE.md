@@ -54,16 +54,25 @@ MoE gate, the router consults only the top 1 or 2 experts for each question, so 
    multilingual embedding finds English passages from the Urdu question directly.
 4. **Context**: the search query adds the previous question for short follow-ups ("what about LLPs?"),
    the founder's province and legal form, and the full names of acronyms (PTA, FBR, SECP, NTN...).
+   A message with several questions is split into its parts by fixed rules (retrieval/multiquery.py, no AI call)
+   and each part is searched on its own, so one part cannot push the other out.
 5. **Route** (agents/router.py, no AI call, about 20 ms): 0.5 x intent (similarity to each agent's example
    questions) + 0.5 x evidence (which agents' documents the best passages come from) + a small bonus for
    the agents that matter to the founder's profile. A second agent joins only if it scores almost as high.
-6. **Retrieve**, each agent in its own index, in parallel (retrieval/hybrid.py): meaning search (top 40;
+   Since 22 Dec 2026 this is a suggestion, not a lock: see step 6.
+6. **Retrieve** (retrieval/hybrid.py, agents/evidence.py): all documents are searched once, passages of the
+   router's agents get a small bonus (`route_bonus`), and the agents that own the best passages write the answer.
+   Before, only the chosen agents' indexes were searched, so a wrong route lost the answer. Meaning search (top 40;
    SEARCH_MODE=semantic, the default since 28 Nov 2026), then the cross-encoder reranker re-reads the best 30
    against the clean question, at most 3 passages per document, best 6 kept. With SEARCH_MODE=hybrid, keyword
    search (BM25, top 40) is added and merged with Reciprocal Rank Fusion. Roman Urdu questions get English
    meanings of common Roman Urdu words added (retrieval/expand.py).
-7. **Evidence gate**: if the best reranker score is below the calibrated threshold (-2.0), search all
-   documents once; still weak means "not in our documents" and no AI call. This is how we stop hallucination.
+7. **Knowledge escalation and evidence gate**: weak evidence (best reranker score below 1.0) is searched again,
+   with an AI key in other words plus a guessed passage (RAG-Fusion and HyDE), without one by adding keyword search.
+   The guess is only used to search, never shown or cited. If the best score is still below the calibrated
+   threshold (-2.0), the answer is "not in our documents" and no answer is written.
+   **Parent context** (retrieval/parent.py): the text around the two best passages is given to the writer and the
+   verifier, so a fact that sits one sentence outside the passage is not lost.
 8. **Write**: each specialist gets its persona, the rules, the founder profile, the conversation memory, the
    question and the numbered passages, and must return JSON with the answer, the passages used, a
    not-found flag and a short reasoning. Two drafts are merged by the synthesizer.
@@ -78,8 +87,15 @@ MoE gate, the router consults only the top 1 or 2 experts for each question, so 
    sentence, because it also rejects plain advice ("your next step is ...").
 11. **Confidence** = 0.35 x search strength + 0.45 x share of supported sentences + 0.20 x share of cited
    sentences; capped at 0.45 if a number is not in the sources and at 0.70 for offline extracts.
+   **Decision weightage** (retrieval/authority.py): each cited source shows its share of the evidence, relevance
+   times the authority of the document type (a law counts more than a startup guide).
 12. **Log**: answer, agents, sources, timings and feedback go to `query_log` for the evaluation, with the
    organization (workspace) and the route, which feed the Question quality page.
+
+**Deep research** (agents/research.py) runs the same pipeline once for each question of a plan of up to five, joins the
+checked sections under one source numbering, adds a verified summary and lists the questions that stayed open.
+
+What was measured for each of these, and what was tried and rejected, is in `docs/ADVANCED_RAG.md`.
 
 **Organizations** (docs/ORGANIZATIONS.md): inside an organization that uploaded its own files, a seventh
 *Organization Documents Agent* searches only that organization's passages (`orgkb.py`, filtered by
@@ -103,7 +119,7 @@ The model always sees the same blocks in the same order, inside a fixed budget:
 
 | Block | Content | Budget |
 |---|---|---|
-| System | agent persona, the 10 rules, the JSON format | fixed |
+| System | agent persona, the 13 rules, the JSON format | fixed |
 | Founder profile | startup summary, customers, activities, goals, applicable rules | about 12 lines |
 | Memory | running summary of older turns + the last 6 messages | 900 + 6 x 600 characters |
 | Question | the founder's words | 1,000 characters |

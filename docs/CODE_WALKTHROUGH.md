@@ -62,8 +62,10 @@ base, signing in, onboarding, asking a question, and evaluation. File paths are 
 2. `main.py: _context` loads the founder's profile, the conversation memory (`chat.py: memory`) and their
    preferences. A new chat is created with `chat.py: start`.
 3. `agents/orchestrator.py: answer` runs the pipeline:
-   guardrail, cache check, language, query building (`_search_query` + `expand`), routing
-   (`agents/router.py: route`), parallel per-agent retrieval, evidence gate, specialist drafts
+   guardrail and query route (`screen`), cache check, language, query building (`_search_query` + `expand`), splitting
+   (`retrieval/multiquery.py: split_question`), routing (`agents/router.py: route`), search of all documents
+   (`agents/evidence.py: find`, then `assign` gives the passages to the agents that own them), escalation when the
+   evidence is weak (`_escalate`), evidence gate, surrounding text (`retrieval/parent.py`), specialist drafts
    (`llm/prompts.py: specialist` sent through `llm/providers.py: CHAIN.generate`), synthesis, output clean-up
    (`clean_output` removes dashes and emojis), verification (`agents/verifier.py`), confidence, logging.
    It emits stage events, which the page shows as progress.
@@ -72,12 +74,18 @@ base, signing in, onboarding, asking a question, and evaluation. File paths are 
    memory.
 5. `agents/extractive.py`: the offline answerer, used when no model answers: quotes the best one or two
    sentence windows from the top passages.
+   Deep research mode goes through `agents/research.py: research`, which calls `answer` for each planned question.
+   `agents/related.py` suggests what to ask next, `retrieval/authority.py` weighs the cited sources.
 6. `chat.py: save_turn` stores the question and answer; `refresh_summary` folds older turns into a summary.
 7. The page renders the result with `components/AnswerCard.tsx`.
 
 ## 6. Evaluation (evaluation/, scripts/)
 
 - `eval/gold.jsonl`: test questions with the gold document, pages and key facts.
+- `eval/silver.jsonl`: 301 questions written by an AI model from single passages, half for tuning and half held out.
+  Not reviewed by a person. `eval/compound.jsonl`: 40 two-part messages. `scripts/advanced_rag_eval.py` uses both.
+- `evaluation/monitor.py`: quality gate (`eval/baseline.json`), change detection on real questions, grouped knowledge
+  gaps; shown on the Model health page. `lab.py`: the RAG lab page.
 - `evaluation/metrics.py`: all metric definitions.
 - `evaluation/runner.py: run_eval`: runs the test set through retrieval and (optionally) the full pipeline,
   saves a report to `eval/reports/` and the `eval_runs` table.

@@ -58,9 +58,10 @@ def wait_link(email: str, page: str, after: float = 0) -> str | None:
     safe = re.sub(r"[^a-z0-9]+", "_", email.lower())[:60]
     for _ in range(60):
         mine = [f for f in emailer.OUTBOX.glob("*.txt") if f.stem.endswith(safe)] if emailer.OUTBOX.exists() else []
-        newest = max((f.stat().st_mtime for f in mine), default=0)
+        # an email file that is still empty is being written right now: reading on would return the link before it
+        newest = 0 if any(not f.stat().st_size for f in mine) else max((f.stat().st_mtime for f in mine), default=0)
         t = emailer.latest_link(email, page)
-        if t and (not after or newest >= after):
+        if t and newest and newest >= after:
             return t
         time.sleep(0.25)
     return None

@@ -53,6 +53,10 @@ export async function askStream(
       body: JSON.stringify(payload),
       signal,
     });
+    if (res.status >= 400 && res.status < 500) {            // refused (limit reached, not allowed): waiting would not help
+      const d = await res.json().catch(() => null);
+      throw Object.assign(new Error(typeof d?.detail === "string" ? d.detail : `${res.status} ${res.statusText}`), { final: true });
+    }
     if (!res.ok || !res.body) throw new Error(`${res.status} ${res.statusText}`);
     const reader = res.body.getReader();
     const dec = new TextDecoder();
@@ -70,16 +74,17 @@ export async function askStream(
         if (msg.type === "stage") onStage(msg);
         else if (msg.type === "conversation") onConversation?.(msg.conversation_id);
         else if (msg.type === "result") return msg.result as AnswerResult;
-        else if (msg.type === "error") throw new Error(msg.error);
+        else if (msg.type === "error") throw Object.assign(new Error(msg.error), { final: true });
       }
     }
     throw new Error("stream ended early");
   } catch (err) {
-    if (signal?.aborted) throw err;
+    if (signal?.aborted || (err as { final?: boolean }).final) throw err;
     // reconnect path: the answer may still be finishing on the server
     onStage({ type: "stage", stage: "reconnect", detail: "The connection dropped. Fetching the finished answer from the server.", ms: 0 });
     for (let attempt = 0; attempt < 45; attempt++) {
       await new Promise((r) => setTimeout(r, 2000));
+      if (signal?.aborted) throw err;
       try {
         return await api.get<AnswerResult>(`/api/ask/${request_id}`);
       } catch { /* not ready yet */ }

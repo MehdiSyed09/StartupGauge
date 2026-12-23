@@ -76,6 +76,17 @@ class Settings:
     top_k_dense: int = 40                 # candidates from vector search
     # search_mode: "semantic" = meaning-based search only (embeddings + cross-encoder reranker, no keyword index)
     #              "hybrid"   = meaning-based search + keyword (BM25) search, merged with RRF
+    # advanced RAG (docs/ADVANCED_RAG.md has the measurements behind every one of these)
+    route_bonus: float = 2.0              # all documents are searched; the router's agents get this many extra points
+    split_questions: bool = True          # two questions in one message: search each part on its own (retrieval/multiquery.py)
+    max_subquestions: int = 3             # at most this many parts
+    parent_context: bool = True           # give the AI writer the text around the best passages (small-to-big)
+    parent_passages: int = 2              # for this many of the best passages
+    parent_chars: int = 1200              # at most this much extra text on each side
+    escalation: bool = True               # weak evidence: search again with other wordings before giving up
+    escalate_below_logit: float = 1.0     # best passage below this = weak evidence
+    research_questions: int = 5           # deep research: at most this many sub-questions
+    cache_expiry_days: int = 20           # a saved answer nobody asked for in this many days is not reused any more
     search_mode: str = "semantic"
     # multi-route query routing (agents/query_router.py): send greetings, off-topic, live-data and unlawful
     # requests down their own route instead of searching the documents
@@ -173,7 +184,8 @@ class Settings:
     def scaling_params(self) -> dict:
         names = ["chunk_words", "chunk_overlap_words", "top_k_dense", "top_k_bm25", "rrf_k",
                  "top_k_rerank", "top_k_final", "max_chunks_per_doc", "bm25_k1", "bm25_b",
-                 "router_max_agents", "router_margin", "abstain_rerank_logit", "support_threshold",
+                 "router_max_agents", "router_margin", "route_bonus", "escalate_below_logit", "parent_passages", "parent_chars", "max_subquestions",
+                 "cache_expiry_days", "abstain_rerank_logit", "support_threshold",
                  "cache_similarity", "hnsw_m", "hnsw_ef_construction", "hnsw_ef_search"]
         return {n: getattr(self, n) for n in names}
 

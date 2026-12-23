@@ -1,0 +1,142 @@
+{
+ "order": 0,
+ "created_at": "2026-12-23T00:19:42",
+ "title": "Evidence-led search, two-part questions and parent context (December 2026)",
+ "question": "Does searching all documents, with the router only nudging, find more than letting the router decide?",
+ "method": "Same questions, same index and models, no AI. Before = the router's agents only. After = all documents with a small bonus for the router's agents, plus the text around the two best passages. The bonus was chosen on 151 machine-written questions; the held-out 150 were not used for tuning.",
+ "tables": [
+  {
+   "caption": "One question per message (before to after)",
+   "columns": [
+    "Question set",
+    "Questions",
+    "Right passage first",
+    "Right passage in top 6",
+    "MRR",
+    "Right agent",
+    "Key facts in context"
+   ],
+   "rows": [
+    [
+     "Hand-checked questions",
+     "50",
+     "0.74 to 0.74",
+     "0.90 to 0.92",
+     "0.82 to 0.82",
+     "0.98 to 1.00",
+     "0.90 to 0.95"
+    ],
+    [
+     "Same questions in Roman Urdu",
+     "50",
+     "0.58 to 0.56",
+     "0.82 to 0.82",
+     "0.68 to 0.67",
+     "0.98 to 1.00",
+     "0.85 to 0.90"
+    ],
+    [
+     "Machine-written, held out",
+     "150",
+     "0.71 to 0.83",
+     "0.75 to 0.95",
+     "0.72 to 0.88",
+     "0.77 to 0.97",
+     "0.74 to 0.93"
+    ]
+   ]
+  },
+  {
+   "caption": "Two questions in one message",
+   "columns": [
+    "Design",
+    "Messages",
+    "Evidence for both parts",
+    "Evidence for a part"
+   ],
+   "rows": [
+    [
+     "Before",
+     40,
+     0.05,
+     0.425
+    ],
+    [
+     "After",
+     40,
+     0.75,
+     0.875
+    ]
+   ]
+  }
+ ],
+ "conclusion": "On the held-out questions the right passage is in the top 6 for 0.95 instead of 0.75. For messages with two questions, evidence for BOTH parts is found in 75% instead of 5% (40 messages). The machine-written questions were each made from one passage and have not been reviewed by a person.",
+ "raw": {
+  "gold": {
+   "before": {
+    "n": 50,
+    "hit@1": 0.74,
+    "hit@6": 0.9,
+    "mrr": 0.82,
+    "right_agent": 0.98,
+    "facts_in_context": 0.9
+   },
+   "after": {
+    "n": 50,
+    "hit@1": 0.74,
+    "hit@6": 0.92,
+    "mrr": 0.825,
+    "right_agent": 1.0,
+    "facts_in_context": 0.95
+   }
+  },
+  "roman_urdu": {
+   "before": {
+    "n": 50,
+    "hit@1": 0.58,
+    "hit@6": 0.82,
+    "mrr": 0.675,
+    "right_agent": 0.98,
+    "facts_in_context": 0.85
+   },
+   "after": {
+    "n": 50,
+    "hit@1": 0.56,
+    "hit@6": 0.82,
+    "mrr": 0.665,
+    "right_agent": 1.0,
+    "facts_in_context": 0.9
+   }
+  },
+  "held_out": {
+   "before": {
+    "n": 150,
+    "hit@1": 0.707,
+    "hit@6": 0.747,
+    "mrr": 0.722,
+    "right_agent": 0.773,
+    "facts_in_context": 0.74
+   },
+   "after": {
+    "n": 150,
+    "hit@1": 0.833,
+    "hit@6": 0.953,
+    "mrr": 0.878,
+    "right_agent": 0.967,
+    "facts_in_context": 0.933
+   }
+  },
+  "two_part": {
+   "before": {
+    "n": 40,
+    "both_parts_found": 0.05,
+    "a_part_found": 0.425
+   },
+   "after": {
+    "n": 40,
+    "both_parts_found": 0.75,
+    "a_part_found": 0.875
+   }
+  }
+ }
+}

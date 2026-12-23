@@ -16,13 +16,14 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select, update
 
 from . import chat, orgkb, security as sec
-from .agents import orchestrator
+from .agents import orchestrator, research
 from .agents.registry import AGENTS, ORG_AGENT
 from .auth import current_user, require_admin, require_user
 from .auth import router as auth_router
 from .chat import router as chat_router
 from .config import ROOT, settings
-from .evaluation import dataset, runner, scheduler
+from .evaluation import dataset, monitor, runner, scheduler
+from .lab import router as lab_router
 from .ingest import pipeline
 from .llm.providers import CHAIN, load_keys, save_keys
 from .module1 import console as m1_console
@@ -87,6 +88,8 @@ app.include_router(chat_router)
 app.include_router(m1_workspaces.router)      # Module 1: workspaces, members, invites, plans
 app.include_router(m1_uploads.router)         # Module 1: private uploads
 app.include_router(m1_console.router)         # Module 1: super admin console and analytics
+app.include_router(monitor.router)           # super admin: quality gate, live drift, knowledge gaps
+app.include_router(lab_router)               # super admin: every retrieval step of one question, side by side
 app.include_router(quality_router)            # problem questions: super admin (all) and organization admins (own)
 
 
@@ -95,7 +98,7 @@ class AskIn(BaseModel):
     question: str = Field(min_length=2, max_length=2000)
     conversation_id: str | None = None
     use_profile: bool = True
-    mode: str = "auto"                    # auto | offline
+    mode: str = Field(default="auto", pattern="^(auto|offline|research|research_offline)$")   # research = deep research agent
     request_id: str | None = Field(default=None, max_length=64)
 
 
@@ -154,11 +157,19 @@ async def _context(body: AskIn, user: dict | None) -> dict:
 
 
 async def _run(body: AskIn, user: dict | None, ctx: dict, on_event=None) -> dict:
-    res = await orchestrator.answer(
-        body.question, ctx["profile"], ctx["history"], body.mode, user_id=(user or {}).get("id"),
-        request_id=body.request_id, on_event=on_event, summary=ctx["summary"], prefs=ctx["prefs"],
-        profile_agents=ctx["profile_agents"], search_extra=ctx["search_extra"],
-        workspace_id=(ctx.get("workspace") or {}).get("id"))
+    runner.someone_is_asking()
+    if body.mode.startswith("research"):           # deep research agent: a plan, several answers, one cited report
+        res = await research.research(
+            body.question, profile=ctx["profile"], mode="offline" if body.mode.endswith("offline") else "auto",
+            user_id=(user or {}).get("id"), request_id=body.request_id, on_event=on_event, prefs=ctx["prefs"],
+            profile_agents=ctx["profile_agents"], search_extra=ctx["search_extra"],
+            workspace_id=(ctx.get("workspace") or {}).get("id"))
+    else:
+        res = await orchestrator.answer(
+            body.question, ctx["profile"], ctx["history"], body.mode, user_id=(user or {}).get("id"),
+            request_id=body.request_id, on_event=on_event, summary=ctx["summary"], prefs=ctx["prefs"],
+            profile_agents=ctx["profile_agents"], search_extra=ctx["search_extra"],
+            workspace_id=(ctx.get("workspace") or {}).get("id"))
     res["conversation_id"] = ctx["conversation_id"]
     res["personalised"] = bool(ctx["profile"])
     if ctx.get("workspace"):

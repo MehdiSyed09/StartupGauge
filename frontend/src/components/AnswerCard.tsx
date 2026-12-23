@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { api } from "../api";
 import type { AnswerResult } from "../types";
 import { plural } from "../lib/format.js";
@@ -15,6 +15,7 @@ export function AnswerCard({ r, admin = false, tech = false, onAsk }: { r: Answe
   const [tab, setTab] = useState<Tab>("sources");
   const [flash, setFlash] = useState<number | null>(null);
   const [fb, setFb] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const srcRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   const showSource = (n: number) => {
@@ -31,6 +32,23 @@ export function AnswerCard({ r, admin = false, tech = false, onAsk }: { r: Answe
     try { await api.post("/api/feedback", { log_id: r.log_id, value: v }); } catch { setFb(null); }
   };
 
+  // the answer with its sources written out, for pasting into a document or saving
+  const asText = () => {
+    const used = r.sources.filter((s) => s.used);
+    return `${r.question}\n\n${r.answer.replace(/\*\*/g, "").replace(/^#+\s*/gm, "")}\n\nSources\n${used.map((s) =>
+      `[${s.n}] ${s.title}${s.section ? `, ${s.section}` : ""}, page ${s.page_start}${s.page_end !== s.page_start ? ` to ${s.page_end}` : ""}`).join("\n")}\n\nStartupGauge gives guidance, not legal advice.`;
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(asText()); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* the browser refused */ }
+  };
+  const save = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + asText()], { type: "text/plain;charset=utf-8" }));
+    a.download = "StartupGauge report.txt";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
   const ver = r.why.verification;
   const providerLabel = r.route && r.route !== "in_scope" ? "Instant reply, no search" : r.provider === "offline" || r.provider === "none" ? "Offline extract"
     : `${r.provider === "gemini" ? "Gemini" : r.provider === "groq" ? "Groq" : r.provider === "ollama" ? "Local Qwen" : r.provider}${r.model ? `, ${r.model}` : ""}`;
@@ -40,6 +58,7 @@ export function AnswerCard({ r, admin = false, tech = false, onAsk }: { r: Answe
       <div className="answer-head">
         {r.agents.map((a) => <DomainChip key={a.key} domain={a.key} label={a.name} />)}
         <ConfidenceBadge label={r.confidence_label} value={r.confidence} />
+        {r.research && <span className="chip"><Icon name="layers" size={13} /> {tr("Deep research")}</span>}
         <span className="spacer" />
         {r.cached && <span className="chip" title="This question was answered before; the saved answer was reused">answered before</span>}
         {admin && r.test_set_match && (
@@ -63,7 +82,17 @@ export function AnswerCard({ r, admin = false, tech = false, onAsk }: { r: Answe
             <button type="button" className="linkish" onClick={() => { setOpen(true); setTab("check"); }}>{tr("See the fact check")}</button>
           </div>
         )}
+        {r.research && !r.not_found && (
+          <p className="muted small" style={{ marginBottom: 10 }}>
+            {tr("{a} of {b} planned questions answered from the documents.", { a: r.research.sections.length, b: r.research.plan.length })}
+            {r.research.planned_by === "rules" && <> {tr("No AI model was available, so the plan uses general founder questions.")}</>}
+          </p>
+        )}
         <Markdown text={r.answer} onCite={showSource} />
+        {r.research && r.research.sections.length > 1 && (
+          <div className="res-sections">{r.research.sections.map((x) => (
+            <div key={x.question}><ConfidenceBadge label={x.label} value={x.confidence} /> <span dir="auto">{x.question}</span></div>))}</div>
+        )}
         {!!r.suggestions?.length && (
           <div className="route-suggest">
             <div className="muted small">{r.language === "ur" ? "آپ یہ پوچھ سکتے ہیں:" : "You can ask, for example:"}</div>
@@ -84,17 +113,33 @@ export function AnswerCard({ r, admin = false, tech = false, onAsk }: { r: Answe
         <button className="btn ghost sm" onClick={() => setOpen(!open)}>{open ? "Hide" : "Why this answer?"}</button>
         <span className="muted small">{(r.timings.total_ms / 1000).toFixed(1)} s · {plural(r.sources.filter((s) => s.used).length, "source")} used</span>
         <span className="spacer" />
+        {!r.not_found && r.sources.length > 0 && <button className="btn ghost sm" onClick={copy} title="Copy the answer with its sources"><Icon name={copied ? "check" : "copy"} size={15} /> {copied ? "Copied" : "Copy"}</button>}
+        {r.research && !r.not_found && <button className="btn ghost sm" onClick={save}><Icon name="download" size={15} /> Save report</button>}
         {r.log_id && (
           <>
             <span className="muted small">Helpful?</span>
-            <button className="btn ghost sm" disabled={fb !== null} style={fb === 1 ? { color: "var(--teal)", borderColor: "var(--teal)" } : {}} onClick={() => sendFeedback(1)}><Icon name="up" size={15} /></button>
-            <button className="btn ghost sm" disabled={fb !== null} style={fb === -1 ? { color: "var(--red)", borderColor: "var(--red)" } : {}} onClick={() => sendFeedback(-1)}><Icon name="down" size={15} /></button>
+            <button className="btn ghost sm" disabled={fb !== null} style={fb === 1 ? { color: "var(--teal)", borderColor: "var(--teal)" } : {}} aria-label="Helpful" onClick={() => sendFeedback(1)}><Icon name="up" size={15} /></button>
+            <button className="btn ghost sm" disabled={fb !== null} style={fb === -1 ? { color: "var(--red)", borderColor: "var(--red)" } : {}} aria-label="Not helpful" onClick={() => sendFeedback(-1)}><Icon name="down" size={15} /></button>
           </>
         )}
       </div>
 
+      {!!r.related?.length && onAsk && (
+        <div className="related">
+          <div className="muted small">{tr("Ask next")}</div>
+          <div className="examples">{r.related.map((q) => <button key={q} className="example" dir="auto" onClick={() => onAsk(q)}>{q}</button>)}</div>
+        </div>
+      )}
+
       {open && (
         <div className="why">
+          {((r.steps?.length ?? 0) > 1 || (r.parts?.length ?? 0) > 1) && (
+            <p className="small" style={{ marginBottom: 10 }}>
+              {(r.parts?.length ?? 0) > 1 && <>{tr("Your message had {n} questions, so each one was searched on its own.", { n: r.parts!.length })} </>}
+              {(r.steps?.length ?? 0) > 1 && <>{tr(r.steps!.includes("reworded") ? "The first search found only weak evidence, so it was repeated in other words."
+                : "The first search found only weak evidence, so the keyword search was added.")}</>}
+            </p>
+          )}
           {(r.why.summary || r.why.routing?.reason) && (
             <p className="small" style={{ marginBottom: 12 }}>
               {r.why.summary && <><b>Reasoning:</b> {r.why.summary} </>}
@@ -120,15 +165,18 @@ export function AnswerCard({ r, admin = false, tech = false, onAsk }: { r: Answe
                     {s.file_id ? <a className="small" style={{ fontWeight: 700 }} href={`/api/workspace/files/${s.file_id}/download`} data-no-translate>{s.title}</a>
                       : <b className="small">{s.title}</b>}
                     <DomainChip domain={s.domain} />
+                    {s.kind_label && s.kind !== "org" && <span className="chip kind">{tr(s.kind_label)}</span>}
                     <span className="spacer" />
-                    {s.used && <span className="chip">cited</span>}
+                    {s.used && s.weight ? <span className="chip" title="Share of the evidence: how relevant the passage is, times how authoritative the document is">{tr("weight {n}%", { n: Math.round(s.weight * 100) })}</span>
+                      : s.used && <span className="chip">cited</span>}
                   </div>
                   <div className="muted small" style={{ marginTop: 4 }}>
                     {s.section && <>{s.section} · </>}page {s.page_start}{s.page_end !== s.page_start ? `–${s.page_end}` : ""}
+                    {s.context_pages && <> · {tr("read together with the text around it")}</>}
                     {tech && <>{" · "}relevance {s.rerank.toFixed(1)}
                     {" · "}meaning rank {s.dense_rank ?? "none"} · keyword rank {s.bm25_rank ?? "none"}</>}
                   </div>
-                  <div className="src-text">{s.text}</div>
+                  <div className="src-text">{marked(s.text, s.spans)}</div>
                 </div>
               ))}
             </div>
@@ -211,4 +259,18 @@ export function AnswerCard({ r, admin = false, tech = false, onAsk }: { r: Answe
       )}
     </div>
   );
+}
+
+/** The source text with the sentences the answer came from highlighted. */
+function marked(text: string, spans?: number[][]) {
+  if (!spans?.length) return text;
+  const out: ReactNode[] = [];
+  let at = 0;
+  for (const [a, b] of spans) {
+    if (a < at) continue;
+    out.push(text.slice(at, a), <mark key={a}>{text.slice(a, b)}</mark>);
+    at = b;
+  }
+  out.push(text.slice(at));
+  return out;
 }

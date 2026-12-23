@@ -3,9 +3,11 @@
   question
     -> cache / test-set comparison   (have we answered this before? is it in the test set?)
     -> language check                (Urdu -> translated for search, answered in Urdu)
-    -> ROUTER                        (which specialist agents?)
-    -> each SPECIALIST retrieves     (hybrid search in its own documents + rerank)
-    -> evidence gate                 (nothing relevant -> "not in our documents", no AI call)
+    -> SPLIT                         (two questions in one message are searched one by one)
+    -> ROUTER                        (which specialist agents look right?)
+    -> SEARCH                        (all documents + rerank; the router only nudges; the evidence picks the agents)
+    -> ESCALATION                    (weak evidence -> search again with other wordings before giving up)
+    -> evidence gate                 (still nothing relevant -> "not in our documents", no answer is written)
     -> each SPECIALIST drafts        (Gemini -> Groq -> offline extractive, in parallel)
     -> SYNTHESIZER                   (only when two agents answered)
     -> VERIFIER                      (citations, support, numbers; optional cross-model judge;
@@ -16,6 +18,7 @@
 from __future__ import annotations
 
 import asyncio
+import datetime as dt
 import hashlib
 import json
 import math
@@ -26,19 +29,23 @@ from pathlib import Path
 from typing import Callable
 
 import numpy as np
-from sqlalchemy import insert, select
+from sqlalchemy import func, insert, select, update
 
 from ..config import settings
 from ..llm import prompts
 from ..llm.providers import CHAIN, AllProvidersFailed, parse_json
 from ..retrieval import models
 from ..retrieval.expand import expand
-from ..retrieval.hybrid import retrieve
 from ..retrieval.index import INDEX
 from ..store import db
+from ..retrieval.authority import kind_of, label_of, weights
+from ..retrieval.multiquery import split_question
+from ..retrieval.parent import with_parents
+from . import evidence
 from .extractive import extractive_answer
 from .. import orgkb
 from .registry import agent_of
+from .related import related as related_questions
 from .query_router import classify as classify_query, reply as route_reply, suggestions as route_suggestions
 from .router import route
 from .verifier import apply_llm_verdicts, split_sentences, verify_local, withhold_wrong_numbers
@@ -83,6 +90,11 @@ def _closest_titles(passages: list[dict], n: int = 3) -> list[str]:
 
 
 # ------------------------------------------------------------------ memory of past questions
+def _cache_cutoff() -> str:
+    """Saved answers that nobody asked for since this moment are not reused: what matters stays, the rest expires."""
+    return (dt.datetime.now() - dt.timedelta(days=settings.cache_expiry_days)).isoformat(timespec="seconds")
+
+
 class QuestionMemory:
     """Past answered questions (for the answer cache) and the test set (for live checking)."""
 
@@ -97,7 +109,8 @@ class QuestionMemory:
             rows = c.execute(select(db.query_log.c.id, db.query_log.c.q_embedding).where(
                 db.query_log.c.corpus_version == INDEX.version, db.query_log.c.abstained.is_(False),
                 db.query_log.c.degraded.is_(False), db.query_log.c.cached_from.is_(None),
-                db.query_log.c.confidence >= 0.6, db.query_log.c.personalised.isnot(True))).all()
+                db.query_log.c.confidence >= 0.6, db.query_log.c.personalised.isnot(True),
+                func.coalesce(db.query_log.c.last_used_at, db.query_log.c.created_at) >= _cache_cutoff())).all()
         rows = [r for r in rows if r.q_embedding]
         self.log_ids = [r.id for r in rows]
         self.log_vecs = (np.vstack([np.frombuffer(r.q_embedding, dtype=np.float32) for r in rows])
@@ -191,24 +204,93 @@ def _confidence(top_logit: float, ver: dict, degraded: bool) -> tuple[float, str
     return c, ("High" if c >= 0.75 else "Medium" if c >= 0.5 else "Low")
 
 
-# ------------------------------------------------------------------ main entry point
-async def answer(question: str, profile: dict | None = None, history: list[dict] | None = None,
-                 mode: str = "auto", user_id: str | None = None, request_id: str | None = None,
-                 use_cache: bool = True, on_event: Callable[[dict], None] | None = None,
-                 log: bool = True, summary: str | None = None, prefs: dict | None = None,
-                 profile_agents: list[str] | None = None, search_extra: str | None = None,
-                 workspace_id: str | None = None) -> dict:
-    request_id = request_id or uuid.uuid4().hex
-    t0 = time.time()
-    timings: dict = {}
-    events: list = []
+async def _escalate(question: str, passages: list[dict], routing: dict, use_ai: bool, steps: list, events: list, emit) -> list[dict]:
+    """KNOWLEDGE ESCALATION: the first search found only weak evidence, so try harder before saying "not found".
+      with an AI model : two other wordings and one imagined passage are searched as well (RAG-Fusion + HyDE)
+      without          : the keyword index is searched next to the meaning search
+    The new passages count only if they are clearly relevant, so an off-topic question is still refused."""
+    agents = routing["agents"]
+    if use_ai:
+        emit("escalate", "searching again with other wordings")
+        try:
+            sysm, usr = prompts.rewrite_queries(question)
+            r = await CHAIN.generate(sysm, usr)
+            d = parse_json(r.text)
+            events += [dict(e, role="rewrite") for e in r.events]
+            words = [str(w)[:300] for w in d.get("wordings", []) if str(w).strip()][:2]
+            found = await evidence.find_reworded(words, str(d.get("passage", ""))[:600], passages, agents, settings.top_k_final)
+            steps.append("reworded")
+            routing["rewordings"] = words
+        except Exception as e:  # noqa: BLE001
+            events.append({"provider": "rewrite", "status": "error", "error": str(e)[:120]})
+            return passages
+    else:
+        emit("escalate", "searching by keywords too")
+        q = expand(question)
+        found, _ = await asyncio.to_thread(evidence.find, q, None, agents, None, bool(URDU.search(question)), True)
+        steps.append("keywords")
+    before = evidence.top_score(passages)
+    return found if evidence.top_score(found) >= max(before, settings.escalate_below_logit) or before >= settings.abstain_rerank_logit \
+        and evidence.top_score(found) >= before else passages
 
-    def emit(stage: str, detail: str = ""):
-        if on_event:
-            on_event({"type": "stage", "stage": stage, "detail": detail, "ms": int((time.time() - t0) * 1000)})
 
-    question = question.strip()[: settings.max_question_chars]
-    prefs = prefs or {}
+def _extracts(questions: list[str], passages: list[dict], missing: list[str]) -> dict:
+    """Offline answer. For a message with several questions, each part is answered from its own passages."""
+    if len(questions) == 1:
+        return extractive_answer(questions[0], passages)
+    texts, used, why = [], set(), []
+    for q in questions:
+        mine = [p if p.get("part") == q else None for p in passages]
+        idx = [i for i, p in enumerate(mine) if p]
+        if not idx:
+            continue
+        d = extractive_answer(q, [passages[i] for i in idx])
+        back = {n + 1: i + 1 for n, i in enumerate(idx)}          # its own numbering -> the numbering of the whole answer
+        texts.append(f"**{q}**\n\n" + _CIT.sub(lambda m, b=back: f"[{b.get(int(m[1]), int(m[1]))}]", d["answer"]))
+        used |= {back[int(n)] for n in d.get("used_passages", []) if int(n) in back}
+        why.append(d.get("reasoning", ""))
+    if missing:
+        texts.append("I could not find this part in the documents: " + " ".join(missing))
+    return {"answer": "\n\n".join(texts), "used_passages": sorted(used), "not_found": not texts, "reasoning": why[0] if why else ""}
+
+
+_WORD = re.compile(r"[a-z0-9]+")
+_COMMON = set("the a an of to in on for and or is are be by with that this it as at from any such shall may you your not must can will "
+              "has have if which who was were been its their there they than under into".split())
+
+
+def _evidence_spans(text: str, claims: list[str]) -> list[list[int]]:
+    """Where in a source the answer comes from: for each sentence citing it, the source sentence sharing most words.
+    Shown highlighted on the answer card, so checking a citation takes seconds."""
+    sents = [(m.start(), m.end(), set(_WORD.findall(m.group().lower())) - _COMMON)
+             for m in re.finditer(r"[^.;\n]+(?:\.(?=\d)[^.;\n]+)*[.;]?", text) if len(m.group().split()) >= 4]
+    out = set()
+    for c in claims:
+        words = set(_WORD.findall(c.lower())) - _COMMON
+        if not words or not sents:
+            continue
+        a, b, w = max(sents, key=lambda s: len(words & s[2]) / math.sqrt(len(s[2]) or 1))
+        if len(words & w) >= 3:
+            while a < b and text[a].isspace():
+                a += 1
+            out.add((a, b))
+    return [list(x) for x in sorted(out)]
+
+
+# ------------------------------------------------------------------ before the search
+async def _query_route(question, q_vec, history, workspace_id, org_docs) -> dict | None:
+    if not settings.query_routing:
+        return None
+    org_kb = await asyncio.to_thread(orgkb.similarity, workspace_id, q_vec) if org_docs else 0.0
+    return await asyncio.to_thread(classify_query, question, q_vec, bool(history), org_kb)
+
+
+async def screen(question: str, *, prefs: dict | None = None, workspace_id: str | None = None, user_id: str | None = None,
+                 request_id: str = "", log: bool = True, history: list[dict] | None = None, emit=None,
+                 t0: float | None = None) -> dict | None:
+    """Everything that is decided BEFORE any search. Returns a finished reply (attempts to change the rules, greetings,
+    off-topic, live data, unlawful requests), or None when the question goes on to the specialists."""
+    t0, prefs, timings, events = t0 or time.time(), prefs or {}, {}, []
     signals = injection_signals(question)
     if signals:                                   # guardrail: refuse attempts to change the rules
         res = _result(request_id, question, "en", GUARD_TEXT, {"agents": [], "reason": "blocked by guardrail"}, [], {},
@@ -221,29 +303,54 @@ async def answer(question: str, profile: dict | None = None, history: list[dict]
             _log(res, question, models.embed_texts_plain([question])[0], user_id, workspace_id=workspace_id)
         return res
     q_vec = await asyncio.to_thread(lambda: models.embed_texts_plain([question])[0])
+    org_docs = await asyncio.to_thread(orgkb.has_documents, workspace_id)
+    # multi-route query routing: greetings, off-topic, live data and unlawful requests never reach the search
+    qroute = await _query_route(question, q_vec, history, workspace_id, org_docs)
+    if not qroute or qroute["route"] == "in_scope":
+        return None
+    if emit:
+        emit("route", qroute["label"])
+    lang = "ur" if URDU.search(question) or prefs.get("language") == "ur" else "en"
+    res = _result(request_id, question, lang, route_reply(qroute["route"], lang),
+                  {"agents": [], "query_route": qroute, "reason": qroute["reason"]}, [], {}, None, "none",
+                  degraded=False, abstained=qroute["route"] != "greeting", confidence=1.0,
+                  label=qroute["label"], reasoning=qroute["reason"], events=events, timings=timings, t0=t0, gold=None)
+    res["route"] = qroute["route"]
+    res["suggestions"] = route_suggestions(qroute["route"])
+    if log:
+        _log(res, question, q_vec, user_id, workspace_id=workspace_id)
+    return res
+
+
+# ------------------------------------------------------------------ main entry point
+async def answer(question: str, profile: dict | None = None, history: list[dict] | None = None,
+                 mode: str = "auto", user_id: str | None = None, request_id: str | None = None,
+                 use_cache: bool = True, on_event: Callable[[dict], None] | None = None,
+                 log: bool = True, summary: str | None = None, prefs: dict | None = None,
+                 profile_agents: list[str] | None = None, search_extra: str | None = None,
+                 workspace_id: str | None = None, judge: bool = True, related: bool = True) -> dict:
+    """judge=False and related=False: used by deep research, which calls this once per sub-question."""
+    request_id = request_id or uuid.uuid4().hex
+    t0 = time.time()
+    timings: dict = {}
+    events: list = []
+
+    def emit(stage: str, detail: str = ""):
+        if on_event:
+            on_event({"type": "stage", "stage": stage, "detail": detail, "ms": int((time.time() - t0) * 1000)})
+
+    question = question.strip()[: settings.max_question_chars]
+    prefs = prefs or {}
+    ts = time.time()
+    early = await screen(question, prefs=prefs, workspace_id=workspace_id, user_id=user_id, request_id=request_id, log=log,
+                         history=history, emit=emit, t0=t0)
+    if early:
+        return early
+    timings["query_route_ms"] = int((time.time() - ts) * 1000)
+    q_vec = await asyncio.to_thread(lambda: models.embed_texts_plain([question])[0])
     # the organization's own documents (only the asker's workspace; empty for everyone else)
     org_docs = await asyncio.to_thread(orgkb.has_documents, workspace_id)
-
-    # 0. multi-route query routing: greetings, off-topic, live data and unlawful requests never reach the search
-    qroute = None
-    if settings.query_routing:
-        ts = time.time()
-        org_kb = await asyncio.to_thread(orgkb.similarity, workspace_id, q_vec) if org_docs else 0.0
-        qroute = await asyncio.to_thread(classify_query, question, q_vec, bool(history), org_kb)
-        timings["query_route_ms"] = int((time.time() - ts) * 1000)
-        if qroute["route"] != "in_scope":
-            emit("route", qroute["label"])
-            lang = "ur" if URDU.search(question) or prefs.get("language") == "ur" else "en"
-            res = _result(request_id, question, lang, route_reply(qroute["route"], lang),
-                          {"agents": [], "query_route": qroute, "reason": qroute["reason"]}, [], {}, None, "none",
-                          degraded=False, abstained=qroute["route"] != "greeting", confidence=1.0,
-                          label=qroute["label"], reasoning=qroute["reason"], events=events, timings=timings, t0=t0,
-                          gold=None)
-            res["route"] = qroute["route"]
-            res["suggestions"] = route_suggestions(qroute["route"])
-            if log:
-                _log(res, question, q_vec, user_id, workspace_id=workspace_id)
-            return res
+    qroute = await _query_route(question, q_vec, history, workspace_id, org_docs)
 
     # 1. compare with past questions and the test set --------------------------------
     gold, gold_sim = MEMORY.nearest_gold(q_vec)
@@ -287,6 +394,7 @@ async def answer(question: str, profile: dict | None = None, history: list[dict]
     search_q = expand(_search_query(search_q, profile, history, search_extra))
 
     # 3. route ------------------------------------------------------------------------
+    parts = split_question(question if language == "en" or offline_urdu else search_en) if settings.split_questions else [question]
     emit("route", "choosing specialist agents")
     ts = time.time()
     routing = await asyncio.to_thread(route, rerank_q, profile_agents if _personal(question) or not history else None)
@@ -296,103 +404,129 @@ async def answer(question: str, profile: dict | None = None, history: list[dict]
         if own not in routing["agents"]:
             routing["agents"] = routing["agents"][: settings.router_max_agents - 1] + [own]
             routing["reason"] += f"; follow-up question, so {agent_of(own).name} is consulted too"
+    routing["suggested"] = list(routing["agents"])
     timings["route_ms"] = int((time.time() - ts) * 1000)
     if qroute:
         routing["query_route"] = qroute
 
-    # 4. each specialist retrieves from its OWN index, in parallel ---------------------
-    emit("retrieve", ", ".join(agent_of(a).name for a in routing["agents"] + (["org"] if org_docs else [])))
+    # 4. search all documents once; the router's agents get a small bonus (agents/evidence.py) --------------
+    emit("retrieve", f"{len(parts)} parts" if len(parts) > 1 else "")
     ts = time.time()
-    jobs = [asyncio.to_thread(retrieve, search_q, [a], None, rerank_q, None, offline_urdu) for a in routing["agents"]]
-    if org_docs:                                  # the organization's own documents are searched for every question
-        jobs.append(asyncio.to_thread(orgkb.search, workspace_id, search_q, rerank_q, offline_urdu))
-    found = await asyncio.gather(*jobs)
-    keys = routing["agents"] + (["org"] if org_docs else [])
-    per_agent = {a: {"passages": ps, "timing": rt} for a, (ps, rt) in zip(keys, found)}
-    timings["retrieve_ms"] = int((time.time() - ts) * 1000)
+    missing_parts: list[str] = []
+    org_job = asyncio.to_thread(orgkb.search, workspace_id, search_q, rerank_q, offline_urdu) if org_docs else None
+    if len(parts) > 1:                            # two questions in one message: every part is searched on its own
+        job = evidence.find_parts(parts, settings.top_k_final + 2, offline_urdu)
+        (passages, part_agents, missing_parts), org_found = await asyncio.gather(job, org_job or asyncio.sleep(0))
+        routing["parts"] = parts
+        routing["agents"] = part_agents or routing["agents"]
+    else:
+        job = asyncio.to_thread(evidence.find, search_q, rerank_q, routing["agents"], None, offline_urdu)
+        (passages, _), org_found = await asyncio.gather(job, org_job or asyncio.sleep(0))
+    org_passages = org_found[0] if org_docs else []
 
-    # 5. evidence gate --------------------------------------------------------------
-    best = {a: (v["passages"][0]["rerank"] if v["passages"] else -99.0) for a, v in per_agent.items()}
-    active = [a for a in keys if best[a] >= settings.abstain_rerank_logit]
-    if "org" in active and best["org"] >= max(best[a] for a in active):
-        active = ["org"] + [a for a in active if a != "org"]     # the organization's own file answers best: it leads
-    if org_docs:
-        routing["org_documents"] = {"best": round(best["org"], 3), "used": "org" in active}
+    # 5. evidence gate and knowledge escalation ---------------------------------------
+    steps = ["specialists"]                       # what was tried, in order (shown on the answer card)
     unknown = _unknown_name(question)
     if unknown and org_docs and await asyncio.to_thread(orgkb.mentions, workspace_id, unknown):
         unknown = None                            # the name is in the organization's own documents
-    if unknown and max(best.values(), default=-99) < 3.0:
+    if unknown and max(evidence.top_score(passages), evidence.top_score(org_passages)) < 3.0:
         # "who is Babar Azam?": the name appears in none of our documents, so a near match
         # (here "Quaid-e-Azam") must not be passed off as an answer
-        active = []
+        passages, org_passages = [], []
         routing["fallback"] = f"'{unknown}' does not appear in any document"
-    if not active and not unknown:
-        # last chance: the router may have picked the wrong area -> search everything
-        emit("retrieve", "no strong evidence; searching all documents")
-        passages, rt = await asyncio.to_thread(retrieve, search_q, None, None, rerank_q, None, offline_urdu)
-        if passages and passages[0]["rerank"] >= settings.abstain_rerank_logit:
-            dom = passages[0]["domain"]
-            per_agent = {**{k: v for k, v in per_agent.items() if k == "org"},
-                         dom: {"passages": [p for p in passages if p["domain"] == dom] or passages, "timing": rt}}
-            routing["agents"], routing["fallback"] = [dom], "router widened to all documents"
-            active = [dom]
-            best = {dom: per_agent[dom]["passages"][0]["rerank"]}
+    elif (settings.escalation and len(parts) == 1 and evidence.top_score(org_passages) < settings.escalate_below_logit
+          and evidence.top_score(passages) < settings.escalate_below_logit):
+        passages = await _escalate(search_en, passages, routing, llm_ok and not offline_urdu, steps, events, emit)
+    timings["retrieve_ms"] = int((time.time() - ts) * 1000)
+
+    def team(found: list[dict]) -> tuple[list[str], dict, dict]:
+        """Which agents answer, with which passages. Weak evidence gives nobody anything to answer from."""
+        groups = evidence.assign(found, routing["agents"]) if evidence.top_score(found) >= settings.abstain_rerank_logit else {}
+        if len(parts) > 1 and groups:             # one writer sees the passages of every part, so no part is dropped
+            groups = {next(iter(groups)): found}
+        best_ = {a: evidence.top_score(ps) for a, ps in groups.items()}
+        act = list(groups)
+        if evidence.top_score(org_passages) >= settings.abstain_rerank_logit:
+            groups["org"], best_["org"] = org_passages, evidence.top_score(org_passages)
+            # the organization's own file leads when it answers best
+            act = ["org"] + act if best_["org"] >= max((best_[a] for a in act), default=-99.0) else act + ["org"]
+        return act, {a: {"passages": ps} for a, ps in groups.items()}, best_
+
+    active, per_agent, best = team(passages)
+    if org_docs:
+        routing["org_documents"] = {"best": round(evidence.top_score(org_passages), 3), "used": "org" in active}
     if not active:
-        near = []
-        for v in per_agent.values():
-            near += v["passages"][:3]
-        near = _closest_titles(sorted(near, key=lambda p: -p["rerank"]))
+        near = _closest_titles(sorted(passages[:3] + org_passages[:3], key=lambda p: -p["rerank"]))
         nf_text = NOT_FOUND_TEXT + (("\n\nThe closest documents I have are: " + "; ".join(near)
                                      + ". If your question is about one of these, ask about it directly.") if near else "")
         result = _result(request_id, question, language, nf_text, routing, [], {}, None, "none",
                          degraded=False, abstained=True, confidence=0.0, label="Not found",
-                         reasoning=f"The best passage scored {max(best.values()):.1f}, below the evidence threshold "
+                         reasoning=f"The best passage scored {max(evidence.top_score(passages), evidence.top_score(org_passages)):.1f}, below the evidence threshold "
                                    f"({settings.abstain_rerank_logit}), so no answer was generated.",
                          events=events, timings=timings, t0=t0, gold=gold)
+        result["steps"] = steps
         if log:
             _log(result, question, q_vec, user_id, gold=gold, personal=bool(profile or history or org_docs),
                  workspace_id=workspace_id)
         return result
 
-    # global numbering across agents: agent A -> [1..6], agent B -> [7..12]
-    all_passages, offsets = [], {}
-    for a in active:
-        offsets[a] = len(all_passages) + 1
-        all_passages += per_agent[a]["passages"]
-    top_logit = max(best[a] for a in active)
-
     # 6. specialists draft ----------------------------------------------------------
     drafts, provider, model, degraded = [], "offline", "extractive", False
-    if llm_ok:
-        emit("generate", "specialist agents are writing")
-        ts = time.time()
 
+    def number_passages() -> tuple[list[dict], dict]:
+        """One numbering across agents: agent A gets [1..4], agent B [5..6]. The best passages bring their neighbours."""
+        out, first = [], {}
+        for a in active:
+            first[a] = len(out) + 1
+            out += with_parents(per_agent[a]["passages"]) if llm_ok else per_agent[a]["passages"]
+        return out, first
+
+    async def write_drafts() -> list[dict]:
         async def run(a):
-            sysm, usr = prompts.specialist(agent_of(a), question, per_agent[a]["passages"], offsets[a], profile,
+            mine = all_passages[offsets[a] - 1: offsets[a] - 1 + len(per_agent[a]["passages"])]
+            sysm, usr = prompts.specialist(agent_of(a), question, mine, offsets[a], profile,
                                            history, summary, prefs.get("answer_length", "normal"))
             r = await CHAIN.generate(sysm, usr)
             d = parse_json(r.text)
             d.update({"agent": a, "agent_name": agent_of(a).name, "provider": r.provider, "model": r.model})
             return d, r.events
 
-        outs = await asyncio.gather(*(run(a) for a in active), return_exceptions=True)
-        for o in outs:
+        written = []
+        for o in await asyncio.gather(*(run(a) for a in active), return_exceptions=True):
             if isinstance(o, AllProvidersFailed):
-                events += o.events
+                events.extend(o.events)
             elif isinstance(o, Exception):
                 events.append({"provider": "parse", "status": "error", "error": f"{type(o).__name__}: {str(o)[:120]}"})
             else:
-                drafts.append(o[0])
-                events += o[1]
+                written.append(o[0])
+                events.extend(o[1])
+        return written
+
+    all_passages, offsets = number_passages()
+    if llm_ok:
+        emit("generate", ", ".join(agent_of(a).name for a in active))
+        ts = time.time()
+        drafts = await write_drafts()
+        if (drafts and all(d.get("not_found") and not _CIT.search(str(d.get("answer", ""))) for d in drafts)
+                and settings.escalation and len(steps) == 1 and len(parts) == 1 and not offline_urdu):
+            # the specialists read the passages and say the answer is not in them: search again with other words, once
+            again = await _escalate(search_en, passages, routing, True, steps, events, emit)
+            if {p["idx"] for p in again} != {p["idx"] for p in passages}:
+                passages = again
+                active, per_agent, best = team(passages)
+                all_passages, offsets = number_passages()
+                drafts = await write_drafts() or drafts
         timings["generate_ms"] = int((time.time() - ts) * 1000)
         if drafts:
             provider, model = drafts[0]["provider"], drafts[0]["model"]
+    top_logit = max(best[a] for a in active)
 
     extractive = not drafts
     if not drafts:
         degraded = llm_ok              # an AI model was expected but none answered
         emit("generate", "offline answer from exact passages")
-        ex = await asyncio.to_thread(extractive_answer, _search_query(search_en, None, history), all_passages)
+        ex = await asyncio.to_thread(_extracts, parts if len(parts) > 1 else [_search_query(search_en, None, history)],
+                                     all_passages, missing_parts)
         ex.update({"agent": active[0], "agent_name": agent_of(active[0]).name})
         drafts = [ex]
 
@@ -426,7 +560,7 @@ async def answer(question: str, profile: dict | None = None, history: list[dict]
     ver = await asyncio.to_thread(verify_local, text, all_passages, search_en,
                                   " ; ".join(str(v) for v in (profile or {}).values()))
     judge_name = None
-    if llm_ok and not degraded and not not_found and len(CHAIN.configured()) > 1:
+    if judge and llm_ok and not degraded and not not_found and len(CHAIN.configured()) > 1:
         sents = [r["sentence"] for r in ver["sentences"] if not r.get("meta")]
         if sents:
             try:
@@ -468,7 +602,16 @@ async def answer(question: str, profile: dict | None = None, history: list[dict]
                      provider, degraded=degraded, abstained=not_found, confidence=conf, label=label,
                      reasoning=str(final.get("reasoning", "")), events=events, timings=timings, t0=t0,
                      gold=gold, passages=all_passages, used=used, model=model, drafts=drafts, active=active)
+    if len(parts) > 1:                             # one writer, but every specialist whose documents were used is shown
+        shown = list(dict.fromkeys(active + [a for a in routing["agents"] if a not in active]))
+        result["agents"] = [{"key": a, "name": agent_of(a).name} for a in shown]
     result["withheld"] = len(withheld)
+    result["steps"] = steps                        # how far the search had to go (knowledge escalation)
+    if len(parts) > 1:
+        result["parts"] = parts
+    if related and language == "en" and not not_found:
+        asked = [question, *(parts if len(parts) > 1 else [])] + [h["content"] for h in history or [] if h.get("role") == "user"]
+        result["related"] = await asyncio.to_thread(related_questions, q_vec, asked)
     if log:
         # an answer given inside an organization with its own documents is never reused for anyone else,
         # even if it cites only shared passages (its trace still describes that organization's search)
@@ -489,7 +632,16 @@ def _result(request_id, question, language, text, routing, per_agent, ver, judge
                      "section": p["section"], "page_start": p["page_start"], "page_end": p["page_end"],
                      "text": clean_output(p["text"]), "rerank": p["rerank"], "dense_rank": p["dense_rank"],
                      "bm25_rank": p["bm25_rank"], "dense_sim": p["dense_sim"],
+                     "kind": kind_of(p["title"], p["domain"]), "kind_label": label_of(p["title"], p["domain"]),
+                     **({"context_pages": [p.get("context_start", p["page_start"]), p.get("context_end", p["page_end"])]}
+                        if p.get("before") or p.get("after") else {}),
                      **({"file_id": p["file_id"]} if p.get("file_id") else {})})
+    share = weights(srcs)
+    checked = (ver or {}).get("sentences", [])
+    for s in srcs:
+        if s["used"]:
+            s["weight"] = share.get(s["n"])
+            s["spans"] = _evidence_spans(s["text"], [c["sentence"] for c in checked if s["n"] in c.get("citations", [])])
     live = None
     if gold and not abstained:
         live = {"gold_id": gold["id"], "gold_question": gold["question"],
@@ -515,14 +667,20 @@ def _result(request_id, question, language, text, routing, per_agent, ver, judge
         "corpus_version": INDEX.version,
         "route": "in_scope",
         "suggestions": [],
+        "related": [],
+        "steps": [],
+        "withheld": 0,
     }
 
 
 def _load_cached(log_id: int) -> dict | None:
     with db.engine().connect() as c:
-        r = c.execute(select(db.query_log.c.trace).where(db.query_log.c.id == log_id)).first()
-    if not r or not r.trace:
-        return None
+        r = c.execute(select(db.query_log.c.trace, db.query_log.c.created_at, db.query_log.c.last_used_at)
+                      .where(db.query_log.c.id == log_id)).first()
+    if not r or not r.trace or (r.last_used_at or r.created_at or "") < _cache_cutoff():
+        return None                               # deleted or expired: the question is answered again from the documents
+    with db.engine().begin() as c:                # used again: its 20 days start over
+        c.execute(update(db.query_log).where(db.query_log.c.id == log_id).values(last_used_at=db.now()))
     return dict(r.trace)
 
 

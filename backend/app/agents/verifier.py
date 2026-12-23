@@ -17,6 +17,7 @@ import re
 
 from ..config import settings
 from ..retrieval import models
+from ..retrieval.parent import full_text
 
 _UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
                                        "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
@@ -119,6 +120,18 @@ def _is_meta(sentence: str) -> bool:
                                 "not in the documents", "passages do not", "documents do not", "not specified"))
 
 
+def _match_scores(sentence: str, pool: list[dict]) -> list[float]:
+    """How well each cited passage backs the sentence. The text around a passage (parent context) counts as well,
+    because the AI writer has read it; it is scored apart, so a long passage is never cut off by the model's limit."""
+    if not pool:
+        return []
+    pieces = [(k, t) for k, p in enumerate(pool) for t in (p["text"], p.get("before"), p.get("after")) if t]
+    best = [-99.0] * len(pool)
+    for (k, _), sc in zip(pieces, models.rerank_scores(sentence, [t for _, t in pieces])):
+        best[k] = max(best[k], sc)
+    return best
+
+
 def verify_local(answer: str, passages: list[dict], question: str = "", profile: str = "") -> dict:
     own = numbers_in(profile)          # the founder's own figures, allowed only next to "your" ("your team of 4")
     asked = numbers_in(question) if _WH.match(question) else set()
@@ -136,12 +149,12 @@ def verify_local(answer: str, passages: list[dict], question: str = "", profile:
             n_cited += 1
         pool_ids = valid or list(range(1, len(passages) + 1))
         pool = [passages[i - 1] for i in pool_ids]
-        scores = models.rerank_scores(clean, [p["text"] for p in pool]) if pool else []
+        scores = _match_scores(clean, pool)
         best = max(scores) if scores else -99.0
         best_p = pool_ids[scores.index(best)] if scores else None
         nums = numbers_in(_claim_text(clean)) - asked - (own if re.search(r"\byour\b|آپ", clean, re.I) else set())
         # the title and section count too: "Companies Act, 2017" is often only in the title
-        src_nums = set().union(*(numbers_in(f'{p.get("title") or ""} \n {p.get("section") or ""} \n {p["text"]}')
+        src_nums = set().union(*(numbers_in(f'{p.get("title") or ""} \n {p.get("section") or ""} \n {full_text(p)}')
                                  for p in pool)) if pool else set()
         missing = sorted(n for n in nums if n not in src_nums)
         results.append({"sentence": clean, "citations": valid, "invalid_citations": [c for c in cites if c not in valid],

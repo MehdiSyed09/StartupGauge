@@ -25,16 +25,19 @@ def rrf(lists: list[list[tuple[int, float]]], k: int) -> list[tuple[int, float]]
 
 def retrieve(query: str, domains: list[str] | None = None, k_final: int | None = None,
              rerank_query: str | None = None, rerank_depth: int | None = None,
-             dense_only: bool = False) -> tuple[list[dict], dict]:
+             dense_only: bool = False, prefer: list[str] | None = None,
+             keywords: bool | None = None) -> tuple[list[dict], dict]:
     """dense_only: used for Urdu questions when no AI model can translate them. The multilingual
     embedding matches Urdu to English text by meaning; the keyword index and the English reranker
-    are skipped, and the score shown is the meaning-similarity on the reranker's scale."""
+    are skipped, and the score shown is the meaning-similarity on the reranker's scale.
+    prefer: the router's agents; their passages get ROUTE_BONUS in the ranking (the shown score stays as it is).
+    keywords: True adds the keyword search for this call, whatever SEARCH_MODE says."""
     k_final = k_final or settings.top_k_final
     t0 = time.time()
     qvec = models.embed_query(query)
     t1 = time.time()
     dense = INDEX.dense_search(qvec, settings.top_k_dense, domains)
-    use_keywords = not dense_only and settings.search_mode != "semantic"
+    use_keywords = not dense_only and (settings.search_mode != "semantic" if keywords is None else keywords)
     kw = INDEX.keyword_search(query, settings.top_k_bm25, domains) if use_keywords else []
     t2 = time.time()
     fused = rrf([dense, kw], settings.rrf_k)[: rerank_depth or settings.top_k_rerank]
@@ -54,7 +57,9 @@ def retrieve(query: str, domains: list[str] | None = None, k_final: int | None =
                       "rerank": round(lg, 3), "rrf": round(fscore, 5),
                       "dense_rank": dense_rank.get(idx), "bm25_rank": kw_rank.get(idx),
                       "dense_sim": round(dense_sim.get(idx, 0.0), 4)})
-    cands.sort(key=lambda c: (-c["rerank"], c["idx"]))        # stable tie-break -> same input, same output
+    liked = set(prefer or [])
+    bonus = lambda c: settings.route_bonus if liked & set(INDEX.rows[c["idx"]].get("domains") or [c["domain"]]) else 0.0  # noqa: E731
+    cands.sort(key=lambda c: (-c["rerank"] - bonus(c), c["idx"]))        # stable tie-break -> same input, same output
     picked, per_doc = [], {}
     for c in cands:
         if per_doc.get(c["doc_id"], 0) >= settings.max_chunks_per_doc:

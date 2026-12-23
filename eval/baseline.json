@@ -1,0 +1,15 @@
+{
+ "note": "Accepted scores of the 60-question test set. A run below a minimum fails the quality gate. Runs before 'since' were made before the gate existed and are not judged.",
+ "since": "2026-12-22",
+ "retriever": {
+  "hit@1": {"min": 0.70}, "hit@6": {"min": 0.88}, "mrr": {"min": 0.79}, "ndcg@6": {"min": 0.83}, "routing_accuracy": {"min": 0.94}
+ },
+ "generator_offline": {
+  "key_fact_correctness": {"min": 0.60}, "citation_precision": {"min": 0.58},
+  "answer_rate_in_scope": {"min": 0.92}, "refusal_rate_out_of_scope": {"min": 0.80}
+ },
+ "generator_ai": {
+  "key_fact_correctness": {"min": 0.82}, "citation_precision": {"min": 0.68},
+  "answer_rate_in_scope": {"min": 0.90}, "refusal_rate_out_of_scope": {"min": 0.80}
+ }
+}

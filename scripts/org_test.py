@@ -65,8 +65,8 @@ def wait_ready(c, fid: str, secs: int = 180) -> dict:
     return f or {}
 
 
-def ask(c, q: str) -> dict:
-    r = c.post("/api/ask", json={"question": q, "mode": "offline", "use_profile": False})
+def ask(c, q: str, mode: str = "offline") -> dict:
+    r = c.post("/api/ask", json={"question": q, "mode": mode, "use_profile": False}, timeout=180)
     return r.json() if r.status_code == 200 else {"error": r.text, "sources": [], "agents": [], "answer": ""}
 
 
@@ -163,6 +163,12 @@ def main() -> int:
     check("another organization never gets the first organization's file", not org_cited(rb)
           and "Zara" not in rb.get("answer", "") and not any(s["domain"] == "org" for s in rb.get("sources", [])),
           rb.get("answer", "")[:160])
+    ONCALL = "Who does escalation go to if the on-call engineer does not respond?"
+    dm, do = ask(mem, ONCALL, "research_offline"), ask(other, ONCALL, "research_offline")
+    check("deep research uses the organization's own file", "Zara" in dm.get("answer", ""), dm.get("answer", "")[:160])
+    check("...is never reused for others", sql("select personalised from query_log where request_id=?", (dm.get("request_id"),)) == [(1,)])
+    check("...and another organization's research never sees it", "Zara" not in do.get("answer", "")
+          and not any(s["domain"] == "org" for s in do.get("sources", [])), do.get("answer", "")[:160])
     ob = other.post("/api/workspace/files", files={"file": ("kitchen.txt", OTHER.encode(), "text/plain")})
     wait_ready(other, ob.json().get("id"))
     ra = ask(mem, "Who approves new recipes before they go on the menu?")
@@ -177,7 +183,7 @@ def main() -> int:
 
     T.area("Who sees what")
     for path in ("/api/experiments", "/api/eval/runs", "/api/console/summary", "/api/console/org-documents",
-                 "/api/settings", "/api/quality/examples"):
+                 "/api/settings", "/api/quality/examples", "/api/monitor", "/api/lab?q=hello"):
         check(f"organization admin gets 403 for {path}", adm.get(path).status_code == 403, adm.get(path).status_code)
     check("member gets 403 for the quality page", mem.get("/api/quality").status_code == 403)
     check("member gets 403 for analytics", mem.get("/api/analytics").status_code == 403)

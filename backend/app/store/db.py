@@ -122,6 +122,7 @@ query_log = Table(
     Column("q_embedding", LargeBinary),
     Column("personalised", Boolean, default=False),       # tailored answers are never reused for others
     Column("workspace_id", String(36), index=True, nullable=True),   # the organization the question was asked in
+    Column("last_used_at", String(32), nullable=True),    # last time the answer cache reused this answer (cache expiry)
     Column("route", String(16), nullable=True),           # in_scope | greeting | out_of_scope | live_data | unsafe | blocked
 )
 

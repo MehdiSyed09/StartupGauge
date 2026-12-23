@@ -30,6 +30,14 @@ from .metrics import is_relevant, percentile, retrieval_metrics, summarize
 GOLD = Path(settings.eval_dir) / "gold.jsonl"
 REPORTS = Path(settings.eval_dir) / "reports"
 _RUNNING = {"active": False, "progress": 0, "total": 0, "started": None}
+QUIET_S = 120                   # the automatic weekly run waits until nobody asked anything for this long
+_last_question = 0.0
+
+
+def someone_is_asking() -> None:
+    """Called for every real question, so that the automatic run never slows the app down while it is in use."""
+    global _last_question
+    _last_question = time.time()
 
 
 def load_gold() -> list[dict]:
@@ -43,14 +51,13 @@ def status() -> dict:
 
 
 def routed_retrieval(q: str) -> tuple[list[dict], list[str]]:
+    """The same steps as the live app: expand, route, search all documents with the router's nudge, assign agents."""
+    from ..agents.evidence import assign, find
     from ..retrieval.expand import expand
-    q = expand(q)                      # same query expansion as the live app
-    r = route(q)
-    ps = []
-    for a in r["agents"]:
-        ps += retrieve(q, [a])[0]
-    ps.sort(key=lambda p: -p["rerank"])
-    return ps[: settings.top_k_final], r["agents"]
+    e = expand(q)
+    routed = route(e)["agents"]
+    ps, _ = find(e, None, routed)
+    return ps, list(assign(ps, routed)) or routed
 
 
 def sample_gold(n: int) -> list[dict]:
@@ -74,6 +81,8 @@ async def run_eval(trigger: str = "manual", limit: int | None = None, retrieval_
     judge_ok = settings.eval_use_llm_judge and bool(CHAIN.configured()) and not retrieval_only
     try:
         for n, g in enumerate(gold, start=1):
+            while trigger in ("weekly", "catch-up") and time.time() - _last_question < QUIET_S:
+                await asyncio.sleep(3)
             row = {"id": g["id"], "question": g["question"], "domain": g.get("domain"),
                    "answerable": g.get("answerable", True)}
             ts = time.time()
@@ -92,6 +101,7 @@ async def run_eval(trigger: str = "manual", limit: int | None = None, retrieval_
                 res = await orchestrator.answer(g["question"], use_cache=False, log=False)
                 row.update({"answer": res["answer"], "abstained": res["not_found"], "provider": res["provider"],
                             "degraded": res["degraded"], "confidence": res["confidence"],
+                            "confidence_label": res["confidence_label"],
                             "latency_ms": res["timings"]["total_ms"]})
                 if row["answerable"]:
                     row["abstention_correct"] = float(not res["not_found"])
@@ -151,6 +161,10 @@ async def run_eval(trigger: str = "manual", limit: int | None = None, retrieval_
             "latency_p50_ms": percentile([r.get("latency_ms") for r in rows], 0.5),
             "latency_p95_ms": percentile([r.get("latency_ms") for r in rows], 0.95),
         }
+        # is the confidence label honest? answers marked High should be right more often than Medium, and Medium than Low
+        m["calibration"] = {lab: {"answers": len(x), "key_facts": summarize([r["key_fact_score"] for r in x])}
+                            for lab in ("High", "Medium", "Low")
+                            if (x := [r for r in ans if r.get("confidence_label") == lab and r.get("key_fact_score") is not None])}
         provs = [r.get("provider") for r in rows]
         m["generator"]["providers"] = {p: provs.count(p) for p in set(provs)}
     report = {"metrics": m, "rows": rows, "params": settings.scaling_params(),

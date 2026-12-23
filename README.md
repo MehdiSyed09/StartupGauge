@@ -12,11 +12,11 @@ source of every fact, and helps with finding investors and building a pitch deck
 | Frontend | React 18 + TypeScript + JavaScript (Vite), navy and teal theme from the poster |
 | Backend | Python FastAPI |
 | Database | SQLite by default, PostgreSQL + pgvector optional |
-| Search | query routing (5 routes), then multilingual-e5-small semantic search (English, Urdu, Roman Urdu) + cross-encoder reranker, FAISS Flat (HNSW switchable), one index per agent |
-| Agents | router + 6 specialists with personas + synthesizer + verifier |
+| Search | query routing (5 routes), then multilingual-e5-small semantic search (English, Urdu, Roman Urdu) + cross-encoder reranker, FAISS Flat (HNSW switchable), router as a hint, two-part questions, knowledge escalation, parent context (docs/ADVANCED_RAG.md) |
+| Agents | router + 6 specialists with personas + synthesizer + verifier + deep research agent |
 | AI writers | Gemini, then Groq, then Qwen 2.5 on the laptop (Ollama), then offline extracts |
 | Accounts | email and password, Google, demo; onboarding profile; account and privacy options |
-| Evaluation | 60 test questions + 20 Urdu + 20 paraphrases, retriever and generator metrics, weekly runs, experiments |
+| Evaluation | 60 test questions + 20 Urdu + 20 paraphrases + 301 machine-written, quality gate and drift monitor, retriever and generator metrics, weekly runs, experiments |
 
 ---
 
@@ -62,11 +62,11 @@ Real emails (verification, reset, invites): put a Gmail address and a Gmail app 
 | Language button | every page in Urdu, right to left; emails in the chosen language |
 | Analytics, Console | workspace charts with CSV; super admin console with users, workspaces, plans, blocked words, audit log |
 | My startup | "What applies to me" checklist with the passage behind each item, questions to ask next |
-| Ask | chats with memory; each answer shows agents, confidence, sources, fact check and reasoning |
+| Ask | chats with memory; each answer shows agents, confidence, sources with the used sentences marked, fact check and reasoning; Deep research writes a cited report |
 | Guides | finding investors in Pakistan, pitch deck, investor questions, market research |
 | Account | details, password, two-step verification, devices, activity, preferences, download my data, clear history, delete account |
 | Admin (organization admin) | Team and invites, Organization documents, Question quality for the team, Analytics, Plans, Workspace settings |
-| Super admin | Console (create an organization and invite its admin), Question quality for every organization (teach the router, re-check, re-index everyone), Knowledge base, Evaluation, Experiments, System, Users and roles |
+| Super admin | Console (create an organization and invite its admin), Question quality for every organization (teach the router, re-check, re-index everyone), Model health, RAG lab, Knowledge base, Evaluation, Experiments, System, Users and roles |
 
 A good story for the viva: sign up as a wearables startup (like Whoop or Fitbit) in Lahore that imports
 parts and collects health data. The checklist then shows PTA approval for wireless devices, DRAP medical

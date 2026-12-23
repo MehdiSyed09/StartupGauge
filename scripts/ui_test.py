@@ -83,7 +83,7 @@ def main() -> int:
 
     pages = [("ask", "#/ask"), ("my_startup", "#/startup"), ("files", "#/files"), ("guides", "#/guides"),
              ("team", "#/team"), ("plans", "#/plans"), ("workspace_settings", "#/wsettings"), ("analytics", "#/analytics"),
-             ("profile", "#/profile"), ("account", "#/account"), ("console", "#/console"), ("quality", "#/quality"), ("terms", "#/terms"),
+             ("profile", "#/profile"), ("account", "#/account"), ("console", "#/console"), ("quality", "#/quality"), ("lab", "#/lab"), ("health", "#/health"), ("terms", "#/terms"),
              ("privacy", "#/privacy")]
     ok, problems = True, []
     with sync_playwright() as p:

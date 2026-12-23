@@ -1,0 +1,4 @@
+﻿Question set,Questions,Right passage first,Right passage in top 6,MRR,Right agent,Key facts in context
+Hand-checked questions,50,0.74 to 0.74,0.90 to 0.92,0.82 to 0.82,0.98 to 1.00,0.90 to 0.95
+Same questions in Roman Urdu,50,0.58 to 0.56,0.82 to 0.82,0.68 to 0.67,0.98 to 1.00,0.85 to 0.90
+"Machine-written, held out",150,0.71 to 0.83,0.75 to 0.95,0.72 to 0.88,0.77 to 0.97,0.74 to 0.93

@@ -11,30 +11,30 @@ Retriever, latest run:
 |---|---|
 | hit@1 | 0.74 |
 | hit@3 | 0.9 |
-| hit@6 | 0.9 |
-| recall@6 | 0.9 |
-| precision@6 | 0.366 |
-| mrr | 0.817 |
-| ndcg@6 | 0.853 |
-| routing_accuracy | 0.98 |
+| hit@6 | 0.92 |
+| recall@6 | 0.92 |
+| precision@6 | 0.352 |
+| mrr | 0.825 |
+| ndcg@6 | 0.872 |
+| routing_accuracy | 1 |
 | global_hit@6_no_router | 0.92 |
-| retrieval_p50_ms | 2,735 |
-| retrieval_p95_ms | 5,378 |
+| retrieval_p50_ms | 797 |
+| retrieval_p95_ms | 4,222 |
 
-Generator, latest full run (cli, providers: offline 51, none 9):
+Generator, latest full run (final, providers: offline 51, none 9):
 
 | Metric | Value |
 |---|---|
 | faithfulness | 1 |
-| key_fact_correctness | 0.646 |
+| key_fact_correctness | 0.66 |
 | llm_judge_correctness | n/a |
-| answer_relevancy | 0.853 |
-| citation_precision | 0.575 |
+| answer_relevancy | 0.855 |
+| citation_precision | 0.609 |
 | answer_rate_in_scope | 0.98 |
 | refusal_rate_out_of_scope | 0.9 |
 | degraded_rate | 0 |
-| latency_p50_ms | 2,398 |
-| latency_p95_ms | 4,984 |
+| latency_p50_ms | 1,215 |
+| latency_p95_ms | 5,574 |
 
 The generator rows above come from the offline answerer, because this run had no Gemini or Groq key. Run `Run_Evaluation.bat` after adding keys to measure the AI-written answers, including the LLM-judge score.
 
@@ -44,12 +44,12 @@ The generator rows above come from the offline answerer, because this run had no
 |---|---|---|
 | Hit@1 | 0.76 | 0.74 |
 | Hit@3 | 0.92 | 0.9 |
-| Hit@6 | 0.94 | 0.9 |
-| MRR | 0.838 | 0.817 |
-| nDCG@6 | 0.879 | 0.853 |
-| Routing accuracy | 0.98 | 0.98 |
+| Hit@6 | 0.94 | 0.92 |
+| MRR | 0.838 | 0.825 |
+| nDCG@6 | 0.879 | 0.872 |
+| Routing accuracy | 0.98 | 1 |
 | Faithfulness (offline) | 1 | 1 |
-| Key-fact correctness (offline) | 0.523 | 0.646 |
+| Key-fact correctness (offline) | 0.523 | 0.66 |
 | Refusal out of scope | 0.9 | 0.9 |
 
 **Every evaluation run**
@@ -63,12 +63,39 @@ The generator rows above come from the offline answerer, because this run had no
 | 0005 | upgrade-final | 60 | none 9, offline 51 | 0.94 | 0.842 | 0.98 | 0.604 | n/a | 0.9 |
 | 0006 | catch-up | 60 | none 9, offline 51 | 0.94 | 0.842 | 0.98 | 0.604 | n/a | 0.9 |
 | 0007 | cli | 60 | offline 51, none 9 | 0.9 | 0.817 | 1 | 0.646 | n/a | 0.9 |
+| 0007 | catch-up | 60 | none 9, offline 51 | 0.9 | 0.817 | 1 | 0.646 | n/a | 0.9 |
+| 0008 | final | 60 | offline 51, none 9 | 0.92 | 0.825 | 1 | 0.66 | n/a | 0.9 |
 
 In the local-qwen run the only AI model was Qwen 2.5 3B, so it also acted as the judge of its own answers; with Gemini and Groq both set, a different model always judges.
 
 Metric definitions: `backend/app/evaluation/metrics.py`.
 
-## 2. Flat vs IVF-Flat vs HNSW
+## 2. Evidence-led search, two-part questions and parent context (December 2026)
+
+**Question.** Does searching all documents, with the router only nudging, find more than letting the router decide?
+
+**Method.** Same questions, same index and models, no AI. Before = the router's agents only. After = all documents with a small bonus for the router's agents, plus the text around the two best passages. The bonus was chosen on 151 machine-written questions; the held-out 150 were not used for tuning.
+
+**Result.** On the held-out questions the right passage is in the top 6 for 0.95 instead of 0.75. For messages with two questions, evidence for BOTH parts is found in 75% instead of 5% (40 messages). The machine-written questions were each made from one passage and have not been reviewed by a person.
+
+**One question per message (before to after)**
+
+| Question set | Questions | Right passage first | Right passage in top 6 | MRR | Right agent | Key facts in context |
+|---|---|---|---|---|---|---|
+| Hand-checked questions | 50 | 0.74 to 0.74 | 0.90 to 0.92 | 0.82 to 0.82 | 0.98 to 1.00 | 0.90 to 0.95 |
+| Same questions in Roman Urdu | 50 | 0.58 to 0.56 | 0.82 to 0.82 | 0.68 to 0.67 | 0.98 to 1.00 | 0.85 to 0.90 |
+| Machine-written, held out | 150 | 0.71 to 0.83 | 0.75 to 0.95 | 0.72 to 0.88 | 0.77 to 0.97 | 0.74 to 0.93 |
+
+**Two questions in one message**
+
+| Design | Messages | Evidence for both parts | Evidence for a part |
+|---|---|---|---|
+| Before | 40 | 0.05 | 0.425 |
+| After | 40 | 0.75 | 0.875 |
+
+Run on 2026-12-23T00:19:42.
+
+## 3. Flat vs IVF-Flat vs HNSW
 
 **Question.** Which vector index should StartupGauge use, and when should it change as documents are added?
 
@@ -109,7 +136,7 @@ Notes:
 
 Run on 2026-10-28T08:33:50.
 
-## 3. Statistical significance (± and tests)
+## 4. Statistical significance (± and tests)
 
 **Question.** Are the gains from our knowledge base real or luck? What is the margin of error (±) on each result?
 
@@ -154,7 +181,7 @@ Notes:
 
 - Data: eval/experiments/statistics.json (scripts/stat_eval.py). Precision = correct answers among answered; recall = correct among answerable; accuracy counts a refused out-of-scope question as correct.
 
-## 4. Ground-truth relevance matrix and RAG performance
+## 5. Ground-truth relevance matrix and RAG performance
 
 **Question.** How relevant are the retrieved passages, how accurate are the answers, and do FAISS Flat and FAISS HNSW indexing change retrieval quality?
 
@@ -255,7 +282,7 @@ Notes:
 
 Run on 2026-11-24T20:06:44.
 
-## 5. Multi-route query routing (greeting, off-topic, live data, unlawful)
+## 6. Multi-route query routing (greeting, off-topic, live data, unlawful)
 
 **Question.** Can the assistant tell a startup question from a greeting, an unrelated question ("prices of vegetables"), a request for live data or an unlawful request, before searching the documents?
 
@@ -354,7 +381,7 @@ Notes:
 
 Run on 2026-11-29T04:20:58.
 
-## 6. Vector database comparison
+## 7. Vector database comparison
 
 **Question.** Should StartupGauge store its vectors in Pinecone, ChromaDB, pgvector or something else?
 
@@ -380,7 +407,7 @@ Notes:
 
 Run on 2026-10-28T08:34:08.
 
-## 7. Semantic vs fixed-size chunking (English and Roman Urdu)
+## 8. Semantic vs fixed-size chunking (English and Roman Urdu)
 
 **Question.** Does cutting passages where the topic changes (semantic chunking) find the right passage more often than cutting every 220 words, in English and in Roman Urdu?
 
@@ -436,7 +463,7 @@ Notes:
 
 Run on 2026-11-24T21:41:46.
 
-## 8. Top-3 vs top-6 and consistency
+## 9. Top-3 vs top-6 and consistency
 
 **Question.** Sir's observation: one view showed 3 results and another 6 ('upar 3, neeche 6'). Are results inconsistent?
 
@@ -493,7 +520,7 @@ Notes:
 
 Run on 2026-10-28T08:21:40.
 
-## 9. Multilingual embeddings (English and Urdu)
+## 10. Multilingual embeddings (English and Urdu)
 
 **Question.** Does switching from an English-only embedding model to a multilingual one help Urdu questions without hurting English?
 
@@ -554,7 +581,7 @@ Notes:
 
 Run on 2026-10-28T08:48:08.
 
-## 10. Semantic-only vs hybrid search (English and Roman Urdu)
+## 11. Semantic-only vs hybrid search (English and Roman Urdu)
 
 **Question.** Does searching by meaning alone find the right passage as well as meaning plus keywords?
 
@@ -590,7 +617,7 @@ Notes:
 
 Run on 2026-11-28T23:12:25.
 
-## 11. Roman Urdu glossary in query expansion
+## 12. Roman Urdu glossary in query expansion
 
 **Question.** Offline there is no AI model to translate Roman Urdu. Does adding the English meaning of common Roman Urdu words to the search query find the right passage more often?
 
@@ -623,7 +650,7 @@ Notes:
 
 Run on 2026-11-29T04:11:12.
 
-## 12. With vs without context
+## 13. With vs without context
 
 **Question.** How much do the retrieved documents improve answers compared with the same model answering from memory?
 
@@ -667,7 +694,7 @@ Notes:
 
 Run on 2026-10-28T10:00:28.
 
-## 13. Local model (Qwen through Ollama)
+## 14. Local model (Qwen through Ollama)
 
 **Question.** Can StartupGauge keep answering with a model on the laptop when Gemini and Groq are unavailable?
 
@@ -703,7 +730,7 @@ Notes:
 
 Run on 2026-10-28T10:00:28.
 
-## 14. Which search parts matter
+## 15. Which search parts matter
 
 **Question.** Do we need keyword search (BM25) and the reranker, or is meaning search with embeddings enough?
 

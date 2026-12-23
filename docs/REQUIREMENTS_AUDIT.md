@@ -80,6 +80,17 @@ Not done by us (team tasks from step 1): the GitHub organisation, Neon account a
 a native Urdu speaker's check of the translations; a test by someone outside the team. (Screenshots of every page in both
 languages are now in `docs/screenshots/`.)
 
+## Meeting notes checked again (22 December 2026)
+
+| # | Requirement | Status | Where | Proof |
+|---|---|---|---|---|
+| 52 | Contextual retrieval | Done | `retrieval/parent.py` | `docs/ADVANCED_RAG.md` section 3 (key facts in context) |
+| 53 | Knowledge escalation before giving up | Done | `agents/orchestrator.py: _escalate` | smoke test 15; `docs/ADVANCED_RAG.md` section 3 |
+| 54 | Deep research agent | Done, English quality checked by hand on one topic only | `agents/research.py`, Ask page | smoke test 16 |
+| 55 | Decision weightage | Done (shown per source, not used for ranking) | `retrieval/authority.py` | `docs/ADVANCED_RAG.md` section 4 |
+| 56 | Deviation: detect, analyse, refine, revalidate | Done; "retrain" means teaching the router and adding documents, no model weights are trained | `evaluation/monitor.py`, Model health page | smoke test 17 |
+| 57 | Cache removal after 10 to 20 days | Done (20 unused days) | `config.py: cache_expiry_days` | smoke test 17 |
+
 ## Tests you can re-run
 
 | Script | What it checks | Result now |

@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import module1_test as T
 a,email=T.new_account(secrets.token_hex(3),"Audit"); a.post("/api/workspaces", json={"name": "NovaCanvas by Manahil", "plan": "team"})
 con=sqlite3.connect(T.DB); con.execute("update users set role='admin' where email=?",(email,)); con.commit(); con.close()
-PAGES=["ask","startup","files","guides","team","plans","account","analytics","quality","docs","users","console","system","experiments","eval"]
+PAGES=["ask","startup","files","guides","team","plans","account","analytics","quality","lab","health","docs","users","console","system","experiments","eval"]
 CHECK="""() => {
  const W=document.documentElement.clientWidth, out=[];
  if (document.documentElement.scrollWidth>W+1) out.push('PAGE_HSCROLL '+document.documentElement.scrollWidth+'>'+W);
@@ -47,5 +47,5 @@ with sync_playwright() as p:
 con=sqlite3.connect(T.DB); con.execute("delete from users where email=?",(email,)); con.commit(); con.close()
 bad={k:v for k,v in res.items() if v}
 for k,v in bad.items(): print("FAIL", k, v)
-print(f"{'0 failed' if not bad else str(len(bad))+' failed'}  (16 pages x 4 widths x 2 themes)")
+print(f"{'0 failed' if not bad else str(len(bad))+' failed'}  (18 pages x 4 widths x 2 themes)")
 sys.exit(1 if bad else 0)
