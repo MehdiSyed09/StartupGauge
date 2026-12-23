@@ -169,7 +169,7 @@ def main() -> int:
 
     print("9. Rate limit on sign-in attempts")
     z = httpx.Client(base_url=URL, timeout=60)
-    seen = [z.post("/api/auth/signin", json={"email": "nobody@example.com", "password": "x1234567"}).status_code for _ in range(120)]
+    seen = [z.post("/api/auth/signin", json={"email": "nobody@example.com", "password": "x1234567"}).status_code for _ in range(160)]     # the tests run with a limit of 150
     check("too many attempts get 429", 429 in seen, f"first 429 after {seen.index(429) + 1 if 429 in seen else 'none'} tries")
 
     print(f"\n{len(PASS)} passed, {len(FAIL)} failed")

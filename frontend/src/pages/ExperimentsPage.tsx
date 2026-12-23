@@ -26,7 +26,7 @@ function downloadCsv(name: string, t: Table) {
 
 function cell(v: string | number | null) {
   if (v === null || v === undefined) return "n/a";
-  if (typeof v === "number") return Number.isInteger(v) ? v.toLocaleString() : v.toFixed(3);
+  if (typeof v === "number") return Number.isInteger(v) ? v.toLocaleString("en-GB") : v.toFixed(Math.abs(v) >= 10 ? 1 : 3);
   return v;
 }
 
@@ -50,7 +50,7 @@ export function ExperimentsPage() {
   return (
     <div className="page">
       <div className="page-head">
-        <div><h1>Experiments</h1><p>Each comparison was run on this knowledge base; "How" says which questions were used. Every table can be downloaded as CSV for Excel, and Export_Results.bat saves all of them to eval\results_csv.</p></div>
+        <div><h1>Experiments</h1><p>What was tried on this knowledge base, how, and what it showed. Every table can be downloaded for Excel.</p></div>
       </div>
       {list.length === 0 ? <div className="card">No experiment results yet. Run Run_Experiments.bat once.</div> : (
         <div className="settings-grid">

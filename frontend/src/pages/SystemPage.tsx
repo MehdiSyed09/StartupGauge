@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
+import { formatDate } from "../lib/format.js";
 import { DomainChip, Spinner } from "../components/ui";
 import type { Health } from "../types";
 
@@ -90,8 +91,8 @@ export function SystemPage() {
             {health?.providers.map((p, i) => (
               <tr key={p.provider}>
                 <td style={{ width: 28 }}><b>{i + 1}</b></td>
-                <td><b style={{ textTransform: "capitalize" }}>{p.provider}</b><div className="muted small">{p.models.join(", ")}</div>
-                  {p.last_error && <div className="bad small">Last error: {p.last_error}</div>}</td>
+                <td><b style={{ textTransform: "capitalize" }}>{p.provider}</b><div className="muted small wrap">{p.models.join(", ")}</div>
+                  {p.last_error && <div className="bad small wrap">Last error: {p.last_error}</div>}</td>
                 <td><span className={`badge ${p.status === "ready" ? "b-High" : p.status === "no key" ? "b-Not" : "b-Medium"}`}>{p.status}</span></td>
               </tr>
             ))}
@@ -119,7 +120,7 @@ export function SystemPage() {
         <div className="card">
           <h2>Knowledge base</h2>
           {health && <>
-            <p className="small">{health.index.documents} documents · {health.index.chunks.toLocaleString()} passages · storage: <b>{health.index.vector_store}</b> · version <code>{health.index.version}</code></p>
+            <p className="small">{health.index.documents} documents · {health.index.chunks.toLocaleString("en-GB")} passages · storage: <b>{health.index.vector_store}</b> · version <code>{health.index.version}</code></p>
             <div className="row">{Object.entries(health.index.by_domain).map(([d, n]) => <span key={d}><DomainChip domain={d} /> <span className="small">{n}</span></span>)}</div>
           </>}
           {idx && <div style={{ marginTop: 12 }}>
@@ -141,7 +142,7 @@ export function SystemPage() {
           <div style={{ maxHeight: 260, overflow: "auto" }}>
             <table><tbody>
               {s && Object.entries(s.params).map(([k, v]) => (
-                <tr key={k}><td><code>{k}</code><div className="muted small">{PARAM_HELP[k]}</div></td><td><b>{v}</b></td></tr>
+                <tr key={k}><td className="wrap">{PARAM_HELP[k] ?? k}<div className="muted small"><code>{k}</code></div></td><td><b>{v}</b></td></tr>
               ))}
             </tbody></table>
           </div>
@@ -155,7 +156,7 @@ export function SystemPage() {
           <table>
             <thead><tr><th>When</th><th>Action</th><th>Detail</th><th>User</th></tr></thead>
             <tbody>{audit.map((a) => (
-              <tr key={a.id}><td className="small muted">{new Date(a.at).toLocaleString()}</td><td><code>{a.action}</code></td>
+              <tr key={a.id}><td className="small muted">{formatDate(a.at)}</td><td><code>{a.action}</code></td>
                 <td className="small">{a.detail}</td><td className="small muted">{a.user_id ? a.user_id.slice(0, 8) : ""}</td></tr>
             ))}</tbody>
           </table>
@@ -170,7 +171,7 @@ export function SystemPage() {
           <tbody>
             {logs.map((l) => (
               <tr key={l.id}>
-                <td className="small muted">{new Date(l.created_at).toLocaleString()}</td>
+                <td className="small muted">{formatDate(l.created_at)}</td>
                 <td>{l.question}</td>
                 <td>{(l.agents ?? []).map((a) => <DomainChip key={a} domain={a} />)}</td>
                 <td className="small">{l.abstained ? "not found" : `${l.confidence_label} ${Math.round(l.confidence * 100)}%`}</td>

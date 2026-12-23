@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 // Small formatting helpers (plain JavaScript, used by the TypeScript pages).
 
 /** "2026-10-28T06:10:00" -> "28 Oct 2026, 06:10" */
@@ -12,10 +13,10 @@ export function formatDate(iso) {
 export function timeAgo(iso) {
   if (!iso) return "";
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  if (s < 172800) return "yesterday";
+  if (s < 60) return t("just now");
+  if (s < 3600) return t("{n} min ago", { n: Math.floor(s / 60) });
+  if (s < 86400) return t("{n} h ago", { n: Math.floor(s / 3600) });
+  if (s < 172800) return t("yesterday");
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
 

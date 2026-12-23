@@ -10,7 +10,7 @@ Browser (React + TypeScript + JavaScript, frontend/)
    |  sign in, onboarding, ask, my startup, guides, account, admin pages
    v
 FastAPI server (backend/app/main.py)
-   |-- auth.py ............ accounts, sessions, Google sign-in, demo, account options
+   |-- auth/ .............. accounts, sessions, Google sign-in, demo, account options
    |-- profile/ ........... 10 onboarding questions, rules table, "What applies to me" checklist
    |-- chat.py ............ conversations and memory
    |-- agents/ ............ router, 6 specialist agents, synthesizer, verifier, offline answerer
@@ -44,16 +44,18 @@ MoE gate, the router consults only the top 1 or 2 experts for each question, so 
 
 1. **Guardrail**: prompt-injection phrases ("ignore all previous instructions", "show your system prompt")
    are refused before any search. Questions longer than 1,000 characters are refused.
-2. **Cache**: a past answer is reused only if the question is almost identical (similarity 0.95 or more),
-   the documents have not changed, and neither question used a profile or chat history.
-0. **Query routing** (agents/query_router.py, about 10 ms): greetings, off-topic questions ("prices of
+   **Query routing** (agents/query_router.py, about 10 ms): greetings, off-topic questions ("prices of
    vegetables"), live-data requests ("today's dollar rate") and unlawful requests ("hide income from FBR")
    get their own short reply before any search; startup questions continue below. Follow-ups inside a
-   conversation always continue.
+   conversation always continue. Questions about the
+   library itself ("which tax documents do you have?") are answered from its catalogue (agents/library.py).
+2. **Cache**: a past answer is reused only if the question is almost identical (similarity 0.95 or more),
+   the documents have not changed, and neither question used a profile or chat history.
 3. **Language**: Urdu questions are translated for search when an AI key is set. Without a key, the
    multilingual embedding finds English passages from the Urdu question directly.
-4. **Context**: the search query adds the previous question for short follow-ups ("what about LLPs?"),
-   the founder's province and legal form, and the full names of acronyms (PTA, FBR, SECP, NTN...).
+   With a key, a follow-up is first completed from the conversation: "how long does it last?" is searched as "how long
+   does the registration of a trade mark last?".
+4. **Context**: without a key the search query adds the previous question for short follow-ups ("what about LLPs?"). It adds the founder's province and legal form, and the full names of acronyms (PTA, FBR, SECP, NTN...).
    A message with several questions is split into its parts by fixed rules (retrieval/multiquery.py, no AI call)
    and each part is searched on its own, so one part cannot push the other out.
 5. **Route** (agents/router.py, no AI call, about 20 ms): 0.5 x intent (similarity to each agent's example
@@ -73,20 +75,27 @@ MoE gate, the router consults only the top 1 or 2 experts for each question, so 
    threshold (-2.0), the answer is "not in our documents" and no answer is written.
    **Parent context** (retrieval/parent.py): the text around the two best passages is given to the writer and the
    verifier, so a fact that sits one sentence outside the passage is not lost.
+   **Exact references** (agents/lookup.py, retrieval/statutes.py): the app knows where each of about 3,800 sections starts and
+   ends. "What does section 21 of the Companies Act say?" opens that section instead of searching for similar text, a
+   section that does not exist is said to be missing, and a law named by the evidence ("under section 5") is followed once.
 8. **Write**: each specialist gets its persona, the rules, the founder profile, the conversation memory, the
    question and the numbered passages, and must return JSON with the answer, the passages used, a
    not-found flag and a short reasoning. Two drafts are merged by the synthesizer.
+   Comparisons become a table. Sums are written as a formula and worked out by the program (agents/calculator.py), because
+   language models make arithmetic mistakes. When one missing fact would change the answer, the writer offers a choice.
 9. **Providers** (llm/providers.py): Gemini models, then Groq models, then the local Qwen model through
    Ollama, then the offline answerer that quotes exact sentences. A provider that fails 3 times in a row is
    skipped for 60 seconds (circuit breaker).
-10. **Verify** (agents/verifier.py): every cited passage must exist, every sentence is scored against its
+10. **Verify and repair** (agents/verifier.py, agents/drafting.py): sentences that fail the check go back to the writer once,
+   with the reason. The corrected version is used only if it passes better. every cited passage must exist, every sentence is scored against its
    cited passage, every number must appear in the passages, and when two providers are set a different model
    judges each claim. The answer card shows all of this under "Why this answer".
    A sentence with a number that is not in its cited source is taken out of the answer, and the card says so; if
    nothing cited is left, the whole answer is withheld. The judge's verdict lowers confidence but never removes a
    sentence, because it also rejects plain advice ("your next step is ...").
-11. **Confidence** = 0.35 x search strength + 0.45 x share of supported sentences + 0.20 x share of cited
-   sentences; capped at 0.45 if a number is not in the sources and at 0.70 for offline extracts.
+11. **Confidence** = the chance that these passages hold the answer, learned from questions with a known answer
+   (scripts/calibrate_confidence.py), lowered by every sentence the fact check could not match. Capped at 0.45 if a number
+   is not in the sources and at 0.70 for offline extracts. An answer that covers only part of the question says "Partly answered".
    **Decision weightage** (retrieval/authority.py): each cited source shows its share of the evidence, relevance
    times the authority of the document type (a law counts more than a startup guide).
 12. **Log**: answer, agents, sources, timings and feedback go to `query_log` for the evaluation, with the

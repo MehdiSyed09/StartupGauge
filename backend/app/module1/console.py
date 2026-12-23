@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import and_, delete, func, insert, or_, select, update
 
 from ..auth import current_user, require_admin
+from ..security import plain_cell
 from ..store import db
 from . import plans as P
 from .moderation import clear_cache, normalise
@@ -47,7 +48,7 @@ def _csv(name: str, header: list[str], rows: list[list]) -> Response:
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(header)
-    w.writerows(rows)
+    w.writerows([plain_cell(v) for v in r] for r in rows)
     return Response(buf.getvalue(), media_type="text/csv",
                     headers={"Content-Disposition": f'attachment; filename="{name}.csv"'})
 

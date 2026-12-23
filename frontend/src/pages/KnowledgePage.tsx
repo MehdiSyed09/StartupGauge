@@ -65,19 +65,20 @@ export function KnowledgePage() {
       <div className="page-head">
         <div>
           <h1>Knowledge base</h1>
-          <p>{docs.length} documents, {totalPages.toLocaleString()} pages, {totalChunks.toLocaleString()} searchable passages. Only admins can add, update or remove documents; every change is versioned and written to the audit log.</p>
+          <p>{docs.length} documents, {totalPages.toLocaleString("en-GB")} pages, {totalChunks.toLocaleString("en-GB")} searchable passages. Every change is versioned and written to the audit log.</p>
         </div>
       </div>
 
       <h2>Specialist agents</h2>
+      <p className="muted small">Each one searches its own documents. Click one to see only its documents below.</p>
       <div className="grid g3" style={{ marginBottom: 24 }}>
         {agents.map((a) => (
-          <div key={a.key} className="card" style={{ cursor: "pointer", outline: filter === a.key ? "2px solid var(--teal)" : "none" }}
+          <button key={a.key} className={`card agent-card ${filter === a.key ? "on" : ""}`} aria-pressed={filter === a.key} title={a.covers}
             onClick={() => setFilter(filter === a.key ? "" : a.key)}>
-            <div className="row" style={{ marginBottom: 8 }}><DomainChip domain={a.key} label={a.name} /></div>
-            <p className="small muted" style={{ marginBottom: 8 }}>{a.covers}</p>
-            <b className="small">{a.documents} documents, {a.passages.toLocaleString()} passages, own search index</b>
-          </div>
+            <DomainChip domain={a.key} label={a.name} soft />
+            <b>{a.documents} documents</b>
+            <span className="small muted">{a.passages.toLocaleString("en-GB")} passages</span>
+          </button>
         ))}
       </div>
 

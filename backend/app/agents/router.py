@@ -8,6 +8,8 @@ Both are combined; a second agent is consulted only when it scores almost as hig
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import numpy as np
 
 from ..config import settings
@@ -16,15 +18,10 @@ from ..retrieval.hybrid import rrf
 from ..retrieval.index import INDEX
 from .registry import AGENTS
 
-_EX: dict[str, np.ndarray] = {}
 
-
+@lru_cache(maxsize=1)                       # returned only when complete: two first questions at once must not see half a table
 def _exemplars() -> dict[str, np.ndarray]:
-    if not _EX:
-        for k, a in AGENTS.items():
-            texts = list(a.examples) + [f"{a.name}: {a.covers}"]
-            _EX[k] = models.embed_texts_plain(texts)
-    return _EX
+    return {k: models.embed_texts_plain([*a.examples, f"{a.name}: {a.covers}"]) for k, a in AGENTS.items()}
 
 
 def route(question: str, prefer: list[str] | None = None) -> dict:

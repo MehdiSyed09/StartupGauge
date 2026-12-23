@@ -3,15 +3,16 @@ import { t } from "../lib/i18n";
 import { api, askStream, newRequestId } from "../api";
 import type { Page } from "../App";
 import type { User } from "../auth";
-import { AnswerCard } from "../components/AnswerCard";
-import { DomainChip, Icon, Spinner } from "../components/ui";
+import { AnswerCard } from "../components/answer/AnswerCard";
+import { Icon, Spinner } from "../components/ui";
 import { timeAgo } from "../lib/format.js";
 import type { Agent, AnswerResult, ConversationRow, ProfileResponse, StageEvent } from "../types";
 
 interface Turn { id: string; q: string; stages: StageEvent[]; result?: AnswerResult; text?: string; error?: string; stopped?: boolean }
 
 const STAGE_LABEL: Record<string, string> = {
-  cache: "Checking past answers", translate: "Translating the question", route: "Choosing specialist agents",
+  cache: "Checking past answers", translate: "Translating the question", understand: "Reading your question with the conversation",
+  route: "Choosing specialist agents", repair: "Correcting sentences the sources do not support",
   retrieve: "Searching the documents", generate: "Agents writing the answer", synthesize: "Merging the agents' answers",
   verify: "Fact-checking every sentence", reconnect: "Reconnecting", escalate: "Weak evidence: searching again in other words",
   plan: "Planning the research", investigate: "Answering each question of the plan",
@@ -21,11 +22,9 @@ type Mode = "auto" | "research" | "offline";
 
 const EXAMPLES = [
   "Within how many days must a company notify the registrar of its registered office?",
-  "What is the punishment for unauthorized access to data under PECA?",
-  "How much funding can the Pakistan Startup Fund provide?",
   "Is an electronic signature legally valid in Pakistan?",
-  "What tax incentives do Special Technology Zones give?",
-  "کمپنی رجسٹر کرنے کے لیے کیا ضروری ہے؟",
+  "How much funding can the Pakistan Startup Fund provide?",
+  "Compare a sole proprietorship, a partnership and a private limited company.",
 ];
 
 export function AskPage({ user, pending, clearPending, go }: { user: User; pending: string | null; clearPending: () => void; go: (p: Page) => void }) {
@@ -57,7 +56,7 @@ export function AskPage({ user, pending, clearPending, go }: { user: User; pendi
   }, [input]);
   useEffect(() => { if (turns.length) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [turns]);
 
-  const ask = useCallback(async (q: string) => {
+  const ask = useCallback(async (q: string, as?: Mode) => {
     q = q.trim();
     if (!q || busy) return;
     const id = newRequestId();
@@ -69,7 +68,7 @@ export function AskPage({ user, pending, clearPending, go }: { user: User; pendi
     const upd = (fn: (t: Turn) => Turn) => setTurns((ts) => ts.map((t) => (t.id === id ? fn(t) : t)));
     try {
       const result = await askStream(
-        { question: q, mode, request_id: id, conversation_id: cidRef.current, use_profile: useProfile },
+        { question: q, mode: as ?? mode, request_id: id, conversation_id: cidRef.current, use_profile: useProfile },
         (e) => upd((t) => ({ ...t, stages: [...t.stages.filter((s) => s.stage !== e.stage), e] })),
         ctl.signal,
         (newId) => { cidRef.current = newId; setCid(newId); },
@@ -93,7 +92,8 @@ export function AskPage({ user, pending, clearPending, go }: { user: User; pendi
   const open = async (id: string) => {
     if (busy) return;
     setDrawer(false);
-    const c = await api.get<{ messages: { role: string; content: string; result?: AnswerResult }[] }>(`/api/conversations/${id}`);
+    const c = await api.get<{ messages: { role: string; content: string; result?: AnswerResult }[] }>(`/api/conversations/${id}`).catch(() => null);
+    if (!c) { loadConvs(); return; }                       // deleted in another window, or it belongs to another organization
     const ts: Turn[] = [];
     for (const m of c.messages) {
       if (m.role === "user") ts.push({ id: `${id}-${ts.length}`, q: m.content, stages: [] });
@@ -123,13 +123,12 @@ export function AskPage({ user, pending, clearPending, go }: { user: User; pendi
           {shownChats.map((c) => (
             <div key={c.id} className="chat-row">
               <button className={`chat-item ${c.id === cid ? "on" : ""}`} onClick={() => open(c.id)} title={c.title}>
-                <div className="t">{c.title}</div><div className="d">{timeAgo(c.updated_at)}</div>
+                <div className="t" dir="auto">{c.title}</div><div className="d">{timeAgo(c.updated_at)}</div>
               </button>
               <button className="chat-del" title="Delete chat" aria-label="Delete chat" onClick={() => remove(c.id)}><Icon name="trash" size={14} /></button>
             </div>
           ))}
         </div>
-        <div className="chats-foot">Chats remember the last few messages, so you can ask follow-up questions.</div>
       </aside>
 
       <section className="ask-main">
@@ -138,40 +137,24 @@ export function AskPage({ user, pending, clearPending, go }: { user: User; pendi
             <button className="btn ghost sm" onClick={() => setDrawer(true)}><Icon name="chat" size={15} /> Your chats</button>
             <button className="btn ghost sm" onClick={newChat}><Icon name="plus" size={15} /> New chat</button>
           </div>
-          {hasProfile ? (
-            <div className="profile-strip">
-              <Icon name="target" size={16} />
-              <span>Answers are tailored to <b>{(profile!.answers.startup_name as string) || "your startup"}</b> ({profile!.derived?.segment})</span>
-              <span className="spacer" />
-              <button className="btn ghost sm" onClick={() => go("profile")}>Edit</button>
-            </div>
-          ) : (
-            <div className="profile-strip">
-              <Icon name="target" size={16} /><span>Fill in your startup profile (four short steps) and every answer will be tailored to you.</span>
-              <span className="spacer" /><button className="btn sm" onClick={() => go("profile")}>Set up profile</button>
-            </div>
-          )}
-
           {turns.length === 0 && (
             <div className="hero">
               <h1>{t("Hi {name}, what would you like to know?", { name: user.name.split(" ")[0] })}</h1>
-              <p className="muted">{agents.some((a) => a.key === "org")
-                ? t("Answers come from your organization's own documents and from Pakistani laws, regulator guides, standards and startup resources. Every fact shows its source.")
-                : t("Answers come from Pakistani laws, regulator guides, standards and startup resources. Every fact shows its source.")}</p>
-              <div className="agents-strip">
-                {agents.map((a) => (
-                  <div key={a.key} className="agent-mini">
-                    <b><DomainChip domain={a.key} label={a.name} /></b>
-                    <span className="muted">{t(a.documents === 1 ? (a.passages === 1 ? "1 document, 1 passage" : "1 document, {p} passages")
-                      : "{d} documents, {p} passages", { d: a.documents, p: a.passages.toLocaleString() })}</span>
-                  </div>
+              <p className="muted">{t(agents.some((a) => a.key === "org")
+                ? "Answers come from your organization's own documents and from Pakistani laws and official guides. Every fact shows its source."
+                : "Answers come from Pakistani laws and official guides. Every fact shows its source.")}</p>
+              <div className="starters">
+                {(profile?.recommended?.length ? profile.recommended.slice(0, 4).map((r) => r.question) : EXAMPLES.slice(0, 4)).map((e) => (
+                  <button key={e} className="starter" dir="auto" onClick={() => ask(e)}><span>{e}</span><Icon name="send" size={15} /></button>
                 ))}
               </div>
-              <div className="examples" style={{ justifyContent: "center" }}>
-                {(profile?.recommended?.length ? profile.recommended.slice(0, 4).map((r) => r.question) : EXAMPLES).map((e) => (
-                  <button key={e} className="example" onClick={() => ask(e)}>{e}</button>
-                ))}
-              </div>
+              {profile && (hasProfile ? (
+                <p className="muted small">{t("Answers are tailored to {name}.", { name: (profile.answers.startup_name as string) || t("your startup") })}{" "}
+                  <button type="button" className="linkish" onClick={() => go("profile")}>{t("Edit startup profile")}</button></p>
+              ) : (
+                <p className="muted small">{t("Tell us about your startup and every answer will fit it.")}{" "}
+                  <button type="button" className="linkish" onClick={() => go("profile")}>{t("Set up profile")}</button></p>
+              ))}
             </div>
           )}
 
@@ -179,7 +162,7 @@ export function AskPage({ user, pending, clearPending, go }: { user: User; pendi
             {turns.map((t) => (
               <div key={t.id} className="chat">
                 <div className="q-bubble" dir="auto">{t.q}</div>
-                {t.result ? <AnswerCard r={t.result} admin={user.role === "admin"} tech={user.role === "admin"} onAsk={ask} /> : t.text ? <div className="card small" style={{ whiteSpace: "pre-wrap" }}>{t.text}</div> : t.stopped ? (
+                {t.result ? <AnswerCard r={t.result} admin={user.role === "admin"} tech={user.role === "admin"} onAsk={(q) => ask(q)} onResearch={(q) => ask(q, "research")} /> : t.text ? <div className="card small" style={{ whiteSpace: "pre-wrap" }}>{t.text}</div> : t.stopped ? (
                   <div className="card small muted">Stopped. <button className="btn ghost sm" onClick={() => ask(t.q)}>Ask again</button></div>
                 ) : t.error ? (
                   <div className="err">Something went wrong: {t.error}. <button className="btn sm" onClick={() => ask(t.q)}>Try again</button></div>
@@ -191,7 +174,7 @@ export function AskPage({ user, pending, clearPending, go }: { user: User; pendi
                         <div key={s.stage} className={`stage ${i < t.stages.length - 1 ? "done" : ""}`}>
                           {i < t.stages.length - 1 ? <span className="ok"><Icon name="check" size={14} /></span> : <Spinner />}
                           <span>{STAGE_LABEL[s.stage] ?? s.stage}</span>
-                          {s.detail && !(s.stage === "plan") && <span className="muted small">{s.detail}</span>}
+                          {s.detail && (user.role === "admin" || s.stage === "investigate") && s.stage !== "plan" && <span className="muted small">{s.detail}</span>}
                         </div>
                       ))}
                     </div>
@@ -226,9 +209,7 @@ export function AskPage({ user, pending, clearPending, go }: { user: User; pendi
                 : <button className="btn" disabled={!input.trim()} onClick={() => ask(input)}><Icon name="send" size={16} /> {mode === "research" ? "Research" : "Ask"}</button>}
             </div>
             {input.length > 850 && <p className="muted small" style={{ textAlign: "end", margin: "4px 0 0" }}>{input.length} / 1000</p>}
-            <p className="muted small" style={{ textAlign: "center", margin: "8px 0 0" }}>
-              StartupGauge explains what the documents say. It is not formal legal or tax advice.
-            </p>
+            <p className="composer-note">StartupGauge gives guidance, not legal advice.</p>
           </div>
         </div>
       </section>

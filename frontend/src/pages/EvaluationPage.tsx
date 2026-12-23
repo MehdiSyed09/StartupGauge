@@ -2,23 +2,40 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { LineChart } from "../components/LineChart";
 import { DomainChip, Icon, Metric, Spinner } from "../components/ui";
+import { formatDate } from "../lib/format.js";
 import type { Candidate, EvalRunSummary, GoldItem, Health } from "../types";
 
 type Row = Record<string, unknown> & { id: string; question: string; domain?: string; answerable: boolean };
 type Tab = "results" | "testset" | "candidates";
 
-const RET_HINT: Record<string, string> = {
-  "hit@1": "Right passage ranked first", "hit@3": "Right passage in top 3", "hit@6": "Right passage among the 6 given to the agent",
-  "recall@6": "Share of gold pages found", "precision@6": "Share of the 6 passages that are relevant",
-  mrr: "1 / rank of first right passage", "ndcg@6": "Ranking quality of the whole list",
-  routing_accuracy: "Question sent to the right agent",
-};
-const GEN_HINT: Record<string, string> = {
-  faithfulness: "Answer sentences backed by a cited source", key_fact_correctness: "Reference key facts present in the answer",
-  llm_judge_correctness: "Correctness graded by a second AI model", answer_relevancy: "Answer stays on the question",
-  citation_precision: "Cited passages that are truly relevant", answer_rate_in_scope: "In-scope questions answered (not refused)",
-  refusal_rate_out_of_scope: "Out-of-scope questions correctly refused", degraded_rate: "Answers made offline because AI was unreachable",
-};
+// [key, plain name, what it means, how to show it]
+type MetricRow = [string, string, string, ("pct" | "ms" | "num")?];
+const SEARCH: MetricRow[] = [
+  ["hit@1", "Right passage first", "hit@1"], ["hit@3", "Right passage in the first 3", "hit@3"], ["hit@6", "Right passage found", "hit@6: among the 6 passages the agent reads"],
+  ["recall@6", "Reference pages found", "recall@6"], ["precision@6", "Passages that are relevant", "precision@6"],
+  ["mrr", "How high the right passage stands", "MRR: 1 means always first", "num"], ["ndcg@6", "Quality of the whole ranking", "nDCG@6", "num"],
+  ["routing_accuracy", "Right specialist chosen", "routing accuracy"], ["global_hit@6_no_router", "Found without the router", "same search, no nudge from the router"],
+  ["retrieval_p50_ms", "Typical search time", "p50", "ms"], ["retrieval_p95_ms", "Slowest 5% of searches", "p95", "ms"],
+];
+const WRITING: MetricRow[] = [
+  ["key_fact_correctness", "Key facts in the answer", "against the reference answers"], ["faithfulness", "Sentences backed by a source", "faithfulness"],
+  ["citation_precision", "Citations that are relevant", "citation precision"], ["answer_relevancy", "Answer stays on the question", "answer relevancy"],
+  ["llm_judge_correctness", "Graded by a second AI model", "LLM judge"], ["answer_rate_in_scope", "Startup questions answered", "answer rate"],
+  ["refusal_rate_out_of_scope", "Other questions refused", "refusal rate"], ["degraded_rate", "Answered without the AI writer", "because it could not be reached"],
+  ["latency_p50_ms", "Typical answer time", "p50", "ms"], ["latency_p95_ms", "Slowest 5% of answers", "p95", "ms"],
+];
+const showMetric = (v: unknown, fmt: MetricRow[3] = "pct") => (typeof v !== "number" ? "Not run" : fmt === "ms" ? `${Math.round(v).toLocaleString("en-GB")} ms` : fmt === "num" ? v.toFixed(3) : `${Math.round(v * 100)}%`);
+
+function MetricTable({ title, rows, values }: { title: string; rows: MetricRow[]; values: Record<string, unknown> }) {
+  return (
+    <div className="card">
+      <h2>{title}</h2>
+      <table className="metric-table"><tbody>
+        {rows.map(([k, name, note, fmt]) => <tr key={k}><td>{name}<div className="muted small">{note}</div></td><td><b>{showMetric(values[k], fmt)}</b></td></tr>)}
+      </tbody></table>
+    </div>
+  );
+}
 
 export function EvaluationPage() {
   const [runs, setRuns] = useState<EvalRunSummary[]>([]);
@@ -64,7 +81,7 @@ export function EvaluationPage() {
       <div className="page-head">
         <div>
           <h1>Evaluation</h1>
-          <p>Every run asks the whole test set and scores the retriever and the generator. Runs automatically every week{health?.next_weekly_eval ? ` (next: ${new Date(health.next_weekly_eval).toLocaleString()})` : ""}.</p>
+          <p>Asks the whole test set and scores the search and the answers. Runs by itself every week{health?.next_weekly_eval ? ` (next: ${formatDate(health.next_weekly_eval)})` : ""}.</p>
         </div>
         <div className="row">
           <button className="btn ghost" disabled={running?.active} onClick={() => start(true)}><Icon name="play" size={14} /> Quick check (retrieval only)</button>
@@ -101,33 +118,27 @@ export function EvaluationPage() {
               setTimeout(() => URL.revokeObjectURL(url), 1000);
             }}>Download results (CSV)</button>
           </div>
-          <p className="muted small">Latest run #{latest.id} · {new Date(latest.created_at).toLocaleString()} · {latest.trigger} · {latest.metrics.dataset.questions} questions ({latest.metrics.dataset.answerable} answerable, {latest.metrics.dataset.unanswerable} out of scope)</p>
-          <h2>Retriever: did it find the right passages?</h2>
+          <p className="muted small">Latest run #{latest.id} · {formatDate(latest.created_at)} · {latest.trigger} · {latest.metrics.dataset.questions} questions ({latest.metrics.dataset.answerable} answerable, {latest.metrics.dataset.unanswerable} out of scope)</p>
           <div className="grid g4" style={{ marginBottom: 18 }}>
-            {Object.entries(RET_HINT).map(([k, h]) => <Metric key={k} k={k.replace("_", " ")} v={latest.metrics.retriever[k]} hint={h} />)}
-            <Metric k="search time p50" v={latest.metrics.retriever.retrieval_p50_ms} fmt="ms" hint="Typical time to route + search + rerank" />
-            <Metric k="search time p95" v={latest.metrics.retriever.retrieval_p95_ms} fmt="ms" hint="Slowest 5% of questions" />
-            <Metric k="hit@6 without router" v={latest.metrics.retriever["global_hit@6_no_router"]} hint="Same search over all documents (comparison)" />
+            <Metric k="Right passage found" v={latest.metrics.retriever["hit@6"]} hint="Among the 6 the agent reads" />
+            <Metric k="Right passage first" v={latest.metrics.retriever["hit@1"]} hint="Top of the list" />
+            <Metric k="Key facts in the answer" v={gen?.key_fact_correctness as number | null} hint="Against the reference answers" />
+            <Metric k="Other questions refused" v={gen?.refusal_rate_out_of_scope as number | null} hint="Off-topic questions" />
           </div>
-          {gen ? (
-            <>
-              <h2>Generator: is the answer right and grounded?</h2>
-              <div className="grid g4" style={{ marginBottom: 18 }}>
-                {Object.entries(GEN_HINT).map(([k, h]) => <Metric key={k} k={k.replace(/_/g, " ")} v={gen[k] as number | null} hint={h} />)}
-                <Metric k="answer time p50" v={gen.latency_p50_ms as number} fmt="ms" hint="Whole pipeline" />
-                <Metric k="answer time p95" v={gen.latency_p95_ms as number} fmt="ms" />
-              </div>
-            </>
-          ) : <p className="muted">This was a retrieval-only run; run a full evaluation to score the answers.</p>}
+          <div className="grid g2" style={{ marginBottom: 18, alignItems: "start" }}>
+            <MetricTable title="Search" rows={SEARCH} values={latest.metrics.retriever} />
+            {gen ? <MetricTable title="Answers" rows={WRITING} values={gen} />
+              : <div className="card"><h2>Answers</h2><p className="muted">This was a quick check of the search only. Run a full evaluation to score the answers.</p></div>}
+          </div>
 
           {chartRuns.length > 1 && (
             <div className="card" style={{ marginBottom: 18 }}>
               <h2>Trend over runs</h2>
               <LineChart labels={chartRuns.map((r) => `#${r.id}`)} series={[
-                { name: "Hit@6", values: chartRuns.map((r) => r.metrics.retriever["hit@6"] ?? null) },
-                { name: "MRR", values: chartRuns.map((r) => r.metrics.retriever.mrr ?? null) },
-                { name: "Faithfulness", values: chartRuns.map((r) => (r.metrics.generator?.faithfulness as number) ?? null) },
-                { name: "Key-fact correctness", values: chartRuns.map((r) => (r.metrics.generator?.key_fact_correctness as number) ?? null) },
+                { name: "Right passage found", values: chartRuns.map((r) => r.metrics.retriever["hit@6"] ?? null) },
+                { name: "How high it stands", values: chartRuns.map((r) => r.metrics.retriever.mrr ?? null) },
+                { name: "Backed by a source", values: chartRuns.map((r) => (r.metrics.generator?.faithfulness as number) ?? null) },
+                { name: "Key facts", values: chartRuns.map((r) => (r.metrics.generator?.key_fact_correctness as number) ?? null) },
               ]} />
             </div>
           )}
@@ -214,7 +225,7 @@ function CandidateCard({ c, reload }: { c: Candidate; reload: () => void }) {
   };
   return (
     <div className="card">
-      <div className="row" style={{ marginBottom: 8 }}><span className="chip">{c.source}</span><span className="muted small">{new Date(c.created_at).toLocaleString()}</span></div>
+      <div className="row" style={{ marginBottom: 8 }}><span className="chip">{c.source}</span><span className="muted small">{formatDate(c.created_at)}</span></div>
       <div className="grid g2">
         <div><label>Question</label><input value={question} onChange={(e) => setQuestion(e.target.value)} /></div>
         <div><label>Gold document ids (comma separated)</label><input value={docs} onChange={(e) => setDocs(e.target.value)} /></div>

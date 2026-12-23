@@ -32,8 +32,10 @@ from sqlalchemy import delete, insert, select, update
 
 from .agents.registry import AGENTS, ORG_AGENT
 from .auth import current_user, require_admin
+from .background import run_later
 from .config import settings
 from .module1.workspaces import need_admin
+from .security import plain_cell
 from .store import db
 
 router = APIRouter(prefix="/api", tags=["quality"])
@@ -196,9 +198,9 @@ async def quality_csv(days: int = 30, kind: str = "", status: str = "all", works
     w.writerow(["date", "organization", "question", "language", "problems", "answer label", "confidence", "agents",
                 "status", "note", "recheck label"])
     for i in data["items"]:
-        w.writerow([i["created_at"], i["workspace"] or "", i["question"], i["language"],
-                    "; ".join(KINDS[k] for k in i["kinds"]), i["label"], i["confidence"], "; ".join(i["agents"]),
-                    i["status"], i["note"] or "", (i["recheck"] or {}).get("label", "")])
+        w.writerow([plain_cell(v) for v in (
+            i["created_at"], i["workspace"] or "", i["question"], i["language"], "; ".join(KINDS[k] for k in i["kinds"]), i["label"],
+            i["confidence"], "; ".join(i["agents"]), i["status"], i["note"] or "", (i["recheck"] or {}).get("label", ""))])
     return Response("﻿" + buf.getvalue(), media_type="text/csv",
                     headers={"Content-Disposition": 'attachment; filename="startupgauge_question_quality.csv"'})
 
@@ -290,7 +292,7 @@ async def recheck_open(body: RecheckAllIn, user: dict | None = Depends(current_u
                 print("recheck error:", e)
             RECHECK[key]["done"] += 1
         RECHECK[key].update(running=False, finished_at=db.now())
-    asyncio.create_task(work())
+    run_later(work(), "re-check")
     db.audit("quality_recheck_all", f"{len(ids)} questions", user["id"], "system", None, ws_filter)
     return RECHECK[key]
 

@@ -5,22 +5,25 @@ export const DOMAIN_LABEL: Record<string, string> = {
   marketing: "Marketing", funding: "Funding", org: "Your organization",
 };
 
-export function DomainChip({ domain, label }: { domain: string; label?: string }) {
+/** soft: a quiet label with a coloured dot, for places where the agent is not the point. */
+export function DomainChip({ domain, label, soft }: { domain: string; label?: string; soft?: boolean }) {
+  const colour = `var(--d-${domain}, var(--navy))`;
+  if (soft) return <span className="chip soft"><i className="dot" style={{ background: colour }} /><span>{label ?? DOMAIN_LABEL[domain] ?? domain}</span></span>;
   return (
-    <span className="chip dom" style={{ background: `var(--d-${domain}, var(--navy))` }}>
+    <span className="chip dom" style={{ background: colour }}>
       {label ?? DOMAIN_LABEL[domain] ?? domain}
     </span>
   );
 }
 
-const ROUTE_LABELS = ["Greeting", "Out of scope", "Live data", "Not allowed"];
+const ROUTE_LABELS = ["Greeting", "Out of scope", "Live data", "Not allowed", "Library", "Blocked"];
 
 export function ConfidenceBadge({ label, value }: { label: string; value: number }) {
   if (ROUTE_LABELS.includes(label)) return <span className="badge b-route" title="Query routing: what kind of message this is">{label}</span>;
-  const cls = label === "Not found" ? "b-Not" : `b-${label}`;
+  const cls = label === "Not found" ? "b-Not" : label === "Partly answered" ? "b-Medium" : `b-${label}`;
   return (
     <span className={`badge ${cls}`} title="Confidence combines how strong the sources are, how many sentences the verifier could match to a source, and citation coverage">
-      {label === "Not found" ? "Not in documents" : `${label} confidence · ${Math.round(value * 100)}%`}
+      {label === "Not found" ? "Not in documents" : label === "Partly answered" ? label : `${label} confidence · ${Math.round(value * 100)}%`}
     </span>
   );
 }

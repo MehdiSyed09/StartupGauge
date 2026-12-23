@@ -37,7 +37,7 @@ DATA_WORDS = ["Screens", "Newcomer", "Tester", "Saffron", "Health"]
 UI = os.environ.get("UI_SCAN", "nav button, .topnav button, .btn, h1, h2, h3, th, label, .tab, .stepper button, .dropdown-menu button, .seg-tabs button")
 SCAN = """([sel, extra]) => {
   const keep = new Set(%s.concat(extra));
-  const skip = "[data-no-translate],[dir='auto'],code,pre,input,textarea,select,.md,.answer-body,.q-bubble,.chat-item,.summary-card .seg,.profile-card dd,.ws-name,.who";
+  const skip = "[data-no-translate],[dir='auto'],code,pre,input,textarea,select,.md,.answer-body,.q-bubble,.chat-item,.summary-card .sector,.profile-card dd,.ws-name,.who";
   const out = [];
   document.querySelectorAll(sel).forEach((el) => {
     if (el.closest(skip) || !el.offsetParent) return;

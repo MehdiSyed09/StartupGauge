@@ -89,6 +89,11 @@ def clean_text(value: str | None, field: str, max_len: int, required: bool = Fal
     return v
 
 
+def plain_cell(v):
+    """A spreadsheet runs a cell that starts with = + - or @ as a formula. A leading quote keeps people's text as text."""
+    return "'" + v if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+
+
 # ------------------------------------------------------------------ rate limiting
 class RateLimiter:
     """Sliding window per key (user id or IP address). In memory: resets when the app restarts."""
@@ -100,6 +105,9 @@ class RateLimiter:
     def check(self, key: str, limit: int, window_s: int, message: str) -> None:
         now = time.time()
         with self.lock:
+            if len(self.hits) > 5000:            # keys nobody used for an hour: the table must not grow for ever
+                for k in [k for k, h in self.hits.items() if not h or h[-1] < now - 3600]:
+                    del self.hits[k]
             q = self.hits[key]
             while q and q[0] <= now - window_s:
                 q.popleft()

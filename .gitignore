@@ -1,5 +1,6 @@
 # user data and secrets never leave the laptop
 data/startupgauge.db*
+data/backups/
 data/secret.key
 data/keys.json
 .env

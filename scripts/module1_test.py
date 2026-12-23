@@ -381,7 +381,7 @@ def main() -> int:
     check("deactivated workspace cannot be used", e.post("/api/ask", json={"question": "What is an NTN?"}).status_code == 409)
     sa.put(f"/api/console/workspaces/{ws_e}/active", json={"active": True})
     check("console lists memberships, invitations and uploads",
-          any(m["workspace"] == "Alpha Labs" for m in sa.get(f"/api/console/memberships?q=Alpha").json())
+          any(m["workspace"] == "Alpha Labs" for m in sa.get("/api/console/memberships?q=Alpha").json())
           and all(i["status"] == "revoked" for i in sa.get("/api/console/invitations?status=revoked").json())
           and sa.get("/api/console/uploads").status_code == 200)
     r = sa.post(f"/api/workspaces/{ws_a}/switch")

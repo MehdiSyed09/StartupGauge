@@ -42,7 +42,21 @@ def kind_of(title: str, domain: str = "") -> str:
 
 
 def label_of(title: str, domain: str = "") -> str:
-    return KINDS[kind_of(title, domain)][0]
+    return "US guide, general advice only" if is_foreign(title) else KINDS[kind_of(title, domain)][0]
+
+
+def year_of(title: str, domain: str = "") -> int | None:
+    """The year of a report, guide or profile, so the reader knows how old its facts are. Laws are left out: the year in
+    "Companies Act, 2017" is when it was passed, and the text is the amended one."""
+    if kind_of(title, domain) not in ("report", "guide", "regulator"):
+        return None
+    years = re.findall(r"\b(?:19|20)\d\d\b", title or "")
+    return int(years[-1]) if years else None
+
+
+def is_foreign(title: str) -> bool:
+    """Written for another country (the US small business guides): good for general advice, wrong for rules in Pakistan."""
+    return bool(re.search(r"\bSBA\b", title or ""))
 
 
 def weights(sources: list[dict]) -> dict[int, float]:

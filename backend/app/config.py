@@ -10,7 +10,7 @@ number of documents grows" - see docs/ARCHITECTURE.md for how to tune each one.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field, fields
+from dataclasses import dataclass, fields
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]          # project root (sg_rag/)
@@ -85,6 +85,11 @@ class Settings:
     parent_chars: int = 1200              # at most this much extra text on each side
     escalation: bool = True               # weak evidence: search again with other wordings before giving up
     escalate_below_logit: float = 1.0     # best passage below this = weak evidence
+    follow_references: bool = True        # the best passage points to another section that helps: read that one too
+    reference_min_logit: float = 1.0      # ...only if it is this relevant to the question
+    repair: bool = True                   # sentences that fail the fact check go back to the writer once
+    repair_above: float = 0.34            # ...if a number is wrong, or more than this share of the sentences failed
+    extra_steps_within_s: float = 25.0    # second look, second judge and repair start only this soon after the question
     research_questions: int = 5           # deep research: at most this many sub-questions
     cache_expiry_days: int = 20           # a saved answer nobody asked for in this many days is not reused any more
     search_mode: str = "semantic"

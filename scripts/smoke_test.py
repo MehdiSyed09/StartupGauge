@@ -235,7 +235,7 @@ async def main():
                            else "Unauthorized access is a punishable offence [1].")
     set_behaviour(researcher, researcher)
     r = await research("What do I need to know before I start?", log=False)
-    cited = {int(x) for x in orchestrator._CIT.findall(r["answer"])}
+    cited = {int(x) for x in orchestrator.CITATION.findall(r["answer"])}
     check("answered sections and an open gap", len(r["research"]["sections"]) == 2 and len(r["research"]["gaps"]) == 1, str(r["research"]["gaps"]))
     check("every citation points at a source", cited == {s["n"] for s in r["sources"]}, str(cited))
     check("a wrong number never reaches the summary", "7,350,000" not in r["answer"])
@@ -262,6 +262,92 @@ async def main():
     job.cancel()
     await asyncio.gather(job, return_exceptions=True)
     check("a stopped test does not block the next one", not runner.status()["active"])
+
+    print("18. A section named in the question is opened directly")
+    r = await orchestrator.answer("What does section 21 of the Companies Act say?", mode="offline", log=False, use_cache=False)
+    top = next((s for s in r["sources"] if s["used"]), {})
+    check("section 21 is the source", "section" in r["steps"] and top.get("doc_id") == "companies_act_2017"
+          and "21" in top.get("section", ""), f"{top.get('section')} p.{top.get('page_start')}")
+    r = await orchestrator.answer("What does section 999 of the Companies Act say?", mode="offline", log=False, use_cache=False)
+    check("a section that does not exist is said to be missing", "999" in r["answer"], r["answer"][:90])
+
+    print("19. The library answers questions about itself")
+    r = await orchestrator.answer("Which tax documents do you have?", mode="offline", log=False, use_cache=False)
+    check("lists the tax documents without a search", r["route"] == "library" and "Income Tax" in r["answer"], r["answer"][:80])
+
+    print("20. Follow-up questions are completed before the search")
+    seen = []
+
+    async def follow(model, s, u):
+        if "Rewrite the founder's last question" in s:
+            return json.dumps({"question": "How long is the registration of a trade mark valid in Pakistan?"})
+        seen.append(u)
+        return fake_answer("A trade mark is registered for ten years [1].")
+    set_behaviour(follow, follow)
+    talk = [{"role": "user", "content": "How do I register a trade mark?"}, {"role": "assistant", "content": "Apply to IPO-Pakistan."}]
+    r = await orchestrator.answer("How long does it last?", history=talk, log=False, use_cache=False)
+    check("\"it\" finds the trade mark law", any("trade_mark" in x["doc_id"] for x in r["sources"][:3]), str([x["doc_id"] for x in r["sources"][:3]]))
+
+    print("21. Sums are worked out by the program, not by the AI model")
+    async def sums(model, s, u):
+        return fake_answer("The deposit on Rs. 200,000 is Rs. {{200000 * 0.29}} [1].")
+    set_behaviour(sums, sums)
+    r = await orchestrator.answer("What is 29% of Rs. 200,000 and when do I notify the registrar of my registered office?", log=False, use_cache=False)
+    check("the result is exact and shown", [c["result"] for c in r["calculations"]] == ["58,000"] and "58,000" in r["answer"] and not r["not_found"], f"{r['calculations']} {r['answer'][:80]}")
+
+    print("22. The critic: a sentence its source does not support is corrected before anyone sees it")
+    async def careless(model, s, u):
+        if "correct an answer that failed a fact check" in s:
+            return fake_answer("The company must give notice to the registrar within thirty days [1].")
+        return fake_answer("Penguins inspect the office furniture every winter morning [1].")
+    set_behaviour(careless, careless)
+    r = await orchestrator.answer(Q, log=False, use_cache=False)
+    check("the corrected sentence is shown", r["repaired"] and "Penguins" not in r["answer"], r["answer"][:80])
+
+    check("no claim that a second model judged the corrected version", r["why"]["judge"] is None, str(r["why"]["judge"]))
+    budget, settings.extra_steps_within_s = settings.extra_steps_within_s, 0.0
+    r = await orchestrator.answer(Q, log=False, use_cache=False)
+    settings.extra_steps_within_s = budget
+    check("out of time: no repair, and the unsupported answer is not called sure", not r["repaired"] and r["confidence_label"] != "High",
+          r["confidence_label"])
+
+    print("23. A clarifying question is offered, and a missing part is admitted")
+    async def asks(model, s, u):
+        d = json.loads(fake_answer("You must notify the registrar within thirty days [1]. The passages do not cover the fee."))
+        return json.dumps({**d, "clarify": {"question": "What kind of company is it?", "options": ["Private limited", "Single member"]}})
+    set_behaviour(asks, asks)
+    r = await orchestrator.answer(Q, log=False, use_cache=False)
+    check("choices offered", (r.get("clarify") or {}).get("options") == ["Private limited", "Single member"], str(r.get("clarify")))
+
+    print("24. Not found shows where to start reading; a part that found nothing is searched again in other words")
+    r = await orchestrator.answer("What do bees say about zebra crossings in the monsoon?", log=False, use_cache=False)
+    check("closest pages with a document and a page", r["not_found"] and all(p["doc_id"] and p["page_start"] for p in r["closest"] or [{"doc_id": 0}]),
+          str(r.get("closest"))[:80])
+    async def rewords(model, s, u):
+        if "other wordings to search with" in s:
+            return json.dumps({"wordings": ["What is the punishment for dishonestly issuing a cheque that is dishonoured?",
+                                            "punishment for unauthorized access to information system or data"],
+                               "passage": "Whoever intentionally gains unauthorized access to any information system or data shall be punished "
+                                          "with imprisonment which may extend to three months or with fine."})
+        return fake_answer("The company must notify the registrar within thirty days [1].")
+    set_behaviour(rewords, rewords)
+    from app.agents.result import Turn
+    t = Turn("two questions", "test", standalone="two questions", use_ai=True, routing={"agents": ["legal"]},
+             parts=["When must I notify the registrar?", "zzz qqq"], missing_parts=["zzz qqq"])
+    await orchestrator._escalate_parts(t)
+    check("the part is found after rewording", not t.missing_parts and any(p.get("part") == "zzz qqq" for p in t.passages), str(t.missing_parts))
+
+    print("25. Many first questions at the same moment")
+    from app.agents import related, router
+    set_behaviour(None, None)
+    router._exemplars.cache_clear()
+    related._pool.cache_clear()
+    texts = ["How many days do I have to notify the registrar of the registered office?", "What is the term of a trade mark?",
+             "Can my workers form a trade union?", "What is the punishment for unauthorized access to data?"] * 3
+    rs = await asyncio.gather(*(orchestrator.answer(q, mode="offline", log=False, use_cache=False) for q in texts), return_exceptions=True)
+    bad = [r for r in rs if isinstance(r, Exception)]
+    same = all(rs[i]["answer"] == rs[i + 4]["answer"] == rs[i + 8]["answer"] for i in range(4)) if not bad else False
+    check("12 at once: no error, and the same question gets the same answer", not bad and same, repr(bad[:1])[:120])
 
     # remove the simulated answers so they never reach the real answer cache
     with db.engine().begin() as c:

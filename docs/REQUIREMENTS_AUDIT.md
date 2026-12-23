@@ -12,12 +12,12 @@ this version. "Partly" means built, with a limit stated honestly.
 | 3 | Long context, memory, guardrails, optimisation (question embeddings cached and shared by router and search; agents search in parallel) | Done | `chat.py` (last 6 messages + running summary), `llm/prompts.py` (fixed budget), `security.py` + orchestrator (injection guard), parallel per-agent search, cache | smoke test 10 to 12 |
 | 4 | Ollama / Qwen: install, test, measure | Done | `Setup_StartupGauge.bat` (installs Ollama, downloads qwen2.5:3b, then runs `scripts/test_local_ai.py`), Ollama provider in `llm/providers.py`, Experiments: Local model | the real Ollama provider code answered test questions end to end (Ollama's API served by llama.cpp with the same Qwen file, because the Ollama program could not be installed on our build machine); a sampled evaluation run with only Qwen is on the Evaluation page (trigger "local-qwen"); on your laptop `Setup_StartupGauge.bat` repeats the test with real Ollama |
 | 5 | Data management: admin-only control, versions, update policy, access | Done | Knowledge base page, `ingest/pipeline.py`, `docs/DATA_POLICY.md` | upload, same-file refusal, new version, remove, audit log tested |
-| 6 | Security: encrypted keys, input checks, rate limits, review | Done | `security.py`, `auth.py`, `docs/SECURITY.md` | tests listed in SECURITY.md section 5 |
+| 6 | Security: encrypted keys, input checks, rate limits, review | Done | `security.py`, `auth/`, `docs/SECURITY.md` | tests listed in SECURITY.md section 5 |
 | 7 | Folder structure tied to security, documented | Done | `docs/SECURITY.md` section 1, `.gitignore` | user data only in `data/`; zip ships it empty |
 | 8 | Separate RAG per agent | Done | `retrieval/index.py` SubIndex per agent | System page: 6 separate agent indexes |
 | 9 | Code walkthrough | Done | `docs/CODE_WALKTHROUGH.md` | |
 | 10 | Timeouts and generator metrics with real Gemini and Groq | Partly | timeouts, retries, circuit breaker in `llm/providers.py`; local model timeout raised to 300 s | smoke test 3 to 7 pass; generator metrics measured with a real model (Qwen, local-qwen run); the Gemini and Groq run needs your keys: add them on the System page, then `Run_Evaluation.bat` |
-| 11 | Google sign-in on localhost:8000 with the right headers | Partly | `auth.py`, `auth.ts`, `docs/GOOGLE_SIGN_IN.md`, app opens at http://localhost:8000 | tested: Google's button loads and renders on localhost:8000 with our headers, and forged tokens are refused; the final click-through needs your free Client ID |
+| 11 | Google sign-in on localhost:8000 with the right headers | Partly | `auth/`, `auth.ts`, `docs/GOOGLE_SIGN_IN.md`, app opens at http://localhost:8000 | tested: Google's button loads and renders on localhost:8000 with our headers, and forged tokens are refused; the final click-through needs your free Client ID |
 
 ## Items that were missing
 
@@ -63,7 +63,7 @@ Details in `docs/MODULE1.md`; every difference from the guide (Django to FastAPI
 | 37 | Coding rules, decisions log | Done | `docs/coding_standard.md`, `docs/decisions.md` | |
 | 38 | One-click files, Test.bat | Done | `Setup_StartupGauge.bat`, `Start_StartupGauge.bat`, `Test.bat` | |
 | 39 | 11 tables, 4 plans created on a fresh database | Done | `backend/app/store/db.py`, `module1/plans.py` | ER diagram and data dictionary |
-| 40 | Sign up with terms, mandatory email verification (3 days, resend), login with remember me, one general error, reset link (1 hour, once), 10-character passwords, logout, account settings with language and delete rules, usage and audit events, EN/UR emails | Done | `auth.py`, `module1/emailer.py`, `module1/tokens.py`, `LoginPage.tsx`, `AuthPages.tsx` | `module1_test` sign up and login (19 checks) |
+| 40 | Sign up with terms, mandatory email verification (3 days, resend), login with remember me, one general error, reset link (1 hour, once), 10-character passwords, logout, account settings with language and delete rules, usage and audit events, EN/UR emails | Done | `auth/`, `module1/emailer.py`, `module1/tokens.py`, `LoginPage.tsx`, `AuthPages.tsx` | `module1_test` sign up and login (19 checks) |
 | 41 | Workspaces, switcher, isolation, member and admin checks, members page, last admin rule, settings (rename, plan, delete by typing the name), audit | Done | `module1/workspaces.py`, `WorkspacePages.tsx`, top bar | isolation, roles, last admin (21 checks) |
 | 42 | Invitations: token, 7 days, accept page for every case, pending list with resend and revoke, 20 a day, audit and usage | Done | `module1/workspaces.py`, `AuthPages.tsx` (invite page) | invitations (10 checks) |
 | 43 | Plans page, `check_limit`, blocked message with the date, usage bar, calendar months, downgrade rule | Done | `module1/plans.py`, `PlansPage`, `UsageBar` on My startup | plan limits (8 checks) |
@@ -90,6 +90,11 @@ languages are now in `docs/screenshots/`.)
 | 55 | Decision weightage | Done (shown per source, not used for ranking) | `retrieval/authority.py` | `docs/ADVANCED_RAG.md` section 4 |
 | 56 | Deviation: detect, analyse, refine, revalidate | Done; "retrain" means teaching the router and adding documents, no model weights are trained | `evaluation/monitor.py`, Model health page | smoke test 17 |
 | 57 | Cache removal after 10 to 20 days | Done (20 unused days) | `config.py: cache_expiry_days` | smoke test 17 |
+| 58 | Exact section lookup, and references followed (beyond the request) | Done | `retrieval/statutes.py`, `agents/lookup.py` | smoke test 18, `tests/test_statutes.py` |
+| 59 | Sums worked out by the program, not the AI model (beyond the request) | Done | `agents/calculator.py` | smoke test 21, `tests/test_calculator.py` |
+| 60 | A critic that sends unsupported sentences back once (beyond the request) | Done | `agents/drafting.py: repair` | smoke test 22 |
+| 61 | Confidence learned from data (beyond the request) | Done; learned from machine-written questions that no person reviewed | `scripts/calibrate_confidence.py` | `docs/ADVANCED_RAG.md` section 7 |
+| 62 | Questions in everyday words | Partly: 36 of 40 answered with Gemini, about 1 in 4 with no AI model | `scripts/founder_voice_eval.py` | `docs/ADVANCED_RAG.md` section 7 |
 
 ## Tests you can re-run
 

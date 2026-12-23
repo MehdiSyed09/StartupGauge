@@ -1,0 +1,15 @@
+# Code checks that run on every push (.github/workflows/checks.yml). Only real mistakes, not taste.
+line-length = 170
+target-version = "py310"
+exclude = ["handoff", "data", "models", "frontend"]
+
+[lint]
+select = ["E9", "F", "B", "W6", "PLE"]
+ignore = [
+  "B905",   # zip() without strict=
+  "B008",   # FastAPI declares request parts as default arguments
+  "B904",
+]
+
+[lint.per-file-ignores]
+"scripts/*" = ["B023", "E402"]

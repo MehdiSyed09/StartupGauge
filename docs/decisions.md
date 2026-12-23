@@ -8,7 +8,7 @@ next group meeting.
 | 2026-10 | React + TypeScript + JavaScript frontend, FastAPI backend (not Streamlit) | Sir Waleed's instruction | Sir Waleed Umar |
 | 2026-11-09 | Module 1 is built inside the existing FastAPI + React app, not as a new Django 5.2 + allauth + HTMX project | The working model (RAG, agents, accounts) was built on Sir Waleed's instructions; a rewrite in Django would throw it away. Every feature of the guide has an equivalent here (table below) | |
 | 2026-11-09 | SQLite on the laptop, PostgreSQL + pgvector (Neon or Supabase) when hosted | Same code runs on both (`VECTOR_STORE=postgres`); SQLite needs no setup for demos | |
-| 2026-11-09 | Accounts, sessions and two-step verification stay our own (`auth.py`), not django-allauth | Already built and tested (35 API tests); scrypt hashing instead of Argon2 (both are memory-hard and recommended; scrypt needs no extra package) | |
+| 2026-11-09 | Accounts, sessions and two-step verification stay our own (`auth/`), not django-allauth | Already built and tested (35 API tests); scrypt hashing instead of Argon2 (both are memory-hard and recommended; scrypt needs no extra package) | |
 | 2026-11-09 | Email verification is mandatory for new email accounts; accounts made before Module 1 count as verified | The guide's rule, without locking out existing users | |
 | 2026-11-09 | Emails go to `data/outbox/` and the Start window until a Gmail app password is put in `.env` | The whole flow works on a laptop with no email account; switching to real email is two lines | |
 | 2026-11-09 | Password minimum raised from 8 to 10 characters for new passwords, plus "not common" and "not like your email or name" | The guide's four Django checks; existing passwords keep working | |
@@ -33,9 +33,9 @@ next group meeting.
 
 | Guide | Here |
 |---|---|
-| Django apps: accounts, workspaces, profiles, uploads, moderation, analytics, console | `auth.py`, `module1/workspaces.py` + `plans.py`, `profile/steps.py`, `module1/uploads.py`, `module1/moderation.py`, `module1/console.py` (analytics and console) |
+| Django apps: accounts, workspaces, profiles, uploads, moderation, analytics, console | `auth/`, `module1/workspaces.py` + `plans.py`, `profile/steps.py`, `module1/uploads.py`, `module1/moderation.py`, `module1/console.py` (analytics and console) |
 | `AUTH_USER_MODEL`, 11 tables | `store/db.py`: users, plans, workspaces, memberships, invitations, startup_profile, investor_preferences, uploaded_file, blocked_term, audit_log, usage_event |
-| allauth signup, verify, reset, login limits | `auth.py`: `/auth/signup`, `/auth/verify`, `/auth/resend-verification`, `/auth/forgot`, `/auth/reset`, rate limiter and lockout |
+| allauth signup, verify, reset, login limits | `auth/`: `/auth/signup`, `/auth/verify`, `/auth/resend-verification`, `/auth/forgot`, `/auth/reset`, rate limiter and lockout |
 | `CurrentWorkspaceMiddleware`, `@workspace_member_required`, `@workspace_admin_required` | `module1/workspaces.py`: `current_workspace`, `need_member`, `need_admin` (the chosen workspace is stored on the session row) |
 | `check_limit(workspace, kind)` | `module1/plans.py: check_limit` and `enforce` |
 | `check_text(text)` with a 5-minute cache | `module1/moderation.py: check_text`, `require_clean` |

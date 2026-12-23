@@ -103,6 +103,8 @@ def numbers_in(text: str) -> set[str]:
 
 
 def _plain(text: str) -> str:
+    text = re.sub(r"(?m)^\s*\|[\s:|-]+\|\s*$", "", text)             # the line under the header of a table
+    text = re.sub(r"(?m)^\s*\|(.*)\|\s*$", lambda m: re.sub(r"\s*\|\s*", ", ", m[1].strip()), text)      # a row reads as one sentence
     text = re.sub(r"(?m)^\s*(?:[-*•]|\d+\.)\s+", "", text)          # bullets / numbered lists
     return re.sub(r"[*_#`]+", "", text)
 
@@ -113,11 +115,11 @@ def split_sentences(answer: str) -> list[str]:
     return [p.strip() for p in parts if len(re.sub(_CIT, "", p).split()) >= 4]
 
 
-def _is_meta(sentence: str) -> bool:
+def is_meta(sentence: str) -> bool:
     """Sentences that talk about the documents rather than state a fact need no support."""
     s = sentence.lower()
     return any(k in s for k in ("here is what the documents say", "could not find", "not covered", "do not mention", "does not mention",
-                                "not in the documents", "passages do not", "documents do not", "not specified"))
+                                "not in the documents", "passages do not", "documents do not", "not specified", "passages only", "documents only", "do not contain", "do not state", "does not contain", "not specifically", "do not address", "does not address"))
 
 
 def _match_scores(sentence: str, pool: list[dict]) -> list[float]:
@@ -132,8 +134,19 @@ def _match_scores(sentence: str, pool: list[dict]) -> list[float]:
     return best
 
 
-def verify_local(answer: str, passages: list[dict], question: str = "", profile: str = "") -> dict:
+def _trusted_sums(sums: list, passages: list[dict], given: set[str]) -> set[str]:
+    """Results of the calculator whose inputs are all known: from the passages, the question or the founder."""
+    known = given.union(*(numbers_in(full_text(p)) for p in passages)) | {"1", "12", "100"}
+    def ok(i: str) -> bool:                       # 0.29 is a way to write the 29% of the law
+        return (i.lstrip("0") or "0") in known or (i.startswith("0.") and f"{float(i) * 100:g}" in known)
+    return {n for c in sums if all(map(ok, c.inputs)) for n in numbers_in(c.result)}
+
+
+def verify_local(answer: str, passages: list[dict], question: str = "", profile: str = "", sums: list | tuple = ()) -> dict:
     own = numbers_in(profile)          # the founder's own figures, allowed only next to "your" ("your team of 4")
+    worked_out = _trusted_sums(sums, passages, own | numbers_in(question)) if sums else set()
+    if worked_out:                     # "20% of your 2,000,000": the figures that went into a trusted sum may be repeated
+        worked_out |= {i for c in sums for i in c.inputs}
     asked = numbers_in(question) if _WH.match(question) else set()
     sentences = split_sentences(answer)
     results, n_cited = [], 0
@@ -141,7 +154,7 @@ def verify_local(answer: str, passages: list[dict], question: str = "", profile:
         cites = [int(c) for c in _CIT.findall(s)]
         valid = [c for c in cites if 1 <= c <= len(passages)]
         clean = _CIT.sub("", s).strip()
-        if _is_meta(clean):
+        if is_meta(clean):
             results.append({"sentence": clean, "citations": valid, "supported": True, "score": None,
                             "numbers_ok": True, "meta": True})
             continue
@@ -152,7 +165,7 @@ def verify_local(answer: str, passages: list[dict], question: str = "", profile:
         scores = _match_scores(clean, pool)
         best = max(scores) if scores else -99.0
         best_p = pool_ids[scores.index(best)] if scores else None
-        nums = numbers_in(_claim_text(clean)) - asked - (own if re.search(r"\byour\b|آپ", clean, re.I) else set())
+        nums = numbers_in(_claim_text(clean)) - asked - worked_out - (own if re.search(r"\byour\b|آپ", clean, re.I) else set())
         # the title and section count too: "Companies Act, 2017" is often only in the title
         src_nums = set().union(*(numbers_in(f'{p.get("title") or ""} \n {p.get("section") or ""} \n {full_text(p)}')
                                  for p in pool)) if pool else set()
@@ -181,6 +194,12 @@ def withhold_wrong_numbers(answer: str, ver: dict) -> tuple[str, list[str]]:
         return answer, []
     lines, removed = [], []
     for line in answer.split("\n"):
+        if line.lstrip().startswith("|"):                  # a table row stands or falls as a whole
+            if re.sub(r"\W+", "", _CIT.sub("", _plain(line))).lower() in bad:
+                removed.append(_CIT.sub("", _plain(line)).strip())
+            else:
+                lines.append(line)
+            continue
         lead = re.match(r"\s*(?:(?:[-*•]|\d+\.)\s+|#+\s+)?", line).group()
         kept = []
         for part in re.split(_SENTENCE_END % (r"[*_]*\s+", r"\s*"), line[len(lead):]):

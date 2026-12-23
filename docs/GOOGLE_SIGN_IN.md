@@ -39,7 +39,7 @@ Google's public keys.
 
 - `frontend/src/auth.ts` loads Google Identity Services and draws the button.
 - Google returns a signed ID token to the browser, which sends it to `POST /api/auth/google`.
-- `backend/app/auth.py` verifies the token's signature, expiry and audience (our Client ID) with the
+- `backend/app/auth/signin.py` verifies the token's signature, expiry and audience (our Client ID) with the
   `google-auth` library, then signs the user in or creates their account. The first real account
   becomes the admin.
 - `main.py` sets `Referrer-Policy: no-referrer-when-downgrade` and

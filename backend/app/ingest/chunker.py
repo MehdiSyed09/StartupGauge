@@ -2,6 +2,8 @@
 
 Structure-aware: in laws, a chunk never mixes two sections, and every chunk
 remembers its section ("Section 21 - Registered office of company") and pages.
+For laws those section names are then corrected by retrieval/statutes.py, which reads
+the document as a whole and is not fooled by footnotes, schedules or broken lines.
 Each chunk also gets a short context header (document title + section) that is
 embedded together with the text, so a passage that only says "within thirty
 days" is still findable by "registered office Companies Act".
@@ -11,6 +13,7 @@ from __future__ import annotations
 import re
 
 from ..config import settings
+from ..retrieval.statutes import relabel
 
 # "21. Registered office of company.\u2014(1) A company shall..."   /   "217. Agent's right of retainer. An agent may"
 _SECTION = re.compile(
@@ -200,4 +203,4 @@ def _finish(doc: dict, chunks: list[dict]) -> list[dict]:
             "text": c["text"],
             "header": header,
         })
-    return out
+    return relabel(doc["title"], out)          # laws: the section names are read again from the whole text

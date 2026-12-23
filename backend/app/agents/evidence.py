@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 
+from ..background import heavy
 from ..config import settings
 from ..retrieval.expand import expand
 from ..retrieval.hybrid import retrieve
@@ -63,7 +64,7 @@ async def find_parts(parts: list[str], k: int, dense_only: bool = False) -> tupl
     async def one(q: str):
         e = expand(q)
         r = await asyncio.to_thread(route, e)
-        ps, _ = await asyncio.to_thread(find, e, None, r["agents"], settings.top_k_final, dense_only)
+        ps, _ = await heavy(find, e, None, r["agents"], settings.top_k_final, dense_only)
         return [dict(p, part=q) for p in ps], r["agents"]
 
     found = await asyncio.gather(*(one(q) for q in parts))
@@ -75,9 +76,10 @@ async def find_parts(parts: list[str], k: int, dense_only: bool = False) -> tupl
 
 async def find_reworded(wordings: list[str], imagined: str, first: list[dict], agents: list[str], k: int) -> list[dict]:
     """Knowledge escalation: search with other wordings (RAG-Fusion) and with an imagined passage (HyDE), then merge.
-    Every wording is judged against itself, so a question in Roman Urdu gets a fair score from the English reranker."""
-    jobs = [asyncio.to_thread(find, expand(w), None, agents, k) for w in wordings]
+    Every wording is judged against itself, so a question in Roman Urdu gets a fair score from the English reranker. The
+    imagined passage too: it is written like a law, and the reranker knows a law by its words, not by everyday ones."""
+    jobs = [heavy(find, expand(w), None, agents, k) for w in wordings]
     if imagined:
-        jobs.append(asyncio.to_thread(find, imagined, expand(wordings[0]) if wordings else None, agents, k))
+        jobs.append(heavy(find, imagined, imagined[:300], agents, k))
     lists = [ps for ps, _ in await asyncio.gather(*jobs)]
     return fuse([first] + lists, k)

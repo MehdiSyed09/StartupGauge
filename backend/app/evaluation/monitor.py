@@ -117,7 +117,7 @@ def gaps(rows: list, limit: int = 8) -> list[dict]:
         return []
     vecs = np.vstack([np.frombuffer(r.q_embedding, dtype=np.float32) for r in bad])
     groups: list[dict] = []
-    for i, r in enumerate(bad):                      # newest first: join the closest group, or start a new one
+    for i in range(len(bad)):                      # newest first: join the closest group, or start a new one
         best, sim = None, GROUP_SIM
         for g in groups:
             c = g["sum"] / (np.linalg.norm(g["sum"]) or 1)

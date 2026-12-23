@@ -125,10 +125,10 @@ def exp_index() -> None:
     INDEX.load()
     save("index_types", 1, title="Flat vs IVF-Flat vs HNSW",
          question="Which vector index should StartupGauge use, and when should it change as documents are added?",
-         method=f"The 50 answerable test questions were searched in each index. Recall@10 is the share of the exact "
-                f"top 10 that the index also returns (1.0 = no loss). Speed is per query on this machine. The 100k row is "
-                f"a synthetic corpus built from our passages to show behaviour after growth. pgvector rows use PostgreSQL "
-                f"16 with the pgvector extension. End-to-end Hit@6 runs the whole pipeline (hybrid search and reranker).",
+         method="The 50 answerable test questions were searched in each index. Recall@10 is the share of the exact "
+                "top 10 that the index also returns (1.0 = no loss). Speed is per query on this machine. The 100k row is "
+                "a synthetic corpus built from our passages to show behaviour after growth. pgvector rows use PostgreSQL "
+                "16 with the pgvector extension. End-to-end Hit@6 runs the whole pipeline (hybrid search and reranker).",
          conclusion=_index_conclusion(rows, e2e),
          tables=[{"caption": "Raw vector search", "columns": ["Corpus", "Passages", "Index", "Build (s)", "p50 ms", "p95 ms", "Recall@10"], "rows": rows},
                  {"caption": "Whole pipeline on the test set", "columns": ["Setting", "Index used", "Hit@6", "p50 ms"], "rows": e2e}],
@@ -250,7 +250,6 @@ def exp_vectordb() -> None:
                      "install PostgreSQL and the pgvector extension"])
     rows.append(["Pinecone (managed cloud)", None, None, None, None, "yes (metadata filter)", "no, needs internet",
                  "needs an account and API key; not run here"])
-    best = [r for r in rows if r[4] is not None]
     save("vector_databases", 2, title="Vector database comparison",
          question="Should StartupGauge store its vectors in Pinecone, ChromaDB, pgvector or something else?",
          method="The same 384-dimension multilingual-e5 vectors of every passage were loaded into each store, then the 50 "
@@ -538,7 +537,6 @@ def exp_ablation() -> None:
     for c in configs:
         rows.append([c, M.summarize([m["hit@1"] for m in res[c]]), M.summarize([m["hit@3"] for m in res[c]]),
                      M.summarize([m["hit@6"] for m in res[c]]), M.summarize([m["mrr"] for m in res[c]]), ms(lat[c])[0]])
-    best = max(rows, key=lambda r: (r[4], r[3]))
     dense = rows[0]
     save("search_ablation", 7, title="Which search parts matter",
          question="Do we need keyword search (BM25) and the reranker, or is meaning search with embeddings enough?",

@@ -24,7 +24,7 @@ from sqlalchemy import delete, select, update  # noqa: E402
 
 from app.config import settings  # noqa: E402
 from app.security import check_password, hash_password  # noqa: E402
-from app.store import db  # noqa: E402
+from app.store import backup, db  # noqa: E402
 
 ADMIN_MIN = 14
 
@@ -105,6 +105,27 @@ def make_admin(rows) -> None:
     print(f"\n  Done. {r.email} is now the super admin. Sign out and sign in again to see the Super admin menu.")
 
 
+def restore() -> None:
+    found = backup.copies()
+    if not found:
+        print("  There are no copies yet. StartupGauge makes one a day when it starts.")
+        return
+    print("\n  Close the StartupGauge window first. Everything after the chosen copy is lost.")
+    for i, f in enumerate(found, start=1):
+        print(f"  {i} = {f.stem[13:17]}-{f.stem[17:19]}-{f.stem[19:21]} {f.stem[22:24]}:{f.stem[24:26]}")
+    n = input("  Number of the copy (Enter = cancel): ").strip()
+    if not n.isdigit() or not 1 <= int(n) <= len(found):
+        print("  Nothing changed.")
+        return
+    try:
+        backup.put_back(found[int(n) - 1])
+        print("  Done. The database from before is kept as data\\backups\\before_restore.db.")
+    except PermissionError:
+        print("  Nothing changed: StartupGauge is still open. Close its window and try again.")
+    except ValueError as e:
+        print(f"  Nothing changed: {e}")
+
+
 def main() -> None:
     db.init_db()
     while True:
@@ -112,11 +133,13 @@ def main() -> None:
         show(rows)
         if not rows:
             return
-        choice = input("  1 = set a new password   2 = make an account super admin   3 = exit\n  Choose 1, 2 or 3: ").strip()
+        choice = input("  1 = set a new password   2 = make an account super admin   3 = put back a copy of the database   4 = exit\n  Choose 1, 2, 3 or 4: ").strip()
         if choice == "1":
             set_password(rows)
         elif choice == "2":
             make_admin(rows)
+        elif choice == "3":
+            restore()
         else:
             return
         input("\n  Press Enter to continue...")

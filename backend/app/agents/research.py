@@ -22,13 +22,18 @@ from typing import Callable
 from ..config import settings
 from ..llm import prompts
 from ..llm.providers import CHAIN, parse_json
+from ..retrieval import models
 from ..retrieval.authority import weights
+from ..retrieval.index import INDEX
 from ..retrieval.multiquery import split_question
 from . import orchestrator as orc
+from .memory import record
 from .registry import agent_of
 from .related import closest_per_agent
+from .result import Turn
 from .router import route
 from .verifier import verify_local
+from .wording import NOT_FOUND_TEXT, URDU, clean_output
 
 _CIT = re.compile(r"\[(\d+)\]")
 
@@ -37,7 +42,7 @@ def plan_offline(q: str) -> list[str]:
     """No AI model: the question itself, then for each specialist (best match first) the closest question the documents
     are known to answer. General rather than tailored, but every section has something real to report."""
     parts = split_question(q)
-    vec = orc.models.embed_texts_plain([q])[0]
+    vec = models.embed_texts_plain([q])[0]
     ranked = list(route(q)["scores"])                       # specialists, best match first
     return list(dict.fromkeys(parts + closest_per_agent(vec, ranked, q)))
 
@@ -69,7 +74,7 @@ async def research(question: str, *, profile: dict | None = None, mode: str = "a
             on_event({"type": "stage", "stage": stage, "detail": detail, "ms": int((time.time() - t0) * 1000)})
 
     # greetings, off-topic, unlawful and rule-breaking messages take their normal route: nothing to research
-    early = await orc.screen(question, prefs=prefs, workspace_id=workspace_id, user_id=user_id, request_id=request_id, log=log)
+    early = await orc.screen(Turn(question, request_id, mode, user_id, workspace_id, prefs=prefs or {}, log=log))
     if early:
         return early
     use_ai = mode != "offline" and bool(CHAIN.configured())
@@ -107,7 +112,7 @@ async def research(question: str, *, profile: dict | None = None, mode: str = "a
                 number[key] = len(passages)
             local[s["n"]] = number[key]
         text = re.sub(r"\n\n\*Up to date\?.*", "", r["answer"], flags=re.S)
-        text = re.sub(r"(?m)^#+\s*", "", _CIT.sub(lambda m: f"[{local[int(m[1])]}]" if int(m[1]) in local else "", text))
+        text = re.sub(r"(?m)^#+\s*", "", _CIT.sub(lambda m, new=local: f"[{new[int(m[1])]}]" if int(m[1]) in new else "", text))
         sections.append({"question": q, "text": text.strip(), "confidence": r["confidence"], "label": r["confidence_label"],
                          "agents": [a["name"] for a in r["agents"]], "provider": r["provider"]})
         agents += [a["key"] for a in r["agents"]]
@@ -126,7 +131,7 @@ async def research(question: str, *, profile: dict | None = None, mode: str = "a
             sysm, usr = prompts.research_summary(question, sections, prefs)
             r = await CHAIN.generate(sysm, usr)
             events += [dict(e, role="summary") for e in r.events]
-            summary = orc.clean_output(str(parse_json(r.text).get("summary", "")).strip())
+            summary = clean_output(str(parse_json(r.text).get("summary", "")).strip())
             emit("verify", "checking the summary against the sources")
             ver = await asyncio.to_thread(verify_local, summary, passages, question)
             good = [s for s in ver["sentences"] if s["numbers_ok"] and s["citations"]]
@@ -136,14 +141,14 @@ async def research(question: str, *, profile: dict | None = None, mode: str = "a
             events.append({"provider": "summary", "status": "error", "error": str(e)[:120]})
             summary = ""
 
-    ur = bool(orc.URDU.search(question)) or (prefs or {}).get("language") == "ur"
+    ur = bool(URDU.search(question)) or (prefs or {}).get("language") == "ur"
     head = {"sum": "خلاصہ" if ur else "Summary", "gap": "دستاویزات میں نہیں ملا" if ur else "Not in our documents"}
     out = ([f"## {head['sum']}", summary] if summary else [])
     for s in sections:
         out += [f"## {s['question']}", s["text"]]
     if gaps and sections:
         out += [f"## {head['gap']}", "\n".join(f"- {g}" for g in gaps)]
-    text = "\n\n".join(out) if sections else orc.NOT_FOUND_TEXT
+    text = "\n\n".join(out) if sections else NOT_FOUND_TEXT
 
     factual = [s for s in sentences if not s.get("meta")]
     share = lambda f: round(sum(1 for s in factual if f(s)) / len(factual), 3) if factual else 1.0  # noqa: E731
@@ -165,11 +170,11 @@ async def research(question: str, *, profile: dict | None = None, mode: str = "a
         "why": {"summary": "", "routing": {"agents": keys, "scores": {}, "reason": ""}, "drafts": [], "verification": ver,
                 "judge": None, "llm_events": events},
         "sources": passages, "timings": {"total_ms": int((time.time() - t0) * 1000)}, "test_set_match": None, "cached": None,
-        "corpus_version": orc.INDEX.version, "route": "in_scope", "suggestions": [], "withheld": withheld,
+        "corpus_version": INDEX.version, "route": "in_scope", "suggestions": [], "withheld": withheld,
         "personalised": bool(profile),
         "research": {"plan": questions, "planned_by": how, "gaps": gaps,
                      "sections": [{k: s[k] for k in ("question", "confidence", "label", "agents")} for s in sections]},
     }
     if log:
-        orc._log(result, question, orc.models.embed_texts_plain([question])[0], user_id, personal=True, workspace_id=workspace_id)
+        record(result, question, models.embed_texts_plain([question])[0], user_id, personal=True, workspace_id=workspace_id)
     return result

@@ -27,6 +27,7 @@ from sqlalchemy import select, text
 from ..config import settings
 from ..store import db
 from .bm25 import BM25
+from .headings import tidy
 
 INDEX_DIR = Path(settings.data_dir) / "index"
 CHOICE = Path(settings.data_dir) / "index_choice.txt"        # remembers the admin's index choice across restarts
@@ -109,8 +110,10 @@ class CorpusIndex:
                 rows = [dict(r._mapping) for r in c.execute(select(*cols).order_by(db.chunks.c.idx))]
                 docs = [dict(r._mapping) for r in c.execute(select(db.documents))]
             titles = {d["doc_id"]: d["title"] for d in docs}
+            pages = {d["doc_id"]: d.get("pages") or 99 for d in docs}
             for r in rows:                      # passages carry their document title for citations
                 r["title"] = titles.get(r["doc_id"], r["doc_id"])
+                r["section"] = tidy(r["title"], r["section"], pages.get(r["doc_id"], 99))
             self.rows, self.documents = rows, docs
             meta_path = INDEX_DIR / "meta.json"
             self.version = json.loads(meta_path.read_text())["version"] if meta_path.exists() else "empty"

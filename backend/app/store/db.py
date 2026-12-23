@@ -212,6 +212,7 @@ conversations = Table(
     "conversations", metadata,
     Column("id", String(36), primary_key=True),
     Column("user_id", String(36), index=True),
+    Column("workspace_id", String(36), index=True, nullable=True),    # the organization it was held in: its files may be quoted
     Column("title", Text),
     Column("summary", Text),          # rolling summary of older turns (long-chat memory)
     Column("created_at", String(32)),
@@ -424,7 +425,9 @@ def init_db() -> None:
             c.exec_driver_sql("CREATE EXTENSION IF NOT EXISTS vector")
     metadata.create_all(eng)
     _migrate(eng)
+    _place_old_chats(eng)
     _seed_knowledge(eng)
+    _refresh_section_names(eng)
     _module1_defaults(eng)
     if IS_PG:
         with eng.begin() as c:
@@ -477,6 +480,26 @@ def _seed_knowledge(eng) -> None:
         src.close()
 
 
+def _refresh_section_names(eng) -> None:
+    """The project was updated and data/seed has better section names for the same passages: a database made earlier takes
+    them over, so it matches the vectors in data/index again. Uploaded documents and changed passages are left alone."""
+    import sqlite3
+
+    from sqlalchemy import select, update
+
+    from ..config import ROOT
+    seed = ROOT / "data" / "seed" / "knowledge.db"
+    if IS_PG or not seed.exists():
+        return
+    with sqlite3.connect(f"file:{seed.as_posix()}?mode=ro", uri=True) as src:
+        new = {r[0]: r[1:] for r in src.execute("SELECT chunk_id, section, header, text FROM chunks")}
+    with eng.begin() as c:
+        for r in c.execute(select(chunks.c.idx, chunks.c.chunk_id, chunks.c.header, chunks.c.text)).all():
+            n = new.get(r.chunk_id)
+            if n and n[1] != r.header and n[2] == r.text:
+                c.execute(update(chunks).where(chunks.c.idx == r.idx).values(section=n[0], header=n[1]))
+
+
 def _migrate(eng) -> None:
     """Older databases get the new columns added (nothing is deleted)."""
     from sqlalchemy import inspect
@@ -490,6 +513,15 @@ def _migrate(eng) -> None:
                 ddl = col.type.compile(dialect=eng.dialect)
                 with eng.begin() as c:
                     c.exec_driver_sql(f'ALTER TABLE {table.name} ADD COLUMN "{col.name}" {ddl}')
+
+
+def _place_old_chats(eng) -> None:
+    """Chats from before they belonged to an organization: the question log knows where each question was asked."""
+    with eng.begin() as c:
+        c.exec_driver_sql(
+            "UPDATE conversations SET workspace_id = (SELECT q.workspace_id FROM messages m JOIN query_log q "
+            "ON q.request_id = m.request_id WHERE m.conversation_id = conversations.id AND q.workspace_id IS NOT NULL "
+            "ORDER BY m.id LIMIT 1) WHERE workspace_id IS NULL")
 
 
 def _module1_defaults(eng) -> None:

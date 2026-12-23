@@ -276,7 +276,7 @@ export default function App() {
       )}
       <main className="content">
         {shown === "newws" && <CreateWorkspacePage user={user} onCreated={async () => { const u = await refreshUser(); go(u?.onboarded ? "startup" : "profile"); }} />}
-        {shown === "ask" && <AskPage user={user} pending={pending} clearPending={() => setPending(null)} go={go} />}
+        {shown === "ask" && <AskPage key={user.workspace?.id ?? ""} user={user} pending={pending} clearPending={() => setPending(null)} go={go} />}
         {shown === "startup" && <StartupPage go={go} askAbout={askAbout} />}
         {shown === "guides" && <GuidesPage askAbout={askAbout} />}
         {shown === "files" && <FilesPage canUpload={ws?.role !== "super"} />}

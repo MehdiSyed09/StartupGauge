@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -17,29 +18,27 @@ from ..retrieval import models
 from .registry import AGENTS
 
 TOO_CLOSE, TOO_FAR = 0.93, 0.83          # cosine on multilingual-e5: above = the same question, below = another topic
-_POOL: dict = {}
 
 
-def _pool() -> tuple[list[str], np.ndarray]:
-    if not _POOL:
-        from ..profile.rules import RULES_BY_ID
-        owner = {q: a.key for a in AGENTS.values() for q in a.examples}
-        qs = list(owner) + [q for r in RULES_BY_ID.values() for q in r.questions]
-        gold = Path(settings.eval_dir) / "gold.jsonl"
-        if gold.exists():
-            for line in gold.read_text(encoding="utf-8").splitlines():
-                g = json.loads(line) if line.strip() else {}
-                if g.get("answerable", True) and g.get("question"):
-                    qs.append(g["question"])
-                    owner[g["question"]] = g.get("domain")
-        qs = list(dict.fromkeys(q for q in qs if q.isascii()))
-        _POOL["own"] = [owner.get(q) for q in qs]
-        _POOL["q"], _POOL["v"] = qs, models.embed_texts_plain(qs)
-    return _POOL["q"], _POOL["v"]
+@lru_cache(maxsize=1)                       # returned only when complete, see router.py
+def _pool() -> tuple[list[str], np.ndarray, list[str | None]]:
+    """The questions we know we can answer, their vectors, and the agent each belongs to."""
+    from ..profile.rules import RULES_BY_ID
+    owner = {q: a.key for a in AGENTS.values() for q in a.examples}
+    qs = list(owner) + [q for r in RULES_BY_ID.values() for q in r.questions]
+    gold = Path(settings.eval_dir) / "gold.jsonl"
+    if gold.exists():
+        for line in gold.read_text(encoding="utf-8").splitlines():
+            g = json.loads(line) if line.strip() else {}
+            if g.get("answerable", True) and g.get("question"):
+                qs.append(g["question"])
+                owner[g["question"]] = g.get("domain")
+    qs = list(dict.fromkeys(q for q in qs if q.isascii()))
+    return qs, models.embed_texts_plain(qs), [owner.get(q) for q in qs]
 
 
 def related(q_vec: np.ndarray, asked: list[str], n: int = 3) -> list[str]:
-    qs, vecs = _pool()
+    qs, vecs, _ = _pool()
     sims = vecs @ q_vec
     key = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower()).strip()  # noqa: E731
     skip = {key(a) for a in asked}
@@ -69,11 +68,11 @@ def _fits(q: str, topic: str) -> bool:
 
 def closest_per_agent(q_vec: np.ndarray, agents: list[str], topic: str) -> list[str]:
     """For the offline research plan: the closest known-answerable question of each of these specialists."""
-    qs, vecs = _pool()
+    qs, vecs, own = _pool()
     sims = vecs @ q_vec
     out = []
     for a in agents:
-        mine = [i for i, o in enumerate(_POOL["own"]) if o == a and _fits(qs[i], topic)]
+        mine = [i for i, o in enumerate(own) if o == a and _fits(qs[i], topic)]
         if mine:
             out.append(qs[max(mine, key=lambda i: float(sims[i]))])
     return out

@@ -15,6 +15,13 @@ echo  1 of 4: pipeline tests (no server needed)
 python -m scripts.smoke_test
 if errorlevel 1 set FAILED=1
 echo.
+echo  Small rules: section numbers, sums, fact check, confidence (skipped if pytest is not installed)
+python -c "import pytest" >nul 2>nul
+if errorlevel 1 (echo  skipped) else (
+  python -m pytest tests -q
+  if errorlevel 1 set FAILED=1
+)
+echo.
 echo  Index types: FAISS Flat, FAISS HNSW, IVF (no server needed)
 python -m scripts.index_test
 if errorlevel 1 set FAILED=1

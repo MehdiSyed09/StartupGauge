@@ -7,7 +7,7 @@ Rules every member follows. Short on purpose; the reviewer checks them on every 
 - PEP 8. Names in snake_case; classes in PascalCase; constants in UPPER_CASE.
 - One folder per area, like the guide's "one Django app per area":
   `module1/` (workspaces, invites, plans, uploads, moderation, console, emails), `profile/` (onboarding and profile),
-  `auth.py` (accounts), `agents/`, `retrieval/`, `ingest/`, `llm/`, `evaluation/` (the RAG, Module 3).
+  `auth/` (accounts), `agents/`, `retrieval/`, `ingest/`, `llm/`, `evaluation/` (the RAG, Module 3).
 - A docstring on every module and on every function that is not obvious from its name, in plain English.
 - Every query on startup data filters by the workspace: load a record by its ID **and** the current workspace,
   never by ID alone (`uploads._scoped`, `need_member`, `need_admin`).

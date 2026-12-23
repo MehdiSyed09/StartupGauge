@@ -1,15 +1,17 @@
 import React from "react";
 
 /**
- * Tiny, safe Markdown renderer for answers: paragraphs, bullet / numbered lists, **bold**, *italic*,
+ * Tiny, safe Markdown renderer for answers: paragraphs, bullet / numbered lists, tables, **bold**, *italic*,
  * and citation markers like [2] turned into clickable chips. No HTML is ever injected.
  */
 export function Markdown({ text, onCite }: { text: string; onCite?: (n: number) => void }) {
-  const blocks = text.replace(/\r/g, "").split(/\n{2,}/);
+  // a table that follows its sentence without an empty line still becomes a table
+  const blocks = text.replace(/\r/g, "").replace(/^([^|\n].*)\n(?=\s*\|)/gm, "$1\n\n").split(/\n{2,}/);
   return (
     <>
       {blocks.map((block, bi) => {
         const lines = block.split("\n").filter((l) => l.trim());
+        if (lines.length > 1 && lines.every((l) => l.trim().startsWith("|")) && /^\s*\|[\s:|-]+\|\s*$/.test(lines[1])) return <Table key={bi} lines={lines} onCite={onCite} />;
         const isList = lines.length > 0 && lines.every((l) => /^\s*([-*•]|\d+\.)\s+/.test(l));
         if (isList) {
           const ordered = /^\s*\d+\./.test(lines[0]);
@@ -31,6 +33,17 @@ export function Markdown({ text, onCite }: { text: string; onCite?: (n: number) 
         return <p key={bi}>{lines.map((l, i) => <React.Fragment key={i}>{i > 0 && <br />}{inline(l, onCite)}</React.Fragment>)}</p>;
       })}
     </>
+  );
+}
+
+function Table({ lines, onCite }: { lines: string[]; onCite?: (n: number) => void }) {
+  const cells = (l: string) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+  const [head, , ...rows] = lines.map(cells);
+  return (
+    <div className="table-scroll"><table className="md-table">
+      <thead><tr>{head.map((c, i) => <th key={i}>{inline(c, onCite)}</th>)}</tr></thead>
+      <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{inline(c, onCite)}</td>)}</tr>)}</tbody>
+    </table></div>
   );
 }
 

@@ -196,14 +196,15 @@ def _all_examples() -> dict[str, np.ndarray]:
     base = _examples()
     if not settings.qroute_learned:
         return base
-    if _LEARNED is None:
+    learned = _LEARNED                     # one reading: the quality page may reset it while this runs
+    if learned is None:
         extra: dict[str, list[str]] = {}
         for r in learned_examples():
             extra.setdefault(r["route"], []).append(r["text"])
-        _LEARNED = {k: models.embed_texts_plain(v) for k, v in extra.items()}
-    if not _LEARNED:
+        _LEARNED = learned = {k: models.embed_texts_plain(v) for k, v in extra.items()}
+    if not learned:
         return base
-    return {k: np.vstack([m, _LEARNED[k]]) if k in _LEARNED else m for k, m in base.items()}
+    return {k: np.vstack([m, learned[k]]) if k in learned else m for k, m in base.items()}
 
 
 def classify(question: str, qvec: np.ndarray | None = None, has_history: bool = False,

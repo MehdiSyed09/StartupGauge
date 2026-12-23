@@ -8,11 +8,11 @@ import type { Plan } from "../types";
 import { AnalyticsPage, PlatformAnalytics } from "./AnalyticsPage";
 
 type Tab = "home" | "users" | "workspaces" | "members" | "invites" | "uploads" | "plans" | "terms" | "audit" | "usage" | "analytics";
-const TABS: { k: Tab; label: string }[] = [
-  { k: "home", label: "Overview" }, { k: "users", label: "Users" }, { k: "workspaces", label: "Workspaces" },
-  { k: "members", label: "Memberships" }, { k: "invites", label: "Invitations" }, { k: "uploads", label: "Uploads" },
-  { k: "plans", label: "Plans" }, { k: "terms", label: "Blocked words" }, { k: "audit", label: "Audit log" },
-  { k: "usage", label: "Usage events" }, { k: "analytics", label: "Platform analytics" },
+const TABS: { group: string; tabs: { k: Tab; label: string }[] }[] = [
+  { group: "Overview", tabs: [{ k: "home", label: "Overview" }, { k: "analytics", label: "Platform analytics" }] },
+  { group: "People", tabs: [{ k: "users", label: "Users" }, { k: "workspaces", label: "Workspaces" }, { k: "members", label: "Memberships" }, { k: "invites", label: "Invitations" }] },
+  { group: "Content", tabs: [{ k: "uploads", label: "Uploads" }, { k: "terms", label: "Blocked words" }, { k: "plans", label: "Plans" }] },
+  { group: "Records", tabs: [{ k: "audit", label: "Audit log" }, { k: "usage", label: "Usage events" }] },
 ];
 
 export function ConsolePage({ openPage, openWorkspace }: { openPage: (p: "docs" | "eval") => void; openWorkspace: (id: string) => void }) {
@@ -25,7 +25,12 @@ export function ConsolePage({ openPage, openWorkspace }: { openPage: (p: "docs" 
   return (
     <div className="page">
       <div className="page-head"><div><h1>Console</h1><p>For the StartupGauge team (super admin) only. History (audit log and usage events) is read only.</p></div></div>
-      <div className="tabs">{TABS.map((x) => <button key={x.k} className={`tab ${tab === x.k ? "on" : ""}`} onClick={() => { setTab(x.k); setMsg(null); }}>{x.label}</button>)}</div>
+      <div className="group-tabs" role="tablist">
+        {TABS.map((g) => (
+          <div key={g.group}><span className="muted small">{g.group}</span>
+            <div>{g.tabs.map((x) => <button key={x.k} role="tab" aria-selected={tab === x.k} className={`tab ${tab === x.k ? "on" : ""}`} onClick={() => { setTab(x.k); setMsg(null); }}>{x.label}</button>)}</div></div>
+        ))}
+      </div>
       {msg && <div className={msg.ok ? "okbox" : "err"} style={{ marginBottom: 12 }}>{msg.text}</div>}
       {tab === "home" && <Home openPage={openPage} run={run} />}
       {tab === "users" && <Users run={run} />}

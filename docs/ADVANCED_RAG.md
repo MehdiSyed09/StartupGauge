@@ -1,4 +1,4 @@
-# RAG upgrade, December 2026
+# RAG upgrades, December 2026
 
 What was wrong with the search and answer pipeline, what was changed, what each change is worth in numbers, and what
 was tried and thrown away. Every number can be produced again (section 6).
@@ -74,7 +74,7 @@ The whole system on the 60 hand-checked questions (before = 22 December, after t
 - **The offline citation score went down.** Searching all documents adds a second source more often, and the test set lists
   only one right page per question. In the two questions that changed, one extra source was correct (a SMEDA guide on the
   PSQCA licence) and one was not useful.
-- **The confidence label needs work.** With Gemini, answers marked High had 0.90 of the key facts (34 answers) and Medium
+- **The confidence label needed work** (done in section 7). With Gemini, answers marked High had 0.90 of the key facts (34 answers) and Medium
   0.97 (15 answers). The label shows how well an answer is supported by its sources; it does not yet predict which answers are right.
 - The Gemini runs were made through Google's OpenAI-compatible address with `gemini-3.5-flash-lite`, with the project's own
   prompts, search and verifier. Groq was not measured again after this upgrade.
@@ -110,7 +110,74 @@ The whole system on the 60 hand-checked questions (before = 22 December, after t
 `python -m scripts.run_eval --gate` runs the 60 questions and fails below `eval/baseline.json`; `Run_Evaluation.bat` runs
 the same test set on Windows. `python -m scripts.smoke_test` covers every feature above with simulated AI models.
 
-## 7. Five-minute demo
+## 7. Second round: what strong RAG systems do that ours did not
+
+| What was missing | What the app does now | Where |
+|---|---|---|
+| Exact references. Meaning search is poor at "section 21" | The question's section is opened directly from a map of every section of every law. A section number beyond the end of a law gets "there is no such section", not a neighbour | `retrieval/statutes.py`, `agents/lookup.py` |
+| Following references. A law says "subject to section 39" and the answer stopped there | The one section the best passages point to, if it helps with the question, is read too | `agents/lookup.py: follow_pointers` |
+| Right names on citations. A passage carried the name of the section it started in | All 10,197 passages were relabelled with the section their text belongs to. The text, the cuts and the counts did not change | `scripts/relabel_sections.py` |
+| Safe arithmetic. AI models get sums wrong and sound sure | The model writes the sum, the program works it out and shows it. Numbers in the sum must come from the sources or the founder | `agents/calculator.py` |
+| Self-correction | Sentences that fail the fact check go back to the writer once, with the reason. The new version is kept only if it is measurably better | `agents/drafting.py: repair` |
+| Honest confidence | The score is learned from 151 questions (right document present, and the same question with it hidden) and tested on 150 others | `agents/result.py`, `scripts/calibrate_confidence.py` |
+| Follow-up questions ("and for an LLP?") | Rewritten to stand on their own before the search | `agents/memory.py` |
+| Knowing when to ask back | One missing fact that changes the answer (such as province) is asked for, with buttons | `agents/drafting.py` |
+| Admitting half answers | "Partly answered" when the documents cover only part of the question | `agents/orchestrator.py` |
+| Old facts told as new | The year of a report is shown to the writer and the reader; the writer knows today's date | `retrieval/authority.py` |
+| Foreign rules told as ours | The US small business guides are marked "US guide, general advice only" and their legal parts are left out | `retrieval/authority.py` |
+| A dead end at "not found" | The closest pages are listed with links, clearly marked as not an answer | `agents/orchestrator.py: _closest` |
+| A limit on waiting | The optional AI steps (second look, second judge, repair) are skipped once a question has taken 25 seconds | `config.py: extra_steps_within_s` |
+| Questions about the library itself | "Which tax laws do you have?" is answered from the document list | `agents/library.py` |
+
+### Measured
+
+Search, before and after the relabelling (same models): hand-checked questions, right passage first 0.74 to 0.76, in the
+top 6 0.92 to 0.92, MRR 0.825 to 0.837. Machine-written, held out: 0.833 to 0.840, 0.953 to 0.947, 0.878 to 0.882. This is
+level, not better: the gain is that a citation now names the right section.
+
+Confidence on the 150 held-out questions, each searched with and without its document: Brier score 0.192 to 0.134,
+calibration error 0.174 to 0.048 (lower is better for both), AUC 0.868 to 0.883.
+
+The whole system on the 60 hand-checked questions, 23 December 2026:
+
+| Score | Offline, first round | Offline, now | Gemini, first round | Gemini, now |
+|---|---|---|---|---|
+| Key facts correct | 0.66 | 0.70 | 0.92 | 0.96 |
+| Citations on the right page | 0.61 | 0.63 | 0.76 | 0.75 |
+| Startup questions answered | 0.98 | 0.98 | 1.00 | 1.00 |
+| Off-topic questions refused | 0.90 | 0.90 | 0.90 | 0.90 |
+
+One question is 0.02 here, so the Gemini step from 0.92 to 0.96 is two questions: a hint, not proof. The off-topic question that Gemini did not refuse
+asks about registering with Companies House in the United Kingdom. The answer says that this is not in the documents, then
+explains registration in Pakistan, and is marked "Partly answered". Groq was not measured in this round.
+
+A fault found while testing under load: when several people asked the first questions after a start at the same moment, 7 of
+12 requests failed, because two tables of example questions were read before they were complete. This was also in the
+first round. It is fixed and tested (smoke test 25).
+
+### Everyday words: the biggest weakness that is left
+
+`eval/founder_voice.jsonl` holds 40 questions in the words a founder would use ("a customer paid me with a cheque and it
+bounced"). They were written for this test while the system was being built; no founder wrote or reviewed them.
+
+| 40 everyday questions | Result |
+|---|---|
+| The right document is among the 6 passages found | 36 |
+| Answered with no AI model | about 1 in 4 of the 20 test questions; the rest end in "not found" |
+| Answered with Gemini | 36 |
+| ...and the answer cites the right document | 35 |
+
+The search finds the right law, but the local reranker scores everyday wording too low to trust. With an AI key the
+question is searched again in legal words. The imagined passage is now scored in its own legal wording: before that change 7
+of the first 25 questions ended in "not found". Citing the right document is not the same as a right answer, and the 36
+answers were read by the developer only, not by a lawyer.
+
+A larger reranker (bge-reranker-v2-m3, 0.57 GB) was tested as the fix for offline use. It put the right document first on 72% of these
+questions against 51%, but it separates answerable from off-topic questions no better (AUC 0.863 against 0.859), did not
+help Roman Urdu, and took about 0.8 seconds per passage on one processor core, so it was not added. A table of everyday words helps only the
+wordings that are in it: questions it was not written for did not improve.
+
+## 8. Five-minute demo
 
 1. **RAG lab** (super admin): "Who is exempt from being regarded as carrying on broker-dealer services?" The router says tax.
    The new search finds the Virtual Assets Act anyway; "Old design: router decides" only sees tax law and misses it.

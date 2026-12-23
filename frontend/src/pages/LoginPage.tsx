@@ -209,12 +209,10 @@ export function LoginPage({ config, onLogin, hint, langBtn }: { config: AuthConf
             {busy ? "Please wait" : tab === "signin" ? "Sign in" : tab === "signup" ? "Create account" : "Start the demo"}
           </button>
 
-          {tab !== "demo" && (
+          {tab !== "demo" && config.google_client_id && (
             <>
               <div className="or">or</div>
-              {config.google_client_id
-                ? <div ref={gbtn} style={{ display: "flex", justifyContent: "center", minHeight: 44 }} />
-                : <p className="muted small" style={{ textAlign: "center" }}>Google sign-in appears here once the admin adds a Google Client ID (see docs/GOOGLE_SIGN_IN.md).</p>}
+              <div ref={gbtn} style={{ display: "flex", justifyContent: "center", minHeight: 44 }} />
             </>
           )}
           <p className="muted small" style={{ marginTop: 22, textAlign: "center" }}>We store your name, email, startup profile and chats. You can download or delete them from your account page.</p>

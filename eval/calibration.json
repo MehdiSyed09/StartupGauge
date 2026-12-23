@@ -1,0 +1,39 @@
+{
+  "features": [
+    "best score",
+    "second score",
+    "meaning match",
+    "passages above the bar"
+  ],
+  "mean": [
+    2.02844,
+    -0.00456,
+    0.85213,
+    3.0596
+  ],
+  "std": [
+    4.48023,
+    4.12025,
+    0.02839,
+    2.25298
+  ],
+  "weights": [
+    2.6691,
+    -0.21706,
+    0.57088,
+    -0.94626,
+    -0.30857
+  ],
+  "trained_on": 302,
+  "tested_on": 300,
+  "held_out": {
+    "brier": 0.1344,
+    "calibration_error": 0.0478,
+    "auc": 0.8834
+  },
+  "hand_made_formula_before": {
+    "brier": 0.192,
+    "calibration_error": 0.1738,
+    "auc": 0.8684
+  }
+}

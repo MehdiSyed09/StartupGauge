@@ -35,7 +35,7 @@ with sync_playwright() as p:
     for theme in ("light","dark"):
       pg=b.new_page(viewport={"width":w,"height":h},color_scheme=theme)
       pg.goto(T.URL); pg.wait_for_selector(".auth-card"); pg.wait_for_timeout(400)
-      res[f"{w} {theme} login"]=pg.evaluate(CHECK); None
+      res[f"{w} {theme} login"]=pg.evaluate(CHECK)
       pg.fill("input[type=email]",email); pg.fill("input[type=password]",T.PW); pg.click("form.auth-card button.btn.block"); pg.wait_for_selector(".topbar")
       pg.evaluate("sessionStorage.setItem('sg_skip_onboarding','1')")
       for n in PAGES:

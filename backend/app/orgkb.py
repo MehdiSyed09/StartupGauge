@@ -31,6 +31,8 @@ from .store import db
 ORG = "org"                       # the "domain" of organization passages
 _pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="orgkb")   # one file at a time
 _lock = threading.Lock()
+_changes: dict[str, int] = {}        # how often an organization's files changed: see _load
+MOST_WORD_TEXT = 60 * 1024 * 1024
 _cache: dict[str, tuple[np.ndarray, list[dict]]] = {}
 PROGRESS = {"running": False, "queued": 0, "done": 0, "failed": 0, "started_at": None, "finished_at": None}
 
@@ -40,6 +42,8 @@ def _docx_pages(data: bytes) -> list[dict]:
     """Word text without extra libraries: paragraphs from word/document.xml; a page break starts a new page."""
     import io
     with zipfile.ZipFile(io.BytesIO(data)) as z:
+        if z.getinfo("word/document.xml").file_size > MOST_WORD_TEXT:      # a small file can unpack to gigabytes
+            raise ValueError("This Word file is too large when opened. Split it into smaller files.")
         xml = z.read("word/document.xml").decode("utf-8", errors="ignore")
     pages, cur = [], []
     for para in re.split(r"</w:p>", xml):
@@ -263,6 +267,7 @@ def status_summary() -> dict:
 def invalidate(workspace_id: str | None) -> None:
     with _lock:
         _cache.pop(workspace_id, None)
+        _changes[workspace_id] = _changes.get(workspace_id, 0) + 1
 
 
 def _load(workspace_id: str | None) -> tuple[np.ndarray, list[dict]]:
@@ -270,6 +275,7 @@ def _load(workspace_id: str | None) -> tuple[np.ndarray, list[dict]]:
         return np.zeros((0, 384), dtype=np.float32), []
     with _lock:
         hit = _cache.get(workspace_id)
+        seen = _changes.get(workspace_id, 0)
     if hit is not None:
         return hit
     with db.engine().connect() as c:
@@ -280,7 +286,8 @@ def _load(workspace_id: str | None) -> tuple[np.ndarray, list[dict]]:
     m = (np.vstack([np.frombuffer(r.embedding, dtype=np.float32) for r in rs]) if rs
          else np.zeros((0, 384), dtype=np.float32))
     with _lock:
-        _cache[workspace_id] = (m, rows)
+        if _changes.get(workspace_id, 0) == seen:      # a file deleted while we were reading must not come back through the cache
+            _cache[workspace_id] = (m, rows)
     return m, rows
 
 

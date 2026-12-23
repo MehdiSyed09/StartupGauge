@@ -220,6 +220,26 @@ def main() -> int:
     csvr = sa.get("/api/quality/csv", params={"days": 7})
     check("quality list downloads as CSV", csvr.status_code == 200 and "question" in csvr.text.splitlines()[0])
 
+    T.area("Chats stay inside the organization they were held in")
+    chat = ask(mem, "Who does escalation go to if the on-call engineer does not respond?")
+    cid = chat.get("conversation_id")
+    mine = mem.post("/api/workspaces", json={"name": f"Own idea {tag}", "plan": "free"}).json()
+    mem.post(f"/api/workspaces/{mine.get('id')}/switch")
+    check("the chat is not listed in the person's other organization", cid not in [c["id"] for c in mem.get("/api/conversations").json()])
+    check("...cannot be opened there", mem.get(f"/api/conversations/{cid}").status_code == 404)
+    r = mem.post("/api/ask", json={"question": "Tell me more about that person", "mode": "offline", "conversation_id": cid}, timeout=180)
+    check("...and cannot be continued there", r.status_code == 404, r.status_code)
+    mem.post(f"/api/workspaces/{ws_a}/switch")
+    check("it is there again after switching back", mem.get(f"/api/conversations/{cid}").status_code == 200)
+    stolen = other.post("/api/ask", json={"question": "What is the term of a trade mark?", "mode": "offline",
+                                          "request_id": chat["request_id"]}, timeout=180).json()
+    check("another person's request id is not accepted", stolen.get("request_id") not in (None, chat["request_id"]))
+    seen = other.get(f"/api/conversations/{stolen.get('conversation_id')}").text
+    check("...and does not open that person's answer", "Zara" not in seen)
+    check("a member does not see AI error texts or models", all(set(p) == {"provider", "configured", "status"}
+          for p in mem.get("/api/health").json()["providers"]))
+    check("the super admin does", "last_error" in sa.get("/api/health").json()["providers"][0])
+
     T.area("Roll-out to every organization and clean-up")
     r = sa.post("/api/console/org-documents/reindex")
     check("super admin re-indexes every organization's documents", r.status_code == 200 and r.json().get("queued", 0) >= 2, r.text)
@@ -235,6 +255,9 @@ def main() -> int:
     name_a = adm.get("/api/workspace").json()["name"]
     check("admin deletes the organization", adm.request("DELETE", "/api/workspace", json={"confirm_name": name_a}).status_code == 200)
     check("all its passages are removed", sql("select count(*) from org_chunks where workspace_id=?", (ws_a,)) == [(0,)])
+    check("its chats and logged answers are removed too", sql("select (select count(*) from conversations where workspace_id=?) + "
+          "(select count(*) from query_log where workspace_id=?)", (ws_a, ws_a)) == [(0,)])
+    check("a former member's data export holds none of its answers", "Zara" not in mem.get("/api/account/export").text)
     name_b = other.get("/api/workspace").json()["name"]
     other.request("DELETE", "/api/workspace", json={"confirm_name": name_b})
     for c in (sa, adm, mem, other):

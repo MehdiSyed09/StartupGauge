@@ -25,8 +25,8 @@ export function PlanCards({ current, onPick, busy }: { current?: string; onPick:
           <div className="price">{pkr(p.price_pkr)}{p.price_pkr ? <span className="muted small"> {t("a month")}</span> : null}</div>
           <p className="muted small">{p.note}</p>
           <ul>
-            <li>{t("{n} members", { n: p.max_members })}</li>
-            <li>{t("{n} questions a month", { n: p.max_questions_per_month.toLocaleString() })}</li>
+            <li>{t(p.max_members === 1 ? "1 member" : "{n} members", { n: p.max_members })}</li>
+            <li>{t("{n} questions a month", { n: p.max_questions_per_month.toLocaleString("en-GB") })}</li>
             <li>{t("{n} uploaded files", { n: p.max_uploads })}</li>
             <li>{t("Files up to {n} MB", { n: p.max_upload_mb })}</li>
           </ul>

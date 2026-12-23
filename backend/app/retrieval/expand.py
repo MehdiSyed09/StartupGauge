@@ -41,6 +41,29 @@ ACRONYMS = {
 _RX = re.compile(r"\b(" + "|".join(ACRONYMS) + r")s?\b")
 
 
+# What founders say -> what the laws say. Only wordings a law never uses, so a question already in legal words is left alone.
+EVERYDAY = [
+    (r"\b(?:tax rates?|how much (?:income )?tax)\b(?=.*\b(?:startup|business|company|firm)\b)|\b(?:startup|business|company|firm)\b.*\b(?:tax rates?|how much (?:income )?tax)\b",
+     "rates of income tax for companies, small company, taxable income"),
+    (r"\bpensions?\b", "old-age benefits, provident fund, gratuity"),
+    (r"\b(?:fire|sack|let go of)\b.*\b(?:employee|worker|staff|someone|person)\b", "termination of employment, notice, dismissal"),
+    (r"\b(?:close|shut(?: down)?)\b.*\b(?:company|startup|business)\b", "winding up, easy exit of a defunct company, dissolution"),
+    (r"\b(?:copy|copied|copies|steal|stole|stolen)\b.*\b(?:logo|brand|name)\b|\b(?:logo|brand|name)\b.*\b(?:copy|copied|copies|steal|stole|stolen)\b", "infringement of a trade mark"),
+    (r"\b(?:copy|copied|copies|steal|stole|stolen)\b.*\b(?:code|software|app|design|content|website)\b", "infringement of copyright"),
+    (r"\b(?:song|music|photo|picture|video)s?\b.*\b(?:online|internet|use|used)\b|\buse\b.*\b(?:song|music|photo|picture)s?\b", "copyright in the work, licence of the owner"),
+    (r"\bhack(?:ed|ers?|ing)?\b", "unauthorized access to information system or data"),
+    (r"\bcrypto(?:currenc(?:y|ies))?\b|\bbitcoin\b", "virtual assets, virtual asset service provider licence"),
+    (r"\b(?:partner|co-?founder)\b.*\b(?:leave|leaves|leaving|quit|quits)\b", "retirement of a partner, dissolution of a partnership firm"),
+    (r"\b(?:settle|solve|end)\b.*\bwithout\b.*\bcourt\b", "arbitration agreement, submission to an arbitrator"),
+    (r"\b(?:1[0-7]|under 18)[ -]years?[ -]old\b", "minor, age of majority, competent to contract"),
+    (r"\b(?:bother|touch|tease|stalk)(?:s|es|ed|ing)?\b.*\b(?:her|me|him|colleague|staff)\b|\bcolleague\b.*\bbother", "harassment at the workplace, inquiry committee"),
+    (r"\b(?:smoke|dirty water|waste water)\b", "emission, effluent, pollution, environmental quality standards"),
+    (r"\b(?:product|item|thing)\b.*\b(?:hurt|injured|harmed)\b", "defective product, liability for damage, consumer court"),
+    (r"\b(?:shares|equity)\b.*\b(?:employees|staff|team)\b", "employees stock option scheme"),
+]
+_EVERYDAY = [(re.compile(p, re.I), words) for p, words in EVERYDAY]
+
+
 # Roman Urdu -> English glossary. The documents are in English; offline there is no AI model to translate,
 # so the English meaning of common Roman Urdu business words is added to the search query (the original
 # words are kept). General vocabulary, written once; not taken from the test questions.
@@ -103,4 +126,5 @@ def expand(q: str) -> str:
         full = ACRONYMS[m.group(1)]
         if full not in found and full.split()[0].lower() not in q.lower():
             found.append(full)
+    found += [words for rx, words in _EVERYDAY if rx.search(q)]
     return f"{q} ({'; '.join(found)})" if found else q

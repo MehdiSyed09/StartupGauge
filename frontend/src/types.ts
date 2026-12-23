@@ -17,6 +17,7 @@ export interface Source {
   dense_sim: number;
   kind?: string;                  // law, policy, regulator, standard, report, guide, org
   kind_label?: string;
+  year?: number;                  // reports and guides only: how old their facts are
   weight?: number | null;         // share of the evidence this cited source carries (relevance x authority)
   spans?: number[][];             // where in the text the answer comes from
   context_pages?: number[];       // the AI writer also read the text around the passage, on these pages
@@ -61,8 +62,14 @@ export interface AnswerResult {
   provider: string;
   model: string | null;
   agents: { key: string; name: string }[];
-  route?: "in_scope" | "greeting" | "out_of_scope" | "live_data" | "unsafe";
+  route?: "in_scope" | "greeting" | "out_of_scope" | "live_data" | "unsafe" | "blocked" | "library";
   suggestions?: string[];
+  calculations?: { expression: string; result: string }[];     // worked out by the program, not by the AI model
+  clarify?: { question: string; options: string[] } | null;    // one missing fact that would change the answer
+  closest?: Pick<Source, "doc_id" | "title" | "section" | "page_start" | "page_end" | "file_id">[];   // not found: where to start reading
+  broad?: boolean;                // too wide for one answer: the page offers deep research
+  partial?: boolean;              // part of the question is not in the documents
+  repaired?: boolean;             // sentences that failed the fact check were corrected
   related?: string[];             // what to ask next (only questions the documents are known to answer)
   steps?: string[];               // knowledge escalation: specialists, then reworded or keywords
   parts?: string[];               // a message with several questions was searched part by part

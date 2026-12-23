@@ -36,10 +36,14 @@ Open Cursor's terminal (**View, Terminal**):
 |---|---|
 | Run the server | `python run.py` (then open http://localhost:8000) |
 | Quick check that nothing broke | `python -m scripts.smoke_test` |
+| Small rules (section numbers, sums, fact check, confidence), 1 second | `python -m pytest tests -q` |
+| Code mistakes | `ruff check backend scripts tests` |
 | Retriever metrics only (2 minutes, no AI key) | `python -m scripts.run_eval --retrieval-only` |
 | Full evaluation | `python -m scripts.run_eval` |
 | Rebuild the frontend after changing React code | `cd frontend`, `npm install` (first time), `npm run build` |
 | Frontend with live reload | `cd frontend`, `npm run dev`, open http://localhost:5173 (the server must also run) |
+| Refit the confidence score after changing documents or the reranker | `python -m scripts.calibrate_confidence` |
+| Questions in everyday words | `python -m scripts.founder_voice_eval --show` |
 | Recalibrate the "not found" threshold after adding documents | `python -m scripts.calibrate --write` |
 
 The .bat files do the same things for people who do not use a terminal.

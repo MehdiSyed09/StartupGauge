@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import type { Page } from "../App";
 import { DomainChip, Icon, Spinner } from "../components/ui";
+import { t } from "../lib/i18n";
 import { formatDate } from "../lib/format.js";
 import type { ChecklistItem, ProfileResponse } from "../types";
 import { UsageBar, useWorkspace } from "./WorkspacePages";
@@ -9,7 +10,7 @@ import { UsageBar, useWorkspace } from "./WorkspacePages";
 /** Module 1: the dashboard's usage bar (questions and members against the plan). */
 function WsUsage() {
   const { ws } = useWorkspace();
-  return ws ? <div style={{ marginBottom: 16 }}><UsageBar usage={ws.usage} compact /></div> : null;
+  return ws ? <UsageBar usage={ws.usage} compact /> : null;
 }
 
 interface ChecklistResponse { ready: boolean; items: ChecklistItem[]; created_at: string | null; rules_total: number }
@@ -27,10 +28,14 @@ export function StartupPage({ go, askAbout }: { go: (p: Page) => void; askAbout:
   const [done, setDone] = useState<Record<string, boolean>>(loadDone);
   const [filter, setFilter] = useState<"all" | "Required" | "Check" | "Opportunity">("all");
 
+  const autoBuilt = useRef(false);
   useEffect(() => {
     api.get<ProfileResponse>("/api/profile").then((r) => {
       setP(r);
-      if (r.completed) api.get<ChecklistResponse>("/api/checklist").then(setCl).catch(() => {});
+      if (r.completed) api.get<ChecklistResponse>("/api/checklist").then((c) => {
+        setCl(c);
+        if (!c.ready && !autoBuilt.current) { autoBuilt.current = true; void build(); }      // the first visit builds the checklist by itself
+      }).catch(() => {});
     }).catch((e) => setErr(e.message));
   }, []);
 
@@ -65,19 +70,18 @@ export function StartupPage({ go, askAbout }: { go: (p: Page) => void; askAbout:
 
   return (
     <div className="page">
-      <WsUsage />
       <div className="summary-card">
         <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
           <div>
-            <div className="seg">{d.segment}</div>
+            <div className="sector" dir="auto">{d.segment}</div>
             <h2 dir={p.answers.startup_name ? "auto" : undefined}>{(p.answers.startup_name as string) || "Your startup"}</h2>
           </div>
-          <button className="btn ghost sm" style={{ background: "rgba(255,255,255,.1)", color: "#fff" }} onClick={() => go("profile")}>Edit answers</button>
+          <button className="btn ghost sm on-navy" onClick={() => go("profile")}>Edit answers</button>
         </div>
-        <p>{d.summary}</p>
+        <p dir="auto">{d.summary}</p>
         <div className="kpis">
           <div className="kpi"><b>{d.rules.length}</b><span>rules that may apply</span></div>
-          <div className="kpi"><b>{items.length ? count("Required") : "?"}</b><span>things you must do</span></div>
+          {items.length > 0 && <div className="kpi"><b>{count("Required")}</b><span>things you must do</span></div>}
           <div className="kpi"><b>{d.agents.length}</b><span>specialist agents for you</span></div>
           <div className="kpi"><b>{d.documents.length}</b><span>most relevant documents</span></div>
         </div>
@@ -89,12 +93,12 @@ export function StartupPage({ go, askAbout }: { go: (p: Page) => void; askAbout:
             <div>
               <h2 style={{ marginBottom: 2 }}>What applies to me</h2>
               <p className="muted small" style={{ margin: 0 }}>
-                {cl?.ready ? `Checked against the documents on ${formatDate(cl.created_at)}. ${doneCount} of ${items.length} marked done.`
+                {cl?.ready ? t("Checked against the documents on {date}. {done} of {n} marked done.", { date: formatDate(cl.created_at), done: doneCount, n: items.length })
                   : "Each rule is checked against the documents and shown with the passage that supports it."}
               </p>
             </div>
             <button className="btn sm" disabled={building} onClick={build}>
-              {building ? <><Spinner /> Checking {d.rules.length} rules</> : cl?.ready ? "Check again" : "Build my checklist"}
+              {building ? <><Spinner /> {t("Checking {n} rules", { n: d.rules.length })}</> : cl?.ready ? "Check again" : "Build my checklist"}
             </button>
           </div>
           {err && <div className="err" style={{ marginTop: 12 }}>{err}</div>}
@@ -104,7 +108,7 @@ export function StartupPage({ go, askAbout }: { go: (p: Page) => void; askAbout:
               <div className="row" style={{ margin: "14px 0 4px", gap: 6 }}>
                 {(["all", "Required", "Check", "Opportunity"] as const).map((k) => (
                   <button key={k} className={`btn sm ${filter === k ? "" : "ghost"}`} onClick={() => setFilter(k)}>
-                    {k === "all" ? `All (${items.length})` : k === "Required" ? `Must do (${count(k)})` : k === "Check" ? `Check (${count(k)})` : `Opportunities (${count(k)})`}
+                    {`${t(k === "all" ? "All" : k === "Required" ? "Must do" : k === "Check" ? "Check" : "Opportunities")} (${k === "all" ? items.length : count(k)})`}
                   </button>
                 ))}
               </div>
@@ -114,11 +118,11 @@ export function StartupPage({ go, askAbout }: { go: (p: Page) => void; askAbout:
                   <div>
                     <div className="row" style={{ gap: 8 }}>
                       <span className={`kind k-${x.kind}`}>{x.kind === "Required" ? "Must do" : x.kind === "Check" ? "Check" : "Opportunity"}</span>
-                      <b style={{ textDecoration: done[x.id] ? "line-through" : "none" }}>{x.title}</b>
+                      <b dir="auto" style={{ textDecoration: done[x.id] ? "line-through" : "none" }}>{x.title}</b>
                     </div>
-                    <div className="small" style={{ marginTop: 4 }}>{x.why}</div>
+                    <div className="small" dir="auto" style={{ marginTop: 4 }}>{x.why}</div>
                     {x.source ? (
-                      <div className="quote">"{x.source.quote}"<div className="muted" style={{ marginTop: 4 }}>
+                      <div className="quote" dir="auto">"{x.source.quote}"<div className="muted" style={{ marginTop: 4 }}>
                         {x.source.title}{x.source.section ? `, ${x.source.section}` : ""}, page {x.source.page_start}</div></div>
                     ) : <div className="muted small" style={{ marginTop: 6 }}>No exact passage found in the documents yet. Ask a specialist to be sure.</div>}
                     {x.note && <div className="warn small" style={{ marginTop: 6 }}>{x.note}</div>}
@@ -134,13 +138,14 @@ export function StartupPage({ go, askAbout }: { go: (p: Page) => void; askAbout:
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <WsUsage />
           <div className="card">
             <h2>Questions to ask next</h2>
             <p className="muted small">Picked from your answers. Click one to ask it.</p>
             <div className="q-list">
               {p.recommended.map((r) => (
                 <button key={r.question} className="q-item" onClick={() => askAbout(r.question)}>
-                  <b>{r.question}</b><span>{r.why}</span>
+                  <b dir="auto">{r.question}</b><span dir="auto">{r.why}</span>
                 </button>
               ))}
             </div>
@@ -150,7 +155,7 @@ export function StartupPage({ go, askAbout }: { go: (p: Page) => void; askAbout:
             <div className="row" style={{ gap: 6 }}>{d.agents.map((a, j) => <DomainChip key={a} domain={a} label={d.agent_names[j]} />)}</div>
             <h3 style={{ marginTop: 16 }}>Documents most related to your startup</h3>
             <ul className="small" style={{ paddingLeft: 18, margin: 0 }}>
-              {d.documents.map((x) => <li key={x.doc_id} style={{ marginBottom: 4 }}>{x.title}</li>)}
+              {d.documents.map((x) => <li key={x.doc_id} dir="auto" style={{ marginBottom: 4 }}>{x.title}</li>)}
             </ul>
           </div>
           <div className="card">

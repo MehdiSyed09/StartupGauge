@@ -188,6 +188,10 @@ def delete_workspace_data(ws_id: str) -> None:
         c.execute(delete(db.invitations).where(db.invitations.c.workspace_id == ws_id))
         c.execute(delete(db.uploaded_file).where(db.uploaded_file.c.workspace_id == ws_id))
         c.execute(delete(db.org_chunks).where(db.org_chunks.c.workspace_id == ws_id))
+        chats = select(db.conversations.c.id).where(db.conversations.c.workspace_id == ws_id)      # they may quote its files
+        c.execute(delete(db.messages).where(db.messages.c.conversation_id.in_(chats)))
+        c.execute(delete(db.conversations).where(db.conversations.c.workspace_id == ws_id))
+        c.execute(delete(db.query_log).where(db.query_log.c.workspace_id == ws_id))
         c.execute(delete(db.startup_profile).where(db.startup_profile.c.workspace_id == ws_id))
         c.execute(delete(db.investor_preferences).where(db.investor_preferences.c.workspace_id == ws_id))
         c.execute(delete(db.profiles).where(db.profiles.c.user_id == ws_id))
