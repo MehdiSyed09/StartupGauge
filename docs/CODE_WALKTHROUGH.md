@@ -97,7 +97,7 @@ base, signing in, onboarding, asking a question, and evaluation. File paths are 
 - `evaluation/runner.py: run_eval`: runs the test set through retrieval and (optionally) the full pipeline,
   saves a report to `eval/reports/` and the `eval_runs` table.
 - `evaluation/dataset.py`: candidate test questions from feedback and new documents.
-- `evaluation/scheduler.py`: the weekly run.
+- `evaluation/scheduler.py`: the weekly run, and the search-only check after start-up when a week was missed.
 - `scripts/experiments.py`: the comparison experiments shown on the Experiments page.
 - `scripts/calibrate_confidence.py`: teaches the confidence score from questions with a known answer.
 - `scripts/relabel_sections.py`: corrects section names in the finished index without rebuilding it.

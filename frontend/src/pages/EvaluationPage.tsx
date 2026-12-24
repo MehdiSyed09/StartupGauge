@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { LineChart } from "../components/LineChart";
 import { DomainChip, Icon, Metric, Spinner } from "../components/ui";
 import { formatDate } from "../lib/format.js";
+import { t } from "../lib/i18n";
 import type { Candidate, EvalRunSummary, GoldItem, Health } from "../types";
 
 type Row = Record<string, unknown> & { id: string; question: string; domain?: string; answerable: boolean };
@@ -37,8 +38,19 @@ function MetricTable({ title, rows, values }: { title: string; rows: MetricRow[]
   );
 }
 
+const FULL = 40;       // fewer questions than this is a quick sample
+/** Who wrote the answers of a run: a score with an AI model and a score without one cannot be compared. */
+function writer(r: EvalRunSummary): string {
+  const by = r.metrics.generator?.providers as Record<string, number> | undefined;
+  if (!by) return t("search only");
+  const ai = (["gemini", "groq", "ollama"] as const).filter((k) => by[k]).map((k) => ({ gemini: "Gemini", groq: "Groq", ollama: "Ollama" }[k]));
+  return ai.length ? t("answers by {ai}", { ai: ai.join(", ") }) : t("answers without AI");
+}
+
 export function EvaluationPage() {
   const [runs, setRuns] = useState<EvalRunSummary[]>([]);
+  const [picked, setPicked] = useState<number | null>(null);        // null: the newest full run
+  const before = useRef<number | null>(null);                       // newest run when the button was clicked
   const [detail, setDetail] = useState<{ id: number; report: { rows: Row[] } } | null>(null);
   const [health, setHealth] = useState<Health | null>(null);
   const [tab, setTab] = useState<Tab>("results");
@@ -51,10 +63,18 @@ export function EvaluationPage() {
     const [r, h] = await Promise.all([api.get<EvalRunSummary[]>("/api/eval/runs"), api.get<Health>("/api/health")]);
     setRuns(r);
     setHealth(h);
-    if (r.length && (!detail || detail.id !== r[0].id)) setDetail(await api.get(`/api/eval/runs/${r[0].id}`));
-  }, [detail]);
+    if (before.current !== null && !h.eval_running.active && r.length && r[0].id !== before.current) { before.current = null; setPicked(r[0].id); }
+  }, []);
 
-  useEffect(() => { load().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const run = runs.find((r) => r.id === picked) ?? runs.find((r) => r.metrics.generator && r.n_questions >= FULL) ?? runs[0];
+
+  useEffect(() => { load().catch(() => {}); }, [load]);
+  useEffect(() => {
+    if (!run) return;
+    let here = true;
+    api.get<{ id: number; report: { rows: Row[] } }>(`/api/eval/runs/${run.id}`).then((d) => { if (here) setDetail(d); }).catch(() => {});
+    return () => { here = false; };
+  }, [run?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!health?.eval_running.active) return;
     const t = setInterval(() => load().catch(() => {}), 2500);
@@ -67,13 +87,12 @@ export function EvaluationPage() {
 
   const start = async (retrieval_only: boolean) => {
     setErr("");
-    try { await api.post("/api/eval/run", { retrieval_only }); await load(); } catch (e) { setErr((e as Error).message); }
+    try { before.current = runs[0]?.id ?? 0; await api.post("/api/eval/run", { retrieval_only }); await load(); } catch (e) { setErr((e as Error).message); }
   };
 
-  const latest = runs[0];
   const running = health?.eval_running;
   const chartRuns = [...runs].reverse().slice(-12);
-  const gen = latest?.metrics.generator as Record<string, number | null> | undefined;
+  const gen = run?.metrics.generator as Record<string, number | null> | undefined;
   const rows = (detail?.report.rows ?? []).filter((r) => !onlyFails || (r.answerable ? !r["hit@6"] || (r.key_fact_score as number) < 1 || r.abstention_correct === 0 : r.abstention_correct === 0));
 
   return (
@@ -81,7 +100,8 @@ export function EvaluationPage() {
       <div className="page-head">
         <div>
           <h1>Evaluation</h1>
-          <p>Asks the whole test set and scores the search and the answers. Runs by itself every week{health?.next_weekly_eval ? ` (next: ${formatDate(health.next_weekly_eval)})` : ""}.</p>
+          <p>Asks the whole test set and scores the search and the answers. Runs by itself every week{health?.next_weekly_eval ? ` ${t("(next: {d})", { d: `\u2066${formatDate(health.next_weekly_eval)}\u2069` })}` : ""}.</p>
+          <p className="muted small">If the app was closed at that time, the next start checks the search only and does not use your AI key.</p>
         </div>
         <div className="row">
           <button className="btn ghost" disabled={running?.active} onClick={() => start(true)}><Icon name="play" size={14} /> Quick check (retrieval only)</button>
@@ -104,29 +124,34 @@ export function EvaluationPage() {
         ))}
       </div>
 
-      {tab === "results" && (!latest ? <div className="card">No evaluation yet. Click <b>Quick check</b> to run one.</div> : (
+      {tab === "results" && (!run ? <div className="card">No evaluation yet. Click <b>Quick check</b> to run one.</div> : (
         <>
-          <div className="row" style={{ justifyContent: "flex-end" }}>
+          <div className="row run-pick">
+            <label htmlFor="run">Test run</label>
+            <select id="run" data-no-translate value={run.id} onChange={(e) => setPicked(Number(e.target.value))}>
+              {runs.map((r) => <option key={r.id} value={r.id}>{`\u2066#${r.id} · ${formatDate(r.created_at)}\u2069 · ${writer(r)}`}</option>)}
+            </select>
+            <span className="muted small">{t("{n} questions: {a} to answer, {b} to refuse", { n: run.metrics.dataset.questions, a: run.metrics.dataset.answerable, b: run.metrics.dataset.unanswerable })}</span>
+            <span className="spacer" />
             <button className="btn ghost sm" onClick={() => {
               const rows: string[][] = [["part", "metric", "value"]];
               for (const part of ["retriever", "generator", "dataset"] as const) {
-                const m = (latest.metrics as Record<string, unknown>)[part] as Record<string, unknown> | undefined;
+                const m = (run.metrics as Record<string, unknown>)[part] as Record<string, unknown> | undefined;
                 if (m) for (const [k, v] of Object.entries(m)) if (v === null || typeof v !== "object") rows.push([part, k, v === null ? "not run" : String(v)]);
               }
               const url = URL.createObjectURL(new Blob(["\ufeff" + rows.map((r) => r.join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
-              const a = document.createElement("a"); a.href = url; a.download = `startupgauge_evaluation_run_${latest.id}.csv`; a.click();
+              const a = document.createElement("a"); a.href = url; a.download = `startupgauge_evaluation_run_${run.id}.csv`; a.click();
               setTimeout(() => URL.revokeObjectURL(url), 1000);
             }}>Download results (CSV)</button>
           </div>
-          <p className="muted small">Latest run #{latest.id} · {formatDate(latest.created_at)} · {latest.trigger} · {latest.metrics.dataset.questions} questions ({latest.metrics.dataset.answerable} answerable, {latest.metrics.dataset.unanswerable} out of scope)</p>
           <div className="grid g4" style={{ marginBottom: 18 }}>
-            <Metric k="Right passage found" v={latest.metrics.retriever["hit@6"]} hint="Among the 6 the agent reads" />
-            <Metric k="Right passage first" v={latest.metrics.retriever["hit@1"]} hint="Top of the list" />
+            <Metric k="Right passage found" v={run.metrics.retriever["hit@6"]} hint="Among the 6 the agent reads" />
+            <Metric k="Right passage first" v={run.metrics.retriever["hit@1"]} hint="Top of the list" />
             <Metric k="Key facts in the answer" v={gen?.key_fact_correctness as number | null} hint="Against the reference answers" />
             <Metric k="Other questions refused" v={gen?.refusal_rate_out_of_scope as number | null} hint="Off-topic questions" />
           </div>
           <div className="grid g2" style={{ marginBottom: 18, alignItems: "start" }}>
-            <MetricTable title="Search" rows={SEARCH} values={latest.metrics.retriever} />
+            <MetricTable title="Search" rows={SEARCH} values={run.metrics.retriever} />
             {gen ? <MetricTable title="Answers" rows={WRITING} values={gen} />
               : <div className="card"><h2>Answers</h2><p className="muted">This was a quick check of the search only. Run a full evaluation to score the answers.</p></div>}
           </div>

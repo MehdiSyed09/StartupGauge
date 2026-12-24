@@ -147,6 +147,12 @@ The whole system on the 60 hand-checked questions, 23 December 2026:
 | Startup questions answered | 0.98 | 0.98 | 1.00 | 1.00 |
 | Off-topic questions refused | 0.90 | 0.90 | 0.90 | 0.90 |
 
+A second full run with Gemini on 24 December, stored in the app and shown on the Evaluation page: key facts 0.94, citations
+0.76, startup questions answered 1.00, off-topic questions refused 0.90, sentences backed by a source 0.80. Two runs of the
+same system differ by one question, so read the result as "about 0.95". The confidence label was not a good guide in this
+run: answers marked High had 0.97 of the key facts, Medium 0.89 and Low 1.00 (9 answers each for Medium and Low). The slowest answer times
+include waiting for the free limit of the key.
+
 One question is 0.02 here, so the Gemini step from 0.92 to 0.96 is two questions: a hint, not proof. The off-topic question that Gemini did not refuse
 asks about registering with Companies House in the United Kingdom. The answer says that this is not in the documents, then
 explains registration in Pakistan, and is marked "Partly answered". Groq was not measured in this round.

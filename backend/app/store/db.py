@@ -130,7 +130,7 @@ eval_runs = Table(
     "eval_runs", metadata,
     Column("id", Integer, primary_key=True, autoincrement=True),
     Column("created_at", String(32), index=True),
-    Column("trigger", String(32)),          # manual | weekly | cli
+    Column("trigger", String(32)),          # manual | full | weekly | catch-up (search only) | cli
     Column("n_questions", Integer),
     Column("metrics", JSON),
     Column("report", JSON),
@@ -428,6 +428,7 @@ def init_db() -> None:
     _place_old_chats(eng)
     _seed_knowledge(eng)
     _refresh_section_names(eng)
+    _add_new_runs(eng)
     _module1_defaults(eng)
     if IS_PG:
         with eng.begin() as c:
@@ -498,6 +499,28 @@ def _refresh_section_names(eng) -> None:
             n = new.get(r.chunk_id)
             if n and n[1] != r.header and n[2] == r.text:
                 c.execute(update(chunks).where(chunks.c.idx == r.idx).values(section=n[0], header=n[1]))
+
+
+def _add_new_runs(eng) -> None:
+    """The project was updated and data/seed holds newer evaluation runs: a database made earlier gets them too."""
+    import json
+    import sqlite3
+    from contextlib import closing
+
+    from sqlalchemy import insert, select
+
+    from ..config import ROOT
+    seed = ROOT / "data" / "seed" / "knowledge.db"
+    if IS_PG or not seed.exists():
+        return
+    with eng.begin() as c, closing(sqlite3.connect(f"file:{seed.as_posix()}?mode=ro", uri=True)) as src:
+        have = set(c.execute(select(eval_runs.c.created_at)).scalars())
+        names = [col.name for col in eval_runs.columns if col.name != "id"]
+        for r in src.execute(f"SELECT {', '.join(names)} FROM eval_runs ORDER BY id"):      # our own column names
+            row = dict(zip(names, r))
+            if row["created_at"] not in have:
+                row.update(metrics=json.loads(row["metrics"]), report=json.loads(row["report"]))
+                c.execute(insert(eval_runs).values(**row))
 
 
 def _migrate(eng) -> None:

@@ -45,9 +45,10 @@ def main() -> None:
     db = Path(os.environ.get("DATA_DIR") or ROOT / "data") / "startupgauge.db"
     if db.exists():
         con = sqlite3.connect(db)
-        runs = con.execute("select id, created_at, trigger, n_questions, metrics from eval_runs order by id desc").fetchall()
+        runs = con.execute("select id, created_at, trigger, n_questions, metrics from eval_runs order by created_at desc, id desc").fetchall()
         if runs:
-            m = json.loads(runs[0][4] or "{}")
+            best = next((r for r in runs if r[3] >= 40 and json.loads(r[4] or "{}").get("generator")), runs[0])     # as on the page: the newest full run
+            m = json.loads(best[4] or "{}")
             flat = []
             for part, vals in m.items():
                 if isinstance(vals, dict):
@@ -55,7 +56,7 @@ def main() -> None:
                 elif not isinstance(vals, list):
                     flat.append(["", part, vals])
             write("evaluation_latest_metrics.csv", ["part", "metric", "value"], flat)
-            index.append(["evaluation_latest_metrics.csv", f"Evaluation page, run {runs[0][0]} ({runs[0][1]})", "all metrics"])
+            index.append(["evaluation_latest_metrics.csv", f"Evaluation page, run {best[0]} ({best[1]})", "all metrics"])
             keys = ["hit@1", "hit@3", "hit@6", "mrr", "ndcg@6", "precision@6", "routing_accuracy"]
             hist = []
             for rid, created, trig, n, mj in runs:

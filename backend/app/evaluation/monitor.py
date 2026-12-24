@@ -149,10 +149,13 @@ def report() -> dict:
                                 q.route, q.q_embedding).where(q.created_at >= since, q.user_id.is_not(None))
                          .order_by(q.id.desc()).limit(5000)).all()
     runs = []
-    for r in runner.history(12):
+    for r in runner.history(30):
         if r["created_at"] >= load_baseline().get("since", "") and (r["metrics"].get("dataset") or {}).get("questions", 0) >= 40:       # quick samples are not judged
-            runs.append({"id": r["id"], "created_at": r["created_at"], "trigger": r["trigger"], **gate(r["metrics"])})
-    return {"gate": runs[0] if runs else None, "runs": runs, "drift": drift(rows), "gaps": gaps(rows),
+            runs.append({"id": r["id"], "created_at": r["created_at"], "trigger": r["trigger"],
+                         "full": bool(r["metrics"].get("generator")), **gate(r["metrics"])})
+    # the newest full run decides; a newer check of the search alone only counts when it found something wrong
+    shown = next((r for r in runs if r["full"] or not r["passed"]), runs[0] if runs else None)
+    return {"gate": shown, "runs": runs[:12], "drift": drift(rows), "gaps": gaps(rows),
             "baseline": load_baseline().get("note", "")}
 
 

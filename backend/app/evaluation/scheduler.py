@@ -1,8 +1,9 @@
 """Weekly automatic evaluation.
 
-While the server runs, APScheduler fires `eval_schedule_cron` (default: Sundays 02:00).
-A laptop is not always on at 02:00, so at start-up the server also checks: if the last
-automatic run is older than 7 days, it runs one in the background ("catch-up").
+While the server runs, APScheduler fires `eval_schedule_cron` (default: Sundays 02:00): the full test, answers included.
+A laptop is not always on at 02:00, so at start-up the server also checks: if the last automatic run is older than 7 days,
+it checks the search in the background ("catch-up"). That check never calls an AI model: someone who has just opened the
+app is about to use it, and 60 test questions would use up the free limit of the key.
 For machines where the server is not running, scripts/schedule_weekly_eval.bat registers
 the same job with Windows Task Scheduler.
 """
@@ -21,9 +22,11 @@ _scheduler = None
 
 async def weekly_job(trigger: str = "weekly"):
     try:
-        made = await dataset.synthesize_for_least_covered()
-        print(f"[weekly eval] {made} new test-question candidates generated")
-        rep = await runner.run_eval(trigger=trigger, delay=4.0, log=lambda *_: None)
+        search_only = trigger == "catch-up"
+        if not search_only:
+            made = await dataset.synthesize_for_least_covered()
+            print(f"[weekly eval] {made} new test-question candidates generated")
+        rep = await runner.run_eval(trigger=trigger, retrieval_only=search_only, delay=4.0, log=lambda *_: None)
         print("[weekly eval] done:", rep["metrics"].get("retriever"))
     except Exception as e:  # noqa: BLE001
         print("[weekly eval] failed:", e)
@@ -32,7 +35,7 @@ async def weekly_job(trigger: str = "weekly"):
 def last_auto_run() -> dt.datetime | None:
     with db.engine().connect() as c:
         r = c.execute(select(db.eval_runs.c.created_at).where(db.eval_runs.c.trigger.in_(["weekly", "catch-up"]))
-                      .order_by(db.eval_runs.c.id.desc())).first()
+                      .order_by(db.eval_runs.c.created_at.desc())).first()
     return dt.datetime.fromisoformat(r.created_at) if r else None
 
 

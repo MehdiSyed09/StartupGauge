@@ -36,6 +36,7 @@ def main() -> None:
     if reports:
         runs = [json.loads(f.read_text(encoding="utf-8")) for f in reports]
         full = [r for r in runs if r["metrics"].get("generator")]
+        offline = [r for r in full if set(r["metrics"]["generator"].get("providers") or {}) <= {"offline", "none"}]
         last = runs[-1]
         parts += ["## 1. Evaluation (60 test questions)", ""]
         ret = last["metrics"]["retriever"]
@@ -47,13 +48,15 @@ def main() -> None:
                       f"{', '.join(f'{k} {v}' for k, v in (gen.get('providers') or {}).items())}):", "",
                       "| Metric | Value |", "|---|---|"]
             parts += [f"| {k} | {cell(v)} |" for k, v in gen.items() if k != "providers"]
-        parts += ["", "The generator rows above come from the offline answerer, because this run had no Gemini or Groq "
-                  "key. Run `Run_Evaluation.bat` after adding keys to measure the AI-written answers, including the "
-                  "LLM-judge score.", ""]
+        if full and full[-1] in offline:
+            parts += ["", "The generator rows above come from the offline answerer, because this run had no Gemini or Groq "
+                      "key. Run `Run_Evaluation.bat` after adding keys to measure the AI-written answers, including the "
+                      "LLM-judge score."]
+        parts += [""]
         base = sorted((ROOT / "eval" / "reports").glob("bge_baseline_*.json"))
-        if base and full:
+        if base and offline:         # the first version had no AI answers: compare like with like
             b = json.loads(base[-1].read_text(encoding="utf-8"))["metrics"]
-            n = full[-1]["metrics"]
+            n = offline[-1]["metrics"]
             rows = [("Hit@1", "retriever", "hit@1"), ("Hit@3", "retriever", "hit@3"), ("Hit@6", "retriever", "hit@6"),
                     ("MRR", "retriever", "mrr"), ("nDCG@6", "retriever", "ndcg@6"),
                     ("Routing accuracy", "retriever", "routing_accuracy"),

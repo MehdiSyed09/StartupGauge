@@ -183,7 +183,7 @@ def history(limit: int = 30) -> list[dict]:
     with db.engine().connect() as c:
         rs = c.execute(select(db.eval_runs.c.id, db.eval_runs.c.created_at, db.eval_runs.c.trigger,
                               db.eval_runs.c.n_questions, db.eval_runs.c.metrics, db.eval_runs.c.judge)
-                       .order_by(db.eval_runs.c.id.desc()).limit(limit)).all()
+                       .order_by(db.eval_runs.c.created_at.desc(), db.eval_runs.c.id.desc()).limit(limit)).all()
     return [dict(r._mapping) for r in rs]
 
 

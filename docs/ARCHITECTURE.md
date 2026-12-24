@@ -185,7 +185,8 @@ How to check them yourself: open a test question on the Evaluation page, read th
 `backend/app/evaluation/metrics.py`.
 
 Runs: Run_Evaluation.bat, the Evaluation page button, every Sunday automatically while the app is open, and
-Schedule_Weekly_Evaluation.bat for Windows Task Scheduler. Feedback buttons and new documents create
+Schedule_Weekly_Evaluation.bat for Windows Task Scheduler. If the app was closed on Sunday, the next start checks the search
+only and never calls an AI model, so it cannot use up the free limit of the key before a demo. Feedback buttons and new documents create
 candidate test questions that an admin approves.
 
 Extra test sets: `eval/urdu.jsonl` (20 Urdu questions) and `eval/paraphrases.jsonl` (20 re-worded questions).

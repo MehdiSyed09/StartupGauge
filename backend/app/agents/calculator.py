@@ -61,15 +61,17 @@ def calculate(expression: str) -> Calculation:
 
 
 def fill_in(answer: str) -> tuple[str, list[Calculation]]:
-    """Replaces every {{sum}} by its result. A sum that cannot be read is shown as it was written, without a result."""
-    done: list[Calculation] = []
+    """Replaces every {{sum}} by its result. A sum that cannot be read is shown as it was written, without a result.
+    A sum used in two sentences is listed once."""
+    done: dict[str, Calculation] = {}
 
     def one(m: re.Match) -> str:
         try:
             c = calculate(m[1])
         except ValueError:
             return m[1].strip()
-        done.append(c)
+        done.setdefault(re.sub(r"\s", "", c.expression), c)
         return c.result
 
-    return _SUM.sub(one, answer), done
+    text = _SUM.sub(one, answer)
+    return text, list(done.values())

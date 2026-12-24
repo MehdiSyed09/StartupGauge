@@ -9,34 +9,32 @@ Retriever, latest run:
 
 | Metric | Value |
 |---|---|
-| hit@1 | 0.74 |
-| hit@3 | 0.9 |
+| hit@1 | 0.76 |
+| hit@3 | 0.92 |
 | hit@6 | 0.92 |
 | recall@6 | 0.92 |
-| precision@6 | 0.352 |
-| mrr | 0.825 |
-| ndcg@6 | 0.872 |
+| precision@6 | 0.362 |
+| mrr | 0.837 |
+| ndcg@6 | 0.882 |
 | routing_accuracy | 1 |
 | global_hit@6_no_router | 0.92 |
-| retrieval_p50_ms | 797 |
-| retrieval_p95_ms | 4,222 |
+| retrieval_p50_ms | 869 |
+| retrieval_p95_ms | 1,109 |
 
-Generator, latest full run (final, providers: offline 51, none 9):
+Generator, latest full run (full, providers: gemini 51, none 9):
 
 | Metric | Value |
 |---|---|
-| faithfulness | 1 |
-| key_fact_correctness | 0.66 |
+| faithfulness | 0.804 |
+| key_fact_correctness | 0.94 |
 | llm_judge_correctness | n/a |
-| answer_relevancy | 0.855 |
-| citation_precision | 0.609 |
-| answer_rate_in_scope | 0.98 |
+| answer_relevancy | 0.883 |
+| citation_precision | 0.76 |
+| answer_rate_in_scope | 1 |
 | refusal_rate_out_of_scope | 0.9 |
 | degraded_rate | 0 |
-| latency_p50_ms | 1,215 |
-| latency_p95_ms | 5,574 |
-
-The generator rows above come from the offline answerer, because this run had no Gemini or Groq key. Run `Run_Evaluation.bat` after adding keys to measure the AI-written answers, including the LLM-judge score.
+| latency_p50_ms | 3,760 |
+| latency_p95_ms | 23,448 |
 
 **Before and after this upgrade** (before: English-only bge-small embeddings, 51 documents, single-sentence offline answers; after: multilingual e5-small, 78 documents, acronym expansion, sentence-window offline answers)
 
@@ -65,6 +63,7 @@ The generator rows above come from the offline answerer, because this run had no
 | 0007 | cli | 60 | offline 51, none 9 | 0.9 | 0.817 | 1 | 0.646 | n/a | 0.9 |
 | 0007 | catch-up | 60 | none 9, offline 51 | 0.9 | 0.817 | 1 | 0.646 | n/a | 0.9 |
 | 0008 | final | 60 | offline 51, none 9 | 0.92 | 0.825 | 1 | 0.66 | n/a | 0.9 |
+| 0008 | full | 60 | gemini 51, none 9 | 0.92 | 0.837 | 0.804 | 0.94 | n/a | 0.9 |
 
 In the local-qwen run the only AI model was Qwen 2.5 3B, so it also acted as the judge of its own answers; with Gemini and Groq both set, a different model always judges.
 
